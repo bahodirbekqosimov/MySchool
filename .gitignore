@@ -1,0 +1,25 @@
+# Secrets
+.env
+*.key
+*.pem
+
+# Local project map (never committed)
+PROJECT_MAP.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Node (frontend)
+node_modules/
+
+# Media and raw source files (too big and copyrighted, live on the server only)
+media/
+source/
+*.zip
+*.mp3
+*.mp4
+*.pdf

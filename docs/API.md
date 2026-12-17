@@ -1,0 +1,377 @@
+# MySchool Headway API — v1
+
+API for the MySchool teachers' site. Teachers use it in class (mostly on an
+e-board) to play listenings, show videos, and see exercise answers for the
+**Headway 5th edition** books.
+
+- Only teachers use the site. There are no student accounts.
+- Content is static: it is imported once on the server. The API is read-only
+  for content. Only the admin endpoints change data (teacher accounts).
+- Exams are **not** part of v1. They will be added later.
+
+---
+
+## 1. Basics
+
+| Item | Value |
+|---|---|
+| Base URL | `https://<server>/api/v1` |
+| Format | JSON, UTF-8 |
+| Auth | JWT in header: `Authorization: Bearer <access_token>` |
+| Dates | ISO 8601, UTC (`2026-12-17T10:00:00Z`) |
+
+Every endpoint except `POST /auth/login`, `POST /auth/refresh` and
+`GET /health` needs a valid access token.
+
+### Error format
+
+All errors use the same shape:
+
+```json
+{
+  "error": {
+    "code": "not_found",
+    "message": "Unit 15 does not exist in book elementary-sb"
+  }
+}
+```
+
+| HTTP | `code` | When |
+|---|---|---|
+| 400 | `bad_request` | Wrong parameters |
+| 401 | `unauthorized` | No token, bad token, or expired token |
+| 403 | `forbidden` | Teacher calls an admin endpoint, or account is blocked |
+| 404 | `not_found` | Book, unit, exercise, track or lesson does not exist |
+| 422 | `validation_error` | Request body is invalid |
+| 429 | `too_many_requests` | Too many login attempts |
+| 500 | `server_error` | Bug on our side |
+
+---
+
+## 2. Identifiers
+
+### Levels
+
+`beginner`, `elementary`, `pre-intermediate`, `intermediate`,
+`upper-intermediate`, `advanced`
+
+### Books
+
+A book id is `<level>-<part>`, where part is `sb` (Student's Book) or
+`wb` (Workbook).
+
+Examples: `elementary-sb`, `pre-intermediate-wb`, `advanced-sb`.
+
+### Tracks (listenings)
+
+A track id is the number printed next to the 🔊 icon in the book:
+`<unit>.<number>`, for example `1.13` = unit 1, track 13.
+The teacher sees the same number in the book and on the site.
+
+### Exercises
+
+Exercise numbers in Headway restart inside each section of a unit
+(Grammar, Listening, Vocabulary, ...), so "unit 1, exercise 6" can exist more
+than once. Because of this every exercise has its own numeric `id` from the
+server. Use the `id` to fetch one exercise. The `number` and `section` fields
+are for display.
+
+---
+
+## 3. Auth
+
+### `POST /auth/login`
+
+Request:
+
+```json
+{ "username": "dilnoza", "password": "secret" }
+```
+
+Response `200`:
+
+```json
+{
+  "access_token": "eyJ...",
+  "refresh_token": "eyJ...",
+  "token_type": "bearer",
+  "expires_in": 3600
+}
+```
+
+- Access token lives **60 minutes**, refresh token **7 days**.
+- After 5 failed attempts in 15 minutes for the same username, the API returns
+  `429` until the window ends.
+
+### `POST /auth/refresh`
+
+Request: `{ "refresh_token": "eyJ..." }`
+
+Response `200`: same shape as login. The old refresh token stops working
+(rotation).
+
+### `POST /auth/logout`
+
+Request: `{ "refresh_token": "eyJ..." }` → `204`. The refresh token is revoked.
+
+### `GET /auth/me`
+
+```json
+{
+  "id": 7,
+  "username": "dilnoza",
+  "full_name": "Dilnoza Karimova",
+  "role": "teacher"
+}
+```
+
+`role` is `teacher` or `admin`.
+
+---
+
+## 4. Books and units
+
+### `GET /books`
+
+```json
+[
+  {
+    "id": "elementary-sb",
+    "level": "elementary",
+    "part": "sb",
+    "title": "Headway Elementary Student's Book",
+    "edition": 5,
+    "units_count": 12,
+    "answers_available": true,
+    "transcripts_available": true
+  }
+]
+```
+
+`answers_available: false` means the answers are not imported yet (for now:
+Upper-Intermediate and Advanced). Show "Answers are not added yet" in the UI.
+
+### `GET /books/{book_id}/units`
+
+```json
+[
+  { "number": 1, "title": "Getting to know you", "tracks_count": 16, "videos_count": 2 }
+]
+```
+
+### `GET /books/{book_id}/units/{unit}`
+
+Everything for one unit in one request: sections with their exercises, all
+tracks and all videos. Answers are **not** included here (use the exercise
+endpoint), so this response stays small.
+
+```json
+{
+  "book_id": "pre-intermediate-sb",
+  "number": 1,
+  "title": "Getting to know you",
+  "sections": [
+    {
+      "title": "Listening and speaking",
+      "exercises": [
+        { "id": 412, "number": 6, "page": 13, "track_ids": ["1.11"], "has_answers": true }
+      ]
+    }
+  ],
+  "tracks": [
+    { "id": "1.11", "title": "What happened next?", "duration_sec": 94 }
+  ],
+  "videos": [
+    { "id": 31, "kind": "opener", "title": "Unit 1 opener", "duration_sec": 85 },
+    { "id": 32, "kind": "main", "title": "London", "duration_sec": 312 }
+  ]
+}
+```
+
+`page` can be `null` when the page number is unknown.
+
+---
+
+## 5. Exercises (answers)
+
+### `GET /exercises/{exercise_id}`
+
+```json
+{
+  "id": 412,
+  "book_id": "pre-intermediate-sb",
+  "unit": 1,
+  "section": "Listening and speaking",
+  "number": 6,
+  "page": 13,
+  "instruction": "Read the questions as a class...",
+  "track_ids": ["1.11"],
+  "answers": [
+    { "item": null, "text": "Ross made Kitty a wardrobe. He went to Bristol to see her..." }
+  ],
+  "note": null
+}
+```
+
+- `answers` is a list. For numbered items `item` is `"1"`, `"2"`, ...;
+  for free text it is `null`.
+- `note` holds extra text such as `"Students' own answers"`.
+- If the book has no answers yet, `answers` is `[]`.
+
+### `GET /books/{book_id}/units/{unit}/answers`
+
+All exercises of a unit **with** their answers (same objects as above, in a
+list). Useful for a "show all answers" screen.
+
+---
+
+## 6. Listenings
+
+### `GET /books/{book_id}/tracks/{track_id}`
+
+Example: `GET /books/elementary-sb/tracks/1.13`
+
+```json
+{
+  "id": "1.13",
+  "book_id": "elementary-sb",
+  "unit": 1,
+  "title": "Where's Maria?",
+  "duration_sec": 121,
+  "exercise_ids": [87],
+  "transcript": "1 A Hi Maria! ...",
+  "stream_url": "/media/audio/elementary-sb/1.13.mp3?md5=Xy1...&expires=1766000000"
+}
+```
+
+- `transcript` can be `null` if it is not available yet.
+- `stream_url` is a signed link (see section 8). Put it directly into
+  `<audio src="...">`.
+
+---
+
+## 7. Videos
+
+### `GET /books/{book_id}/units/{unit}/videos`
+
+```json
+[
+  {
+    "id": 32,
+    "kind": "main",
+    "title": "London",
+    "duration_sec": 312,
+    "stream_url": "/media/video/elementary-sb/unit-01-main.mp4?md5=...&expires=..."
+  }
+]
+```
+
+`kind`: `opener` (short unit opener) or `main` (the "Watch a video" video).
+
+### `GET /videos/{video_id}`
+
+One video, same object as above.
+
+---
+
+## 8. Media streaming
+
+`<audio>` and `<video>` tags cannot send the `Authorization` header, so media
+files are protected with **signed links** instead of JWT.
+
+- The API returns `stream_url` with `md5` and `expires` parameters.
+- The link works for **2 hours**. After that nginx returns `403`; fetch the
+  track or video again to get a fresh link.
+- nginx serves the file and supports HTTP `Range` requests (`206 Partial
+  Content`), so seeking and partial loading work out of the box.
+- Media files are cached by the browser (`Cache-Control: private, max-age=7200`).
+
+---
+
+## 9. Lessons (lesson plans)
+
+Built from MySchool's own lesson plans. Available for Beginner, Elementary,
+Pre-Intermediate and Intermediate.
+
+### `GET /courses/{level}/lessons`
+
+```json
+[
+  { "number": 1, "unit": 1, "title": "Getting to know you", "sb_pages": "9-12" }
+]
+```
+
+### `GET /courses/{level}/lessons/{number}`
+
+```json
+{
+  "level": "pre-intermediate",
+  "number": 1,
+  "unit": 1,
+  "title": "Getting to know you",
+  "sb_pages": "9-12",
+  "tb_pages": "17-22",
+  "wb_homework_pages": "6-8",
+  "extra": ["Frankenstein (reader)", "Tactics for Listening (Basic), unit 1"],
+  "exercise_ids": [401, 402, 403],
+  "track_ids": ["1.1", "1.2", "1.3"],
+  "video_ids": [31]
+}
+```
+
+`exercise_ids`, `track_ids` and `video_ids` are the content on the lesson's
+Student's Book pages. They may be empty if page numbers are unknown.
+
+---
+
+## 10. Admin (role `admin` only)
+
+### `GET /admin/teachers`
+
+```json
+[
+  { "id": 7, "username": "dilnoza", "full_name": "Dilnoza Karimova",
+    "role": "teacher", "is_active": true, "created_at": "2026-12-17T10:00:00Z" }
+]
+```
+
+### `POST /admin/teachers`
+
+```json
+{ "username": "dilnoza", "full_name": "Dilnoza Karimova", "password": "secret123" }
+```
+
+→ `201` with the teacher object. `409 conflict` if the username is taken.
+Password: at least 8 characters.
+
+### `PATCH /admin/teachers/{id}`
+
+Any of: `full_name`, `password` (reset), `is_active` (block / unblock).
+Blocking a teacher also revokes all their refresh tokens.
+
+### `DELETE /admin/teachers/{id}`
+
+→ `204`.
+
+---
+
+## 11. Health
+
+### `GET /health`
+
+`{ "status": "ok" }`, no auth. For monitoring.
+
+---
+
+## 12. Content coverage (v1)
+
+| Level | Audio | Video | Answers (SB) | Transcripts | Lessons |
+|---|---|---|---|---|---|
+| Beginner | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Elementary | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Pre-Intermediate | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Intermediate | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Upper-Intermediate | ✅ | ✅ | ❌ | OCR, later | ❌ |
+| Advanced | ✅ | ✅ | ❌ | OCR, later | ❌ |
+
+Workbook audio exists only for Elementary, Upper-Intermediate and Advanced.
