@@ -40,3 +40,13 @@ def test_cd_numbered_tracks_map_to_book_codes():
     codes = {"a_2.01.mp3": (2, 1), "a_1.02.mp3": (1, 2), "a_1.01.mp3": (1, 1)}
     # Book has 2 tracks in unit 1 and 1 in unit 2; CD 2 track 1 is unit 2 track 1.
     assert cd_to_book_codes(codes, [2, 1]) == {"a_1.01.mp3": (1, 1), "a_1.02.mp3": (1, 2), "a_2.01.mp3": (2, 1)}
+
+
+def test_signed_link_with_base_url(monkeypatch):
+    from app.config import Settings
+    monkeypatch.setattr("app.media_links.get_settings", lambda: Settings(media_base_url="https://api.example.uz/"))
+    url = sign_media_path("audio/elementary-sb/1.13.mp3", now=1000)
+    assert url.startswith("https://api.example.uz/media/audio/elementary-sb/1.13.mp3?md5=")
+    # Same signature as a relative link: nginx signs only the path.
+    monkeypatch.setattr("app.media_links.get_settings", lambda: Settings())
+    assert url.endswith(sign_media_path("audio/elementary-sb/1.13.mp3", now=1000).split("?")[1])

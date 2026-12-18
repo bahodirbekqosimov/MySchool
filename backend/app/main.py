@@ -1,16 +1,29 @@
 """FastAPI application: creates the app and mounts all routers under /api/v1."""
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
+from app.config import Settings, get_settings
 from app.errors import register_error_handlers
 from app.routers import admin, auth, content, health, lessons
 
 API_PREFIX = "/api/v1"
 
 
-def create_app() -> FastAPI:
-    """Build the FastAPI app with routers and error handlers."""
-    app = FastAPI(title="MySchool Headway API", version="1.0.0")
+def create_app(settings: Settings | None = None) -> FastAPI:
+    """Build the FastAPI app with routers, error handlers and CORS."""
+    settings = settings or get_settings()
+    settings.check_production()
+    # Docs live under /api/v1 so they are reachable through nginx, which only proxies /api/.
+    docs = settings.docs_enabled
+    app = FastAPI(title="MySchool Headway API", version="1.0.0", redoc_url=None,
+                  docs_url=f"{API_PREFIX}/docs" if docs else None,
+                  openapi_url=f"{API_PREFIX}/openapi.json" if docs else None)
     register_error_handlers(app)
+    origins = settings.cors_origin_list()
+    if origins:
+        # Tokens travel in the Authorization header, not cookies, so no credentials mode.
+        app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"],
+                           allow_headers=["Authorization", "Content-Type"])
     for router in (health.router, auth.router, admin.router, content.router, lessons.router):
         app.include_router(router, prefix=API_PREFIX)
     return app

@@ -18,4 +18,5 @@ def sign_media_path(file_path: str, now: float | None = None) -> str:
     raw = f"{expires}{uri} {settings.media_secret}".encode()
     # nginx expects base64url of the binary md5, without '=' padding.
     signature = base64.urlsafe_b64encode(hashlib.md5(raw).digest()).decode().rstrip("=")
-    return f"{uri}?md5={signature}&expires={expires}"
+    # The base URL is not part of the signature: nginx signs only the path ($uri).
+    return f"{settings.media_base_url.rstrip('/')}{uri}?md5={signature}&expires={expires}"
