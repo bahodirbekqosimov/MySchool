@@ -1,0 +1,142 @@
+"""Read book content from the database and shape it like docs/API.md.
+
+Functions return plain dicts/lists so they can be cached in Redis. Media items keep
+their 'file_path'; routers swap it for a fresh signed 'stream_url' (links expire, so
+they must never be cached).
+"""
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session, selectinload
+
+from app.errors import AppError
+from app.media_links import sign_media_path
+from app.models.content import Book, Exercise, Section, Track, Unit, Video
+
+
+def book_dict(book: Book) -> dict:
+    return {"id": book.id, "level": book.level, "part": book.part, "title": book.title,
+            "edition": book.edition, "units_count": len(book.units),
+            "answers_available": book.answers_available, "transcripts_available": book.transcripts_available}
+
+
+def track_summary(track: Track) -> dict:
+    return {"id": track.code, "title": track.title, "duration_sec": track.duration_sec}
+
+
+def video_dict(video: Video) -> dict:
+    return {"id": video.id, "unit": video.unit.number, "kind": video.kind, "title": video.title,
+            "duration_sec": video.duration_sec, "file_path": video.file_path}
+
+
+def exercise_dict(exercise: Exercise, with_answers: bool) -> dict:
+    data = {"id": exercise.id, "number": exercise.number, "page": exercise.page,
+            "track_ids": [track.code for track in exercise.tracks],
+            "has_answers": bool(exercise.answers)}
+    if with_answers:
+        unit = exercise.section.unit
+        data.update({
+            "book_id": unit.book_id, "unit": unit.number, "section": exercise.section.title,
+            "instruction": exercise.instruction,
+            "answers": [{"item": answer.item, "text": answer.text} for answer in exercise.answers],
+            "note": exercise.note,
+        })
+        del data["has_answers"]
+    return data
+
+
+def get_book(db: Session, book_id: str) -> Book:
+    book = db.get(Book, book_id)
+    if book is None:
+        raise AppError(404, f"Book '{book_id}' does not exist")
+    return book
+
+
+def get_unit(db: Session, book_id: str, number: int) -> Unit:
+    get_book(db, book_id)
+    unit = db.scalar(select(Unit).where(Unit.book_id == book_id, Unit.number == number))
+    if unit is None:
+        raise AppError(404, f"Unit {number} does not exist in book {book_id}")
+    return unit
+
+
+def list_books(db: Session) -> list[dict]:
+    """All books in display order."""
+    books = db.scalars(select(Book).options(selectinload(Book.units)).order_by(Book.position))
+    return [book_dict(book) for book in books]
+
+
+def book_detail(db: Session, book_id: str) -> dict:
+    return book_dict(get_book(db, book_id))
+
+
+def list_units(db: Session, book_id: str) -> list[dict]:
+    """Units of a book with track and video counts."""
+    book = get_book(db, book_id)
+    track_counts = dict(db.execute(select(Track.unit_id, func.count()).where(Track.book_id == book_id)
+                                   .group_by(Track.unit_id)).all())
+    video_counts = dict(db.execute(select(Video.unit_id, func.count()).where(Video.book_id == book_id)
+                                   .group_by(Video.unit_id)).all())
+    return [{"number": unit.number, "title": unit.title,
+             "tracks_count": track_counts.get(unit.id, 0), "videos_count": video_counts.get(unit.id, 0)}
+            for unit in book.units]
+
+
+def unit_detail(db: Session, book_id: str, number: int) -> dict:
+    """One unit: sections with exercises (no answers), tracks and videos."""
+    unit = get_unit(db, book_id, number)
+    return {
+        "book_id": book_id, "number": unit.number, "title": unit.title,
+        "sections": [{"title": section.title,
+                      "exercises": [exercise_dict(exercise, False) for exercise in section.exercises]}
+                     for section in unit.sections],
+        "tracks": [track_summary(track) for track in unit.tracks],
+        "videos": [video_dict(video) for video in unit.videos],
+    }
+
+
+def unit_answers(db: Session, book_id: str, number: int) -> list[dict]:
+    """Every exercise of a unit with its answers."""
+    unit = get_unit(db, book_id, number)
+    return [exercise_dict(exercise, True) for section in unit.sections for exercise in section.exercises]
+
+
+def exercise_detail(db: Session, exercise_id: int) -> dict:
+    exercise = db.get(Exercise, exercise_id)
+    if exercise is None:
+        raise AppError(404, f"Exercise {exercise_id} does not exist")
+    return exercise_dict(exercise, True)
+
+
+def track_detail(db: Session, book_id: str, code: str) -> dict:
+    """One track with its transcript and the exercises that use it."""
+    get_book(db, book_id)
+    track = db.scalar(select(Track).where(Track.book_id == book_id, Track.code == code))
+    if track is None:
+        raise AppError(404, f"Track {code} does not exist in book {book_id}")
+    return {**track_summary(track), "book_id": book_id, "unit": track.unit.number,
+            "exercise_ids": [exercise.id for exercise in track.exercises],
+            "transcript": track.transcript, "file_path": track.file_path}
+
+
+def unit_videos(db: Session, book_id: str, number: int) -> list[dict]:
+    return [video_dict(video) for video in get_unit(db, book_id, number).videos]
+
+
+def video_detail(db: Session, video_id: int) -> dict:
+    video = db.get(Video, video_id)
+    if video is None:
+        raise AppError(404, f"Video {video_id} does not exist")
+    return video_dict(video)
+
+
+def with_stream_url(item: dict) -> dict:
+    """Replace the private file_path with a freshly signed stream_url."""
+    result = {key: value for key, value in item.items() if key != "file_path"}
+    result["stream_url"] = sign_media_path(item["file_path"])
+    return result
+
+
+def strip_file_paths(unit: dict) -> dict:
+    """Unit lists do not need media links; drop the private paths."""
+    unit["videos"] = [{key: value for key, value in video.items() if key != "file_path"}
+                      for video in unit["videos"]]
+    return unit
