@@ -2,7 +2,7 @@
 from fastapi import FastAPI
 
 from app.errors import register_error_handlers
-from app.routers import health
+from app.routers import admin, auth, health
 
 API_PREFIX = "/api/v1"
 
@@ -11,7 +11,8 @@ def create_app() -> FastAPI:
     """Build the FastAPI app with routers and error handlers."""
     app = FastAPI(title="MySchool Headway API", version="1.0.0")
     register_error_handlers(app)
-    app.include_router(health.router, prefix=API_PREFIX)
+    for router in (health.router, auth.router, admin.router):
+        app.include_router(router, prefix=API_PREFIX)
     return app
 
 

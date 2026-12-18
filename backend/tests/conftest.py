@@ -26,3 +26,38 @@ def clean_state():
 def client() -> TestClient:
     """HTTP client for the app."""
     return TestClient(app)
+
+
+from app.db import SessionLocal  # noqa: E402
+from app.models.user import ROLE_ADMIN, ROLE_TEACHER, User  # noqa: E402
+from app.security import hash_password  # noqa: E402
+
+TEST_PASSWORD = "password123"
+
+
+def make_user(username: str, role: str = ROLE_TEACHER, is_active: bool = True) -> User:
+    """Insert a user with TEST_PASSWORD and return it."""
+    with SessionLocal() as db:
+        user = User(username=username, full_name=username.title(), role=role,
+                    is_active=is_active, password_hash=hash_password(TEST_PASSWORD))
+        db.add(user)
+        db.commit()
+        return user
+
+
+def login_headers(client, username: str) -> dict:
+    """Log in and return the Authorization header."""
+    response = client.post("/api/v1/auth/login", json={"username": username, "password": TEST_PASSWORD})
+    return {"Authorization": f"Bearer {response.json()['access_token']}"}
+
+
+@pytest.fixture
+def teacher_headers(client) -> dict:
+    make_user("teacher")
+    return login_headers(client, "teacher")
+
+
+@pytest.fixture
+def admin_headers(client) -> dict:
+    make_user("boss", role=ROLE_ADMIN)
+    return login_headers(client, "boss")
