@@ -10,7 +10,7 @@ and tesseract-ocr (only for the OCR import).
 
 ```bash
 cd backend
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 cp .env.example .env          # then fill in the values
 .venv/bin/alembic upgrade head
 .venv/bin/python -m app.cli create-admin <username> <full name>
@@ -39,13 +39,8 @@ Tests use the `myschool_test` database and Redis DB 15:
 .venv/bin/python -m pytest -q
 ```
 
-## Run with Docker
+## Run with Docker / deploy
 
-```bash
-cp .env.example .env                   # Postgres settings for compose
-docker compose up -d --build
-docker compose exec api alembic upgrade head
-```
-
-Put the real `MEDIA_SECRET` value into `nginx/nginx.conf` (replace
-`MEDIA_SECRET_PLACEHOLDER`); it must equal `MEDIA_SECRET` in `backend/.env`.
+See [../docs/DEPLOY.md](../docs/DEPLOY.md). In short: fill in the root `.env`
+(from `.env.example`), `docker compose up -d --build`, then
+`scripts/restore_content.sh` and create an admin. Migrations run when the API starts.

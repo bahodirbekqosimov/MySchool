@@ -16,6 +16,8 @@ e-board) to play listenings, show videos, and see exercise answers for the
 | Item | Value |
 |---|---|
 | Base URL | `https://<server>/api/v1` |
+| Interactive docs | `https://<server>/api/v1/docs` (Swagger; can be turned off on the server) |
+| CORS | The frontend's address must be listed in the server's `CORS_ORIGINS` |
 | Format | JSON, UTF-8 |
 | Auth | JWT in header: `Authorization: Bearer <access_token>` |
 | Dates | ISO 8601, UTC (`2026-12-17T10:00:00Z`) |
@@ -252,7 +254,8 @@ Example: `GET /books/elementary-sb/tracks/1.13`
 
 - `transcript` can be `null` if it is not available yet.
 - `stream_url` is a signed link (see section 8). Put it directly into
-  `<audio src="...">`.
+  `<audio src="...">`. It starts with `/media/...`, or with the server address
+  (`https://<server>/media/...`) when the server sets `MEDIA_BASE_URL`.
 
 ---
 
@@ -366,7 +369,13 @@ Blocking a teacher also revokes all their refresh tokens.
 
 ### `GET /health`
 
-`{ "status": "ok" }`, no auth. For monitoring.
+No auth. For monitoring. Checks the database and Redis:
+
+```json
+{ "status": "ok", "database": "ok", "redis": "ok" }
+```
+
+Returns `503` with `"status": "error"` when one of them does not answer.
 
 ---
 

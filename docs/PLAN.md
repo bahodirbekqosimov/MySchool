@@ -136,7 +136,10 @@ by colour, then each column is OCR'd separately (`--psm 4`).
 - Fix common OCR errors (`|` → `I`, `:` → `.'`).
 - **Done when:** transcripts are attached to tracks and the report shows coverage.
 
-### Phase 7 — Deployment
+### Phase 7 — Deployment — prepared, not deployed
+Everything for the server is ready (Docker, scripts, docs/DEPLOY.md). Putting it on a
+server waits for the user's decision.
+
 - Server with enough disk: media is about **3.1 GB** (video ~2.1 GB, audio ~1 GB).
 - HTTPS (Let's Encrypt), nginx gzip for JSON, backups of Postgres.
 - Hand the API to the frontend developer with a test teacher account.
