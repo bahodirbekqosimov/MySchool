@@ -13,3 +13,4 @@ backend/tests/
 *.pdf
 *.zip
 PROJECT_MAP.md
+local.env

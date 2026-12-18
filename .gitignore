@@ -30,3 +30,6 @@ source/
 # Deploy files made by the scripts
 deploy_bundle/
 backups/
+
+# Local Docker test settings (scripts/local_up.sh)
+local.env

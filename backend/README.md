@@ -39,6 +39,13 @@ Tests use the `myschool_test` database and Redis DB 15:
 .venv/bin/python -m pytest -q
 ```
 
+## Run the whole stack locally in Docker
+
+```bash
+scripts/local_up.sh     # from the project root; API docs at http://localhost:8088/api/v1/docs
+scripts/local_down.sh   # stop (data is kept)
+```
+
 ## Run with Docker / deploy
 
 See [../docs/DEPLOY.md](../docs/DEPLOY.md). In short: fill in the root `.env`

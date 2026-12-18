@@ -37,7 +37,7 @@ The audio and video files are in `media/` (3.1 GB).
 Replace `user@SERVER` and the folder with your own:
 
 ```bash
-rsync -av --exclude media --exclude .devdb --exclude backend/.venv --exclude .git ./ user@SERVER:/srv/myschool/
+rsync -av --exclude media --exclude .devdb --exclude backend/.venv --exclude .git --exclude local.env ./ user@SERVER:/srv/myschool/
 rsync -av --partial media/ user@SERVER:/srv/myschool/media/
 ```
 
