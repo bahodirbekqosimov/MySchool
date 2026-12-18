@@ -125,7 +125,11 @@ For Beginner, Elementary, Pre-Intermediate, Intermediate.
 - `/courses/{level}/lessons*` endpoints.
 - **Done when:** lessons 1–5 of each level match the PDF.
 
-### Phase 6 — OCR transcripts (Upper-Intermediate, Advanced)
+### Phase 6 — OCR transcripts (Upper-Intermediate, Advanced) — done
+Result: Upper-Intermediate 26 of 156 tracks (the book prints only some scripts),
+Advanced 116 of 142 (21 labels only point to a unit page). Track labels are found
+by colour, then each column is OCR'd separately (`--psm 4`).
+
 - Audioscript pages of the Student's Book (Upper-Int: about pages 145–151).
 - Run tesseract twice per page: normal (text) and inverted colours (the white
   track numbers on dark labels, e.g. `3.10`). Split text by track numbers.

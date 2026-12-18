@@ -5,7 +5,8 @@ build plan: [../docs/PLAN.md](../docs/PLAN.md).
 
 ## Run locally
 
-Needs Python 3.12+, PostgreSQL, Redis, poppler-utils (`pdftotext`) and ffmpeg (`ffprobe`).
+Needs Python 3.12+, PostgreSQL, Redis, poppler-utils (`pdftotext`, `pdftoppm`), ffmpeg (`ffprobe`)
+and tesseract-ocr (only for the OCR import).
 
 ```bash
 cd backend
@@ -24,6 +25,7 @@ The source PDFs and zips are not in git. Point the importers at the folder that 
 .venv/bin/python -m importers.media ~/Desktop          # audio + video -> MEDIA_ROOT
 .venv/bin/python -m importers.teachers_book ~/Desktop  # answers + transcripts
 .venv/bin/python -m importers.lesson_plans             # data/lesson_plans/*.csv
+.venv/bin/python -m importers.ocr_transcripts ~/Desktop # OCR transcripts (Upper-Int, Advanced)
 ```
 
 Run them in this order: the Teacher's Book import links exercises to tracks that

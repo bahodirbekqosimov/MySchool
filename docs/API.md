@@ -378,8 +378,13 @@ Blocking a teacher also revokes all their refresh tokens.
 | Elementary | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Pre-Intermediate | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Intermediate | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Upper-Intermediate | ✅ | ✅ | ❌ | OCR, later | ❌ |
-| Advanced | ✅ | ✅ | ❌ | OCR, later | ❌ |
+| Upper-Intermediate | ✅ | ✅ | ❌ | partly (26 of 156, OCR) | ❌ |
+| Advanced | ✅ | ✅ | ❌ | most (116 of 142, OCR) | ❌ |
+
+Upper-Intermediate and Advanced transcripts come from OCR of the Student's Book
+Audioscript pages. The Upper-Intermediate book prints only some scripts, and in
+both books some scripts are printed on the unit pages instead; those tracks have
+`transcript: null`.
 
 Workbook audio exists only for Elementary, Upper-Intermediate and Advanced.
 Workbook books have tracks but no exercises or answers yet.
