@@ -151,6 +151,10 @@ Request: `{ "refresh_token": "eyJ..." }` → `204`. The refresh token is revoked
 `answers_available: false` means the answers are not imported yet (for now:
 Upper-Intermediate and Advanced). Show "Answers are not added yet" in the UI.
 
+### `GET /books/{book_id}`
+
+One book, same object as in the list above.
+
 ### `GET /books/{book_id}/units`
 
 ```json
@@ -182,13 +186,15 @@ endpoint), so this response stays small.
     { "id": "1.11", "title": "What happened next?", "duration_sec": 94 }
   ],
   "videos": [
-    { "id": 31, "kind": "opener", "title": "Unit 1 opener", "duration_sec": 85 },
-    { "id": 32, "kind": "main", "title": "London", "duration_sec": 312 }
+    { "id": 31, "unit": 1, "kind": "opener", "title": "Unit 1 opener", "duration_sec": 85 },
+    { "id": 32, "unit": 1, "kind": "main", "title": "London", "duration_sec": 312 }
   ]
 }
 ```
 
-`page` can be `null` when the page number is unknown.
+`page` can be `null` when the page number is unknown. It is the Student's Book
+page where the exercise's section starts (taken from the Teacher's Book), so it
+can be one page earlier than the exercise itself.
 
 ---
 
@@ -258,6 +264,7 @@ Example: `GET /books/elementary-sb/tracks/1.13`
 [
   {
     "id": 32,
+    "unit": 1,
     "kind": "main",
     "title": "London",
     "duration_sec": 312,
@@ -375,3 +382,8 @@ Blocking a teacher also revokes all their refresh tokens.
 | Advanced | ✅ | ✅ | ❌ | OCR, later | ❌ |
 
 Workbook audio exists only for Elementary, Upper-Intermediate and Advanced.
+Workbook books have tracks but no exercises or answers yet.
+
+Answers and transcripts are parsed automatically from the Teacher's Books, so a
+few exercises may be split or merged wrongly. Report such cases with the
+exercise `id`.
