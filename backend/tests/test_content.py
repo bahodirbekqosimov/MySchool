@@ -82,3 +82,17 @@ def test_not_found_errors(client, teacher_headers, sample_book):
         response = client.get(API + path, headers=teacher_headers)
         assert response.status_code == 404, path
         assert response.json()["error"]["code"] == "not_found"
+
+
+def test_lessons(client, teacher_headers, sample_book):
+    from app.models.lesson import Lesson
+    with SessionLocal() as db:
+        db.add(Lesson(level="elementary", number=1, unit_number=1, title="Nice to meet you!",
+                      sb_pages="14-16", tb_pages="17-25", wb_homework_pages="6-8", extra=["London"]))
+        db.commit()
+    listed = client.get(f"{API}/courses/elementary/lessons", headers=teacher_headers).json()
+    assert listed == [{"number": 1, "unit": 1, "title": "Nice to meet you!", "sb_pages": "14-16"}]
+    lesson = client.get(f"{API}/courses/elementary/lessons/1", headers=teacher_headers).json()
+    assert lesson["exercise_ids"] == [sample_book["exercise_id"]]  # exercise is on page 15
+    assert lesson["track_ids"] == ["1.13"] and lesson["video_ids"] == [sample_book["video_id"]]
+    assert client.get(f"{API}/courses/advanced/lessons", headers=teacher_headers).status_code == 404
