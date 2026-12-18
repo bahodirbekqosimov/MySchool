@@ -1,0 +1,15 @@
+# Keep the Docker build context small: no media, databases, secrets or local tools.
+.git
+media/
+.devdb/
+deploy_bundle/
+backups/
+.env
+backend/.env
+backend/.venv/
+backend/tests/
+**/__pycache__/
+**/*.pyc
+*.pdf
+*.zip
+PROJECT_MAP.md

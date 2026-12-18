@@ -1,0 +1,5 @@
+# Local development: tests and the one-time content importers.
+-r requirements.txt
+pytest
+httpx
+pillow

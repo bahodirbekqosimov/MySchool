@@ -1,0 +1,47 @@
+# nginx site for the MySchool Headway backend.
+# The nginx image fills in ${MEDIA_SECRET} from the environment at start; nginx's own
+# lowercase variables ($uri, $host, ...) are left as they are.
+server {
+    listen 80;
+    server_name _;
+    server_tokens off;
+    client_max_body_size 1m;
+
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy no-referrer always;
+
+    gzip on;
+    gzip_types application/json;
+
+    location /api/ {
+        proxy_pass http://api:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 30s;
+    }
+
+    # Audio and video: only with a valid, unexpired signed link from the API
+    # (built in backend/app/media_links.py from the same secret). Range requests,
+    # which players use for seeking, work out of the box for static files.
+    location /media/ {
+        alias /srv/media/;
+        secure_link $arg_md5,$arg_expires;
+        secure_link_md5 "$secure_link_expires$uri ${MEDIA_SECRET}";
+        if ($secure_link = "") { return 403; }
+        if ($secure_link = "0") { return 403; }
+
+        types {
+            audio/mpeg mp3;
+            video/mp4 mp4;
+        }
+        add_header Cache-Control "private, max-age=7200" always;
+        add_header X-Content-Type-Options nosniff always;
+    }
+
+    location / {
+        return 404;
+    }
+}

@@ -26,3 +26,7 @@ source/
 
 # Local dev database
 .devdb/
+
+# Deploy files made by the scripts
+deploy_bundle/
+backups/
