@@ -41,3 +41,16 @@ def all_books() -> list[dict]:
                 "position": index * 2 + part_index,
             })
     return books
+
+# Beginner Student's Book audio files are numbered by CD ("2.04" = CD 2, track 4), not by
+# unit. The files are in book order, so we map them to book codes using the number of
+# tracks in each unit (taken from the Beginner Teacher's Book; the total is 192 = file count).
+CD_NUMBERED_TRACKS = {
+    "beginner-sb": [12, 15, 12, 20, 17, 16, 11, 13, 20, 11, 11, 10, 12, 12],
+}
+
+
+def book_track_codes(tracks_per_unit: list[int]) -> list[tuple[int, int]]:
+    """Return every (unit, track) in book order, e.g. [(1, 1), ..., (1, 12), (2, 1), ...]."""
+    return [(unit, track) for unit, count in enumerate(tracks_per_unit, start=1)
+            for track in range(1, count + 1)]

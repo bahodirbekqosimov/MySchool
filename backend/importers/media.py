@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.db import SessionLocal
 from app.models.content import Track, Video
-from importers.catalog import MEDIA_ZIPS
+from importers.catalog import CD_NUMBERED_TRACKS, MEDIA_ZIPS, book_track_codes
 from importers.common import clear_content_cache, ensure_books, get_unit
 from importers.media_names import is_junk, parse_track, parse_video
 
@@ -47,14 +47,26 @@ def find_zip(source: Path, pattern: str) -> Path | None:
     return matches[0] if matches else None
 
 
+def cd_to_book_codes(codes: dict, tracks_per_unit: list[int]) -> dict:
+    """Map CD-numbered files (sorted by CD, track) onto book codes in the same order."""
+    ordered = sorted((name for name, code in codes.items() if code), key=lambda name: codes[name])
+    book_codes = book_track_codes(tracks_per_unit)
+    if len(ordered) != len(book_codes):
+        print(f"  warning: {len(ordered)} files but {len(book_codes)} book tracks; check the mapping")
+    return {name: book_code for name, book_code in zip(ordered, book_codes)}
+
+
 def import_audio(db: Session, book_id: str, zip_path: Path, media_root: Path) -> int:
     """Import all tracks of one book. Returns how many tracks were imported."""
     count = 0
     with zipfile.ZipFile(zip_path) as archive:
-        for entry in archive.infolist():
-            if is_junk(entry.filename) or not entry.filename.lower().endswith(".mp3"):
-                continue
-            parsed = parse_track(entry.filename)
+        entries = [entry for entry in archive.infolist()
+                   if not is_junk(entry.filename) and entry.filename.lower().endswith(".mp3")]
+        codes = {entry.filename: parse_track(entry.filename) for entry in entries}
+        if book_id in CD_NUMBERED_TRACKS:
+            codes = cd_to_book_codes(codes, CD_NUMBERED_TRACKS[book_id])
+        for entry in entries:
+            parsed = codes[entry.filename]
             unit = parsed and get_unit(db, book_id, parsed[0])
             if not unit:
                 print(f"  skipped (no unit/track code): {entry.filename}")
