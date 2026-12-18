@@ -8,12 +8,10 @@
 set -euo pipefail
 
 ENV_FILE="${ENV_FILE:-.env}"
-set -a
-. "$ENV_FILE"
-set +a
 
 mkdir -p backups
 backup_file="backups/myschool-$(date +%Y%m%d-%H%M).dump"
+# Runs inside the postgres container with its own POSTGRES_USER / POSTGRES_DB.
 docker compose --env-file "$ENV_FILE" exec -T postgres \
-    pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --format=custom > "$backup_file"
+    sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --format=custom' > "$backup_file"
 echo "Saved $backup_file"
