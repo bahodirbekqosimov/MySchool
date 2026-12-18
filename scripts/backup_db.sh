@@ -4,13 +4,16 @@
 #
 # Restore a backup with:
 #   docker compose exec -T postgres pg_restore -U <user> -d <db> --clean < backups/<file>.dump
+# Another settings file than .env: ENV_FILE=path/to/file scripts/backup_db.sh
 set -euo pipefail
 
+ENV_FILE="${ENV_FILE:-.env}"
 set -a
-. ./.env
+. "$ENV_FILE"
 set +a
 
 mkdir -p backups
 backup_file="backups/myschool-$(date +%Y%m%d-%H%M).dump"
-docker compose exec -T postgres pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --format=custom > "$backup_file"
+docker compose --env-file "$ENV_FILE" exec -T postgres \
+    pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --format=custom > "$backup_file"
 echo "Saved $backup_file"
