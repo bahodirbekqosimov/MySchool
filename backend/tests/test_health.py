@@ -46,3 +46,10 @@ def test_cors_allows_configured_frontend():
 def test_docs_page_and_schema(client):
     assert client.get("/docs").status_code == 200
     assert client.get("/api/v1/openapi.json").status_code == 200
+
+
+def test_swagger_shows_content_schemas(client):
+    schema = client.get("/api/v1/openapi.json").json()
+    unit_response = schema["paths"]["/api/v1/books/{book_id}/units/{unit}"]["get"]["responses"]["200"]
+    assert unit_response["content"]["application/json"]["schema"] == {"$ref": "#/components/schemas/UnitOut"}
+    assert {"BookOut", "ExerciseOut", "TrackOut", "LessonOut"} <= set(schema["components"]["schemas"])

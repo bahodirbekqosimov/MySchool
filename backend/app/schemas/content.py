@@ -1,0 +1,120 @@
+"""Response models of the content and lesson endpoints. They check the answers and give
+Swagger (/docs) the exact JSON shapes for the frontend."""
+from pydantic import BaseModel
+
+
+class BookOut(BaseModel):
+    """A book. id is "<level>-<part>", e.g. "elementary-sb"."""
+
+    id: str
+    level: str
+    part: str
+    title: str
+    edition: int
+    units_count: int
+    answers_available: bool
+    transcripts_available: bool
+
+
+class UnitSummaryOut(BaseModel):
+    number: int
+    title: str
+    tracks_count: int
+    videos_count: int
+
+
+class ExerciseSummaryOut(BaseModel):
+    """An exercise on the unit page (without answers)."""
+
+    id: int
+    number: int
+    page: int | None
+    track_ids: list[str]
+    has_answers: bool
+
+
+class SectionOut(BaseModel):
+    title: str
+    exercises: list[ExerciseSummaryOut]
+
+
+class TrackSummaryOut(BaseModel):
+    id: str
+    title: str
+    duration_sec: int | None
+
+
+class VideoSummaryOut(BaseModel):
+    id: int
+    unit: int
+    kind: str  # "opener" or "main"
+    title: str
+    duration_sec: int | None
+
+
+class UnitOut(BaseModel):
+    """Everything on one unit page."""
+
+    book_id: str
+    number: int
+    title: str
+    sections: list[SectionOut]
+    tracks: list[TrackSummaryOut]
+    videos: list[VideoSummaryOut]
+
+
+class AnswerOut(BaseModel):
+    item: str | None  # "1", "2", ... or None for free text
+    text: str
+
+
+class ExerciseOut(BaseModel):
+    """One exercise with its answers and the Teacher's Book note."""
+
+    id: int
+    number: int
+    page: int | None
+    track_ids: list[str]
+    book_id: str
+    unit: int
+    section: str
+    instruction: str
+    answers: list[AnswerOut]
+    note: str | None
+
+
+class TrackOut(TrackSummaryOut):
+    """A listening with its signed stream_url (valid at least 2 hours)."""
+
+    book_id: str
+    unit: int
+    exercise_ids: list[int]
+    transcript: str | None
+    stream_url: str
+
+
+class VideoOut(VideoSummaryOut):
+    stream_url: str
+
+
+class LessonSummaryOut(BaseModel):
+    number: int
+    unit: int | None
+    title: str
+    sb_pages: str | None
+
+
+class LessonOut(BaseModel):
+    """One lesson of a MySchool lesson plan with the ids of its content."""
+
+    level: str
+    number: int
+    unit: int | None
+    title: str
+    sb_pages: str | None
+    tb_pages: str | None
+    wb_homework_pages: str | None
+    extra: list[str]
+    exercise_ids: list[int]
+    track_ids: list[str]
+    video_ids: list[int]
