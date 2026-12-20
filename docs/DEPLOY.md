@@ -119,10 +119,12 @@ Copy the `backups/` folder to another machine from time to time.
 ```bash
 # copy the new code (step 2, first rsync line), then:
 docker compose up -d --build   # migrations run automatically when the API starts
+docker compose restart nginx   # only needed when nginx/templates changed
 ```
 
 If the content changed on your computer, run `scripts/export_content.sh` again, copy
-`deploy_bundle/` and run `scripts/restore_content.sh` on the server.
+`deploy_bundle/` (and new files in `media/`, e.g. `media/pages/`) and run
+`scripts/restore_content.sh` on the server. Note: a restore gives exercises new ids.
 
 ## Troubleshooting
 
