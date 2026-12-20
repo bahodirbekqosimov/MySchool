@@ -1,0 +1,261 @@
+# Frontend guide — MySchool Headway API
+
+How to build the frontend on top of the MySchool Headway backend. The site is for
+**teachers only** (no student accounts) and is used mostly on classroom **e-boards**.
+The backend gives the books, unit contents, exercise answers, listenings (audio +
+transcript), videos and MySchool's lesson plans.
+
+## 1. Basics
+
+| | |
+|---|---|
+| Base URL | `https://api.myschool.memortech.uz/api/v1` |
+| Interactive docs (Swagger) | https://api.myschool.memortech.uz/docs |
+| Format | JSON, UTF-8; dates in UTC |
+| Accounts | No sign-up. The admin creates teacher accounts. Ask the backend developer for a test account. |
+| CORS | Allowed now: `http://localhost:5173`. Send your production address to the backend developer so it gets added. |
+
+To try the API in Swagger: run `POST /auth/login`, copy `access_token`, press
+**Authorize** and paste it. Swagger shows exact schemas for auth and admin; for content
+endpoints use the examples in this guide.
+
+## 2. Login and tokens
+
+```http
+POST /auth/login
+{ "username": "teacher1", "password": "secret123" }
+
+200 → { "access_token": "eyJ...", "refresh_token": "eyJ...", "token_type": "bearer", "expires_in": 3600 }
+```
+
+- Send `Authorization: Bearer <access_token>` with every request except login/refresh.
+- The **access token lives 60 minutes**, the **refresh token 7 days**.
+- **Refresh tokens work once.** `POST /auth/refresh` with `{ "refresh_token": "..." }`
+  returns a new pair, and the old refresh token stops working. If several requests get
+  401 at the same time, run **one** refresh and let all of them wait for it (see the code
+  below); two parallel refreshes would log the teacher out.
+- Logout: `POST /auth/logout` with `{ "refresh_token": "..." }` → `204`, then forget both tokens.
+- `GET /auth/me` → `{ "id": 7, "username": "teacher1", "full_name": "...", "role": "teacher" }`.
+  Show admin screens only when `role` is `"admin"`.
+- Login errors: `401` wrong username or password, `403` account blocked, `429` five
+  wrong passwords in 15 minutes (show "Try again later"; even the right password is
+  refused until then).
+
+**E-boards are shared computers.** Keep the access token in memory and the refresh
+token in `sessionStorage` (gone when the browser closes), and make the **Log out**
+button easy to find.
+
+```ts
+const API = "https://api.myschool.memortech.uz/api/v1";
+let accessToken: string | null = null;
+let refreshing: Promise<boolean> | null = null;
+
+export async function login(username: string, password: string): Promise<void> {
+  const res = await fetch(`${API}/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password }),
+  });
+  if (!res.ok) throw await toError(res);
+  saveTokens(await res.json());
+}
+
+function saveTokens(tokens: { access_token: string; refresh_token: string }) {
+  accessToken = tokens.access_token;
+  sessionStorage.setItem("refresh_token", tokens.refresh_token);
+}
+
+// Only one refresh at a time: refresh tokens can be used once.
+function refreshOnce(): Promise<boolean> {
+  refreshing ??= (async () => {
+    const refresh_token = sessionStorage.getItem("refresh_token");
+    if (!refresh_token) return false;
+    const res = await fetch(`${API}/auth/refresh`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ refresh_token }),
+    });
+    if (!res.ok) return false;
+    saveTokens(await res.json());
+    return true;
+  })().finally(() => (refreshing = null));
+  return refreshing;
+}
+
+export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const send = () =>
+    fetch(`${API}${path}`, {
+      ...init,
+      headers: { "Content-Type": "application/json", ...init.headers, Authorization: `Bearer ${accessToken}` },
+    });
+  let res = await send();
+  if (res.status === 401 && (await refreshOnce())) res = await send();
+  if (res.status === 401) {
+    sessionStorage.removeItem("refresh_token");
+    window.location.assign("/login");
+  }
+  if (!res.ok) throw await toError(res);
+  return (res.status === 204 ? undefined : await res.json()) as T;
+}
+
+async function toError(res: Response): Promise<Error> {
+  const body = await res.json().catch(() => null);
+  return new Error(body?.error?.message ?? `HTTP ${res.status}`);
+}
+```
+
+## 3. Errors
+
+Every error has the same shape:
+
+```json
+{ "error": { "code": "not_found", "message": "Unit 15 does not exist in book elementary-sb" } }
+```
+
+| HTTP | `code` | Meaning |
+|---|---|---|
+| 400 | `bad_request` | Wrong request (e.g. an admin tries to block themself) |
+| 401 | `unauthorized` | No token, wrong token, expired token, wrong password |
+| 403 | `forbidden` | Account blocked, or a teacher calls an admin endpoint |
+| 404 | `not_found` | No such book, unit, exercise, track, video or lesson |
+| 409 | `conflict` | Username already taken |
+| 422 | `validation_error` | Request body is invalid (`message` names the field) |
+| 429 | `too_many_requests` | Too many failed logins |
+
+## 4. How the content is organised
+
+- **12 books.** Book id = `<level>-<part>`. Levels: `beginner`, `elementary`,
+  `pre-intermediate`, `intermediate`, `upper-intermediate`, `advanced`. Part: `sb`
+  (Student's Book) or `wb` (Workbook). Example: `elementary-sb`.
+- **Units:** Beginner has 14, every other level 12.
+- **Track id** is the number printed next to the 🔊 icon in the book: `"1.13"` = unit 1,
+  track 13. Teachers see the same number in the book and on the site.
+- **Exercise numbers restart in every section** of a unit, so "exercise 2" can appear
+  several times in one unit. Always use the exercise `id` from the API.
+- **Not everything exists for every book.** Check the flags and handle empty values:
+
+| Book | Audio | Video | Exercises + answers | Transcripts | Lesson plans |
+|---|---|---|---|---|---|
+| Beginner, Elementary, Pre-Intermediate, Intermediate SB | yes | yes | yes | most | yes |
+| Upper-Intermediate SB | yes | yes | no | some | no |
+| Advanced SB | yes | yes | no | most | no |
+| Elementary, Upper-Intermediate, Advanced WB | yes | no | no | no | no |
+| Beginner, Pre-Intermediate, Intermediate WB | no | no | no | no | no |
+
+  - `answers_available: false` → show "Answers are not added yet".
+  - `transcript: null` → hide the transcript button.
+  - Unit `title` can be `""` (Upper-Intermediate, Advanced) → show "Unit 3".
+  - `page` can be `null`. `answers` can be `[]` (e.g. speaking exercises).
+
+## 5. Screens and the requests they need
+
+| Screen | Request |
+|---|---|
+| Book list | `GET /books` |
+| Units of a book | `GET /books/{book_id}/units` |
+| Unit page | `GET /books/{book_id}/units/{unit}` (one request: sections, exercises, tracks, videos) |
+| "Show answer" button | `GET /exercises/{exercise_id}` |
+| All answers of a unit | `GET /books/{book_id}/units/{unit}/answers` |
+| Listening player | `GET /books/{book_id}/tracks/{track_id}` |
+| Unit videos | `GET /books/{book_id}/units/{unit}/videos` (one video: `GET /videos/{video_id}`) |
+| Lesson plan | `GET /courses/{level}/lessons`, `GET /courses/{level}/lessons/{number}` |
+| Admin: teachers | `GET/POST /admin/teachers`, `PATCH/DELETE /admin/teachers/{id}` |
+
+Example responses (real data, shortened):
+
+```jsonc
+// GET /books → list of these
+{ "id": "elementary-sb", "level": "elementary", "part": "sb",
+  "title": "Headway Elementary Student's Book", "edition": 5, "units_count": 12,
+  "answers_available": true, "transcripts_available": true }
+
+// GET /books/elementary-sb/units → list of these
+{ "number": 1, "title": "Nice to meet you!", "tracks_count": 16, "videos_count": 2 }
+
+// GET /books/elementary-sb/units/1  (no answers here, so it stays small)
+{ "book_id": "elementary-sb", "number": 1, "title": "Nice to meet you!",
+  "sections": [
+    { "title": "Personal information",
+      "exercises": [ { "id": 2374, "number": 2, "page": 11, "track_ids": ["1.4"], "has_answers": true } ] }
+  ],
+  "tracks": [ { "id": "1.13", "title": "Where's Maria?", "duration_sec": 66 } ],
+  "videos": [ { "id": 42, "unit": 1, "kind": "opener", "title": "Unit 1 opener", "duration_sec": 103 },
+              { "id": 35, "unit": 1, "kind": "main", "title": "London", "duration_sec": 528 } ] }
+
+// GET /exercises/2374
+{ "id": 2374, "number": 2, "page": 11, "track_ids": ["1.4"], "book_id": "elementary-sb",
+  "unit": 1, "section": "Personal information",
+  "instruction": "Focus attention on the gapped questions ...",   // Teacher's Book notes
+  "answers": [ { "item": "1", "text": "..." }, { "item": null, "text": "free text answer" } ],
+  "note": null }                                                  // or "Students' own answers"
+
+// GET /books/elementary-sb/tracks/1.13
+{ "id": "1.13", "title": "Where's Maria?", "duration_sec": 66, "book_id": "elementary-sb",
+  "unit": 1, "exercise_ids": [], "transcript": "A = Andrew M = Maria ...",
+  "stream_url": "https://api.myschool.memortech.uz/media/audio/elementary-sb/1.13.mp3?md5=...&expires=..." }
+
+// GET /books/elementary-sb/units/1/videos → list of these
+{ "id": 35, "unit": 1, "kind": "main", "title": "London", "duration_sec": 528,
+  "stream_url": "https://api.myschool.memortech.uz/media/video/elementary-sb/unit-01-main.mp4?md5=...&expires=..." }
+
+// GET /courses/elementary/lessons/1   (lessons exist for Beginner to Intermediate)
+{ "level": "elementary", "number": 1, "unit": 1, "title": "Nice to meet you!",
+  "sb_pages": "9-15", "tb_pages": "17-25", "wb_homework_pages": "6-8",
+  "extra": ["Focus: reading and listening", "Presentation topic: London (TB p167-168)"],
+  "exercise_ids": [2369, 2370, 2371], "track_ids": ["1.1", "1.2", "1.4"], "video_ids": [35, 42] }
+```
+
+Notes:
+- `answers[].item` is `"1"`, `"2"`, ... for numbered items and `null` for free text.
+- `instruction` is the Teacher's Book note for the exercise: useful as "Teacher's notes".
+- Video `kind`: `"opener"` (short unit opener) or `"main"` (the "Watch a video" film).
+- A lesson gives ids only; load the exercises, tracks and videos with the requests above.
+
+## 6. Audio and video
+
+- `stream_url` is a **signed https link, valid for 2 hours**. Put it straight into
+  `<audio src>` or `<video src>`. It needs no `Authorization` header: the signature is the
+  permission. Seeking works (the server supports HTTP Range requests).
+- After 2 hours the link returns `403`. Listen for the media element's `error` event,
+  fetch the track or video again for a fresh link, and continue from `currentTime`:
+
+```ts
+audio.addEventListener("error", async () => {
+  const position = audio.currentTime;
+  const track = await api<{ stream_url: string }>(`/books/${bookId}/tracks/${trackId}`);
+  audio.src = track.stream_url;
+  audio.currentTime = position;
+  await audio.play();
+}, { once: true });
+```
+
+- **E-board performance** (the old demo was slow there): use `preload="none"` for audio
+  in lists and `preload="metadata"` for video, and do not create a player for every track
+  of a unit at once.
+
+## 7. Admin screens (role `admin` only)
+
+| Request | Body | Result |
+|---|---|---|
+| `GET /admin/teachers` | | list of `{ id, username, full_name, role, is_active, created_at }` |
+| `POST /admin/teachers` | `{ "username", "full_name", "password" }` | `201` + teacher; `409` if the username is taken |
+| `PATCH /admin/teachers/{id}` | any of `full_name`, `password`, `is_active` | changed teacher |
+| `DELETE /admin/teachers/{id}` | | `204` |
+
+- Username: 3–50 characters, letters, digits, `.`, `_`, `-`. Password: at least 8 characters.
+- Blocking (`is_active: false`) logs the teacher out at once. After a password reset their
+  current session ends within an hour (the refresh token stops working).
+- An admin cannot block or delete their own account (`400`).
+
+## 8. Performance tips
+
+- Content never changes during the day, so cache GET responses on the client (for example
+  TanStack Query with a long `staleTime`). Do not keep a `stream_url` longer than about
+  1.5 hours.
+- The unit page needs one request; load answers only when the teacher asks for them.
+
+## 9. Tell the backend developer
+
+- Your frontend's address (local and production) for CORS.
+- A wrong or missing answer: send the exercise `id` and what is wrong.
+- Any field or endpoint you need changed or added.
