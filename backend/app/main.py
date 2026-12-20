@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import Settings, get_settings
 from app.errors import register_error_handlers
+from app.middleware import ContentCacheMiddleware, SlowRequestLogMiddleware
 from app.routers import admin, auth, content, health, lessons
 
 API_PREFIX = "/api/v1"
@@ -20,6 +21,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                   docs_url=DOCS_URL if docs else None,
                   openapi_url=f"{API_PREFIX}/openapi.json" if docs else None)
     register_error_handlers(app)
+    # Added first = innermost, so CORS (added below) also covers 304 answers.
+    app.add_middleware(ContentCacheMiddleware)
+    app.add_middleware(SlowRequestLogMiddleware)
     origins = settings.cors_origin_list()
     if origins:
         # Tokens travel in the Authorization header, not cookies, so no credentials mode.

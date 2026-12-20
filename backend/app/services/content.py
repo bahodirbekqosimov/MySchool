@@ -50,9 +50,22 @@ def get_book(db: Session, book_id: str) -> Book:
     return book
 
 
-def get_unit(db: Session, book_id: str, number: int) -> Unit:
+# Load a unit with everything its page shows in a few queries instead of one per row.
+UNIT_PAGE_OPTIONS = (
+    selectinload(Unit.sections).selectinload(Section.exercises).selectinload(Exercise.tracks),
+    selectinload(Unit.sections).selectinload(Section.exercises).selectinload(Exercise.answers),
+    selectinload(Unit.tracks),
+    selectinload(Unit.videos),
+)
+
+
+def get_unit(db: Session, book_id: str, number: int, full: bool = False) -> Unit:
+    """Return the unit (404 if missing). full=True also loads sections, exercises, tracks, videos."""
     get_book(db, book_id)
-    unit = db.scalar(select(Unit).where(Unit.book_id == book_id, Unit.number == number))
+    query = select(Unit).where(Unit.book_id == book_id, Unit.number == number)
+    if full:
+        query = query.options(*UNIT_PAGE_OPTIONS)
+    unit = db.scalar(query)
     if unit is None:
         raise AppError(404, f"Unit {number} does not exist in book {book_id}")
     return unit
@@ -82,7 +95,7 @@ def list_units(db: Session, book_id: str) -> list[dict]:
 
 def unit_detail(db: Session, book_id: str, number: int) -> dict:
     """One unit: sections with exercises (no answers), tracks and videos."""
-    unit = get_unit(db, book_id, number)
+    unit = get_unit(db, book_id, number, full=True)
     return {
         "book_id": book_id, "number": unit.number, "title": unit.title,
         "sections": [{"title": section.title,
@@ -95,7 +108,7 @@ def unit_detail(db: Session, book_id: str, number: int) -> dict:
 
 def unit_answers(db: Session, book_id: str, number: int) -> list[dict]:
     """Every exercise of a unit with its answers."""
-    unit = get_unit(db, book_id, number)
+    unit = get_unit(db, book_id, number, full=True)
     return [exercise_dict(exercise, True) for section in unit.sections for exercise in section.exercises]
 
 

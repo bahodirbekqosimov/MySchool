@@ -96,3 +96,28 @@ def test_lessons(client, teacher_headers, sample_book):
     assert lesson["exercise_ids"] == [sample_book["exercise_id"]]  # exercise is on page 15
     assert lesson["track_ids"] == ["1.13"] and lesson["video_ids"] == [sample_book["video_id"]]
     assert client.get(f"{API}/courses/advanced/lessons", headers=teacher_headers).status_code == 404
+
+
+def test_content_has_etag_and_304(client, teacher_headers, sample_book):
+    first = client.get(f"{API}/books", headers=teacher_headers)
+    assert first.headers["cache-control"] == "private, max-age=300"
+    etag = first.headers["etag"]
+    second = client.get(f"{API}/books", headers={**teacher_headers, "If-None-Match": etag})
+    assert second.status_code == 304
+    # Personal and admin answers are never cached.
+    assert "etag" not in client.get(f"{API}/auth/me", headers=teacher_headers).headers
+
+
+def test_unit_page_uses_few_queries(client, teacher_headers, sample_book):
+    from sqlalchemy import event
+    from app.db import engine
+    from app.services import content
+    queries = []
+    listener = lambda *args: queries.append(1)  # noqa: E731
+    event.listen(engine, "before_cursor_execute", listener)
+    try:
+        with SessionLocal() as db:
+            content.unit_detail(db, "elementary-sb", 1)
+    finally:
+        event.remove(engine, "before_cursor_execute", listener)
+    assert len(queries) <= 10
