@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Start the whole backend locally in Docker (on this computer) for testing.
 # The first run creates local.env with random secrets (local only, never for the server)
-# and loads the book content. API docs: http://localhost:8088/api/v1/docs
+# and loads the book content. API docs: http://localhost:8088/docs
 # Stop it with scripts/local_down.sh; the data stays for the next start.
 set -euo pipefail
 
@@ -18,7 +18,7 @@ POSTGRES_DB=myschool
 JWT_SECRET=$(openssl rand -hex 32)
 MEDIA_SECRET=$(openssl rand -hex 32)
 MEDIA_DIR=./media
-HTTP_PORT=$PORT
+HTTP_PORT=127.0.0.1:$PORT
 CORS_ORIGINS=http://localhost:5173,http://localhost:3000
 MEDIA_BASE_URL=http://localhost:$PORT
 DOCS_ENABLED=true
@@ -41,7 +41,7 @@ if [ "$(count_rows books)" = "0" ]; then
 fi
 
 echo
-echo "Backend is running locally: http://localhost:$PORT/api/v1/docs"
+echo "Backend is running locally: http://localhost:$PORT/docs"
 if [ "$(count_rows users)" = "0" ]; then
     echo "Create your admin account (it asks for a password):"
     echo "  docker compose --env-file $ENV_FILE -p $PROJECT exec api python -m app.cli create-admin admin \"Your Name\""

@@ -42,7 +42,7 @@ Tests use the `myschool_test` database and Redis DB 15:
 ## Run the whole stack locally in Docker
 
 ```bash
-scripts/local_up.sh     # from the project root; API docs at http://localhost:8088/api/v1/docs
+scripts/local_up.sh     # from the project root; API docs at http://localhost:8088/docs
 scripts/local_down.sh   # stop (data is kept)
 ```
 

@@ -7,16 +7,17 @@ from app.errors import register_error_handlers
 from app.routers import admin, auth, content, health, lessons
 
 API_PREFIX = "/api/v1"
+DOCS_URL = "/docs"
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     """Build the FastAPI app with routers, error handlers and CORS."""
     settings = settings or get_settings()
     settings.check_production()
-    # Docs live under /api/v1 so they are reachable through nginx, which only proxies /api/.
+    # Swagger UI at /docs (nginx passes /docs to the API); the schema stays under /api/v1.
     docs = settings.docs_enabled
     app = FastAPI(title="MySchool Headway API", version="1.0.0", redoc_url=None,
-                  docs_url=f"{API_PREFIX}/docs" if docs else None,
+                  docs_url=DOCS_URL if docs else None,
                   openapi_url=f"{API_PREFIX}/openapi.json" if docs else None)
     register_error_handlers(app)
     origins = settings.cors_origin_list()

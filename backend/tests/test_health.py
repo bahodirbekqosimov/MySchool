@@ -43,5 +43,6 @@ def test_cors_allows_configured_frontend():
     assert response.headers["access-control-allow-origin"] == "https://front.example.uz"
 
 
-def test_docs_are_under_api_prefix(client):
+def test_docs_page_and_schema(client):
+    assert client.get("/docs").status_code == 200
     assert client.get("/api/v1/openapi.json").status_code == 200

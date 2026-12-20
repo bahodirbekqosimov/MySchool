@@ -80,7 +80,7 @@ curl http://SERVER/api/v1/health
 # {"status":"ok","database":"ok","redis":"ok"}
 ```
 
-Then log in through the API docs at `http://SERVER/api/v1/docs`, open a track
+Then log in through the API docs at `http://SERVER/docs`, open a track
 (`GET /books/elementary-sb/tracks/1.1`) and open its `stream_url` in the browser:
 the audio should play. The same link after 2 hours, or with a changed `md5`, must give 403.
 
@@ -96,8 +96,9 @@ The script puts the system nginx in front of the backend on ports 80/443 and get
 Let's Encrypt certificate with certbot (it asks for your e-mail and for agreement to the
 Let's Encrypt terms). The certificate renews itself.
 
-After that, set `MEDIA_BASE_URL=https://api.example.uz` (and `CORS_ORIGINS` to the
-frontend's `https://` address) in `.env` and run `docker compose up -d`.
+After that, in `.env` set `MEDIA_BASE_URL=https://api.example.uz`, `CORS_ORIGINS` to the
+frontend's `https://` address, and `HTTP_PORT=127.0.0.1:8800` so the backend port is
+reachable only through HTTPS. Then run `docker compose up -d`.
 
 ## 8. Backups
 

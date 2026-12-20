@@ -16,7 +16,7 @@ e-board) to play listenings, show videos, and see exercise answers for the
 | Item | Value |
 |---|---|
 | Base URL | `https://<server>/api/v1` |
-| Interactive docs | `https://<server>/api/v1/docs` (Swagger; can be turned off on the server) |
+| Interactive docs | `https://<server>/docs` (Swagger; can be turned off on the server) |
 | CORS | The frontend's address must be listed in the server's `CORS_ORIGINS` |
 | Format | JSON, UTF-8 |
 | Auth | JWT in header: `Authorization: Bearer <access_token>` |
