@@ -37,7 +37,10 @@ def test_parser_finds_sections_exercises_and_tracks():
     starter, story = unit.sections
     assert [e.number for e in starter.exercises] == [1, 2]
     assert starter.exercises[1].track_codes == ["1.1"]
-    assert "1 A Where were you born?" in starter.exercises[1].answer_lines
+    # "Answers and audioscript": the script stays with the track, the exercise points to it.
+    assert starter.exercises[1].answer_lines == []
+    assert starter.exercises[1].script_track == "1.1"
+    assert "1 A Where were you born?" in unit.transcripts["1.1"][1]
     # "3 'm studying" is an answer item, "2 Focus attention" is the next exercise.
     assert [e.number for e in story.exercises] == [1, 2]
     assert story.exercises[0].answer_lines == ["2 'm living", "9 has", "3 'm studying"]
@@ -63,3 +66,25 @@ def test_split_answers_joins_wrapped_lines():
         ("1", "Probably not; it looks as if they have just met. They probably started talking about their phones."),
         ("2", "Yes."),
     ]
+
+
+def test_exercise_number_on_its_own_line_is_kept():
+    page = "STARTER\nSB p10\n1 Look at the photo.\n2\ne 1.4 Play the recording.\nUnit 1 • Hello\n"
+    unit = parse_teachers_book(page)[0]
+    assert [(e.number, e.track_codes) for e in unit.sections[0].exercises] == [(1, []), (2, ["1.4"])]
+
+
+def test_track_line_with_an_instruction_is_not_a_script_title():
+    page = ("STARTER\nSB p10\n1 Focus attention on the photo of Maria.\n"
+            "e 1.11 Bring the focus back to Maria. Make it clear that\nthe audio is the same.\n"
+            "Unit 1 • Hello\n")
+    unit = parse_teachers_book(page)[0]
+    assert "1.11" not in unit.transcripts
+    exercise = unit.sections[0].exercises[0]
+    assert exercise.track_codes == ["1.11"] and "Bring the focus back" in exercise.instruction
+
+
+def test_missing_section_heading_uses_the_page():
+    page = "e 1.5 At a cafe\nW Here you are.\nM Thank you.\nSB p15\n1 Focus on the chart.\nUnit 1 • Hello\n"
+    unit = parse_teachers_book(page)[0]
+    assert unit.sections[0].title == "Page 15"

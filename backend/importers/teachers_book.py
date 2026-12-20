@@ -81,6 +81,8 @@ def import_unit(db: Session, book_id: str, unit: Unit, parsed: ParsedUnit) -> tu
                 exercise.answers.append(Answer(item=item, text=text, position=index))
             if any(OWN_ANSWERS.search(answer.text) for answer in exercise.answers):
                 exercise.note = "Students' own answers"
+            elif parsed_exercise.script_track:
+                exercise.note = f"The answers are in the audioscript of track {parsed_exercise.script_track}."
             for code in parsed_exercise.track_codes:
                 if code in tracks:
                     exercise.tracks.append(tracks[code])
@@ -88,6 +90,10 @@ def import_unit(db: Session, book_id: str, unit: Unit, parsed: ParsedUnit) -> tu
                     missing += 1
             section.exercises.append(exercise)
             exercise_count += 1
+    # Titles and scripts of these books come only from the Teacher's Book: clear the old
+    # ones first, so a wrong title from an earlier import does not stay.
+    for track in tracks.values():
+        track.title, track.transcript = "", None
     for code, (title, text) in parsed.transcripts.items():
         if code in tracks:
             tracks[code].title = title[:200]
