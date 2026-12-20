@@ -21,6 +21,9 @@ class Settings(BaseSettings):
     jwt_secret: str = "change-me"
     access_token_minutes: int = 60
     refresh_token_days: int = 7
+    # A used refresh token still returns the same new pair for this many seconds
+    # (a page reload during a refresh would otherwise log the teacher out).
+    refresh_grace_seconds: int = 30
 
     # Login rate limit: this many failures in the window blocks the username.
     login_max_failures: int = 5

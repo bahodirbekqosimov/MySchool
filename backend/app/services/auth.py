@@ -1,4 +1,6 @@
 """Login, refresh-token storage in Redis and login rate limiting."""
+import json
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -19,6 +21,10 @@ def _refresh_key(token_id: str) -> str:
 
 def _user_tokens_key(user_id: int) -> str:
     return f"user_refresh:{user_id}"
+
+
+def _grace_key(token_id: str) -> str:
+    return f"refresh_grace:{token_id}"
 
 
 def issue_tokens(user_id: int) -> dict:
@@ -73,13 +79,45 @@ def _take_refresh_token(token: str) -> int:
     return int(user_id)
 
 
+def _grace_pair(token: str) -> dict | None:
+    """The pair a refresh token was exchanged for in the last few seconds, if still usable.
+
+    Why: if the page reloads while a refresh answer is on its way, the browser never gets
+    the new pair and sends the old token again. Within REFRESH_GRACE_SECONDS it gets the
+    same new pair back instead of being logged out. The pair is only given out while its
+    refresh token is still active (not used again, not revoked by logout or blocking).
+    """
+    payload = decode_token(token, "refresh")
+    stored = payload and get_redis().get(_grace_key(payload["jti"]))
+    if not stored:
+        return None
+    pair = json.loads(stored)
+    new_payload = decode_token(pair["refresh_token"], "refresh")
+    if new_payload is None or not get_redis().exists(_refresh_key(new_payload["jti"])):
+        return None
+    return pair
+
+
 def refresh(db: Session, token: str) -> dict:
     """Exchange a refresh token for a new pair (the old one stops working)."""
-    user_id = _take_refresh_token(token)
+    try:
+        user_id = _take_refresh_token(token)
+    except AppError:
+        pair = _grace_pair(token)
+        if pair is None:
+            raise
+        user_id = int(decode_token(token, "refresh")["sub"])
+        user = db.get(User, user_id)
+        if user is None or not user.is_active:
+            raise AppError(403, "This account is blocked")
+        return pair
     user = db.get(User, user_id)
     if user is None or not user.is_active:
         raise AppError(403, "This account is blocked")
-    return issue_tokens(user_id)
+    pair = issue_tokens(user_id)
+    old_token_id = decode_token(token, "refresh")["jti"]
+    get_redis().set(_grace_key(old_token_id), json.dumps(pair), ex=get_settings().refresh_grace_seconds)
+    return pair
 
 
 def logout(token: str) -> None:
