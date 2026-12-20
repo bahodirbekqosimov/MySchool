@@ -86,17 +86,18 @@ the audio should play. The same link after 2 hours, or with a changed `md5`, mus
 
 ## 7. HTTPS
 
-HTTPS needs a domain name pointing to the server. Two simple ways:
+HTTPS needs a domain name whose A record points to the server. Then, on the server:
 
-- **Cloudflare:** add the domain to Cloudflare with the proxy on and SSL mode "Flexible"
-  or "Full". The server keeps listening on port 80.
-- **Let's Encrypt on the server:** get a certificate with `certbot certonly --standalone`
-  (stop the nginx container while it runs), then add a `listen 443 ssl` server block with
-  the certificate paths to `nginx/templates/default.conf.template` and mount
-  `/etc/letsencrypt` into the nginx container.
+```bash
+sudo scripts/setup_https.sh api.example.uz 8800     # the domain and the HTTP_PORT from .env
+```
 
-After HTTPS works, set `MEDIA_BASE_URL` (and `CORS_ORIGINS`) to the `https://` addresses
-and run `docker compose up -d`.
+The script puts the system nginx in front of the backend on ports 80/443 and gets a free
+Let's Encrypt certificate with certbot (it asks for your e-mail and for agreement to the
+Let's Encrypt terms). The certificate renews itself.
+
+After that, set `MEDIA_BASE_URL=https://api.example.uz` (and `CORS_ORIGINS` to the
+frontend's `https://` address) in `.env` and run `docker compose up -d`.
 
 ## 8. Backups
 
