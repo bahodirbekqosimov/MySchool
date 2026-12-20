@@ -9,7 +9,7 @@ import re
 from sqlalchemy import select
 
 from app.db import SessionLocal
-from app.models.content import Answer, Exercise, Section, Track, Unit
+from app.models.content import Answer, Exercise, Page, Section, Track, Unit
 from importers.tb_parser import looks_like_instruction
 
 SPEAKER_LINE = re.compile(r"^[A-Z]{1,2} [A-Z]")  # "M Thank you."
@@ -50,6 +50,13 @@ def main() -> None:
         total += report("Answers that contain a transcript", [
             f"exercise {exercise.id}: {answer.text[:70]!r}"
             for answer, exercise in answers if SPEAKER_KEY.search(answer.text) or TRACK_START.match(answer.text)])
+        printed = {(page.book_id, page.page) for page in db.scalars(select(Page)) if page.page}
+        books_with_pages = {book_id for book_id, _ in printed}
+        exercise_pages = db.execute(select(Unit.book_id, Exercise.page).join(Section, Exercise.section_id == Section.id)
+                                    .join(Unit).where(Exercise.page.is_not(None)).distinct()).all()
+        total += report("Exercise pages with no page image (book has pages)", [
+            f"{book_id} page {page}" for book_id, page in exercise_pages
+            if book_id in books_with_pages and (book_id, page) not in printed])
     print(f"\nSections named after their page (heading missing in the PDF text): {untitled}")
     print("No problems found." if total == 0 else f"Problems found: {total}")
 

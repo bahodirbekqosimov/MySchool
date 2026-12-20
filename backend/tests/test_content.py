@@ -121,3 +121,21 @@ def test_unit_page_uses_few_queries(client, teacher_headers, sample_book):
     finally:
         event.remove(engine, "before_cursor_execute", listener)
     assert len(queries) <= 10
+
+
+def test_book_pages(client, teacher_headers, sample_book):
+    from app.models.content import Page
+    with SessionLocal() as db:
+        db.add_all([Page(book_id="elementary-sb", index=1, page=None, width=1600, height=2017,
+                         file_path="pages/elementary-sb/0001.webp"),
+                    Page(book_id="elementary-sb", index=16, page=15, width=1600, height=2017,
+                         file_path="pages/elementary-sb/0016.webp")])
+        db.get(Book, "elementary-sb").pages_available = True
+        db.commit()
+    data = client.get(f"{API}/books/elementary-sb/pages", headers=teacher_headers).json()
+    assert [(p["index"], p["page"]) for p in data["pages"]] == [(1, None), (16, 15)]
+    assert data["pages"][1]["image_url"].startswith("/media/pages/elementary-sb/0016.webp?md5=")
+    assert "file_path" not in data["pages"][0]
+    books = client.get(f"{API}/books", headers=teacher_headers).json()
+    assert books[0]["pages_available"] is True
+    assert client.get(f"{API}/books/nope/pages", headers=teacher_headers).status_code == 404

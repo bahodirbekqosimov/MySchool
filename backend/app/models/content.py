@@ -26,6 +26,7 @@ class Book(Base):
     position: Mapped[int] = mapped_column(Integer, default=0)  # sort order in lists
     answers_available: Mapped[bool] = mapped_column(Boolean, default=False)
     transcripts_available: Mapped[bool] = mapped_column(Boolean, default=False)
+    pages_available: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
 
     units: Mapped[list["Unit"]] = relationship(back_populates="book", order_by="Unit.number")
 
@@ -127,3 +128,19 @@ class Video(Base):
     file_path: Mapped[str] = mapped_column(String(255))
 
     unit: Mapped[Unit] = relationship(back_populates="videos")
+
+
+class Page(Base):
+    """One page of a book as an image. index = order in the PDF (from 1); page = the number
+    printed on it (None for covers and pages without a number)."""
+
+    __tablename__ = "pages"
+    __table_args__ = (UniqueConstraint("book_id", "index"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    book_id: Mapped[str] = mapped_column(ForeignKey("books.id", ondelete="CASCADE"), index=True)
+    index: Mapped[int] = mapped_column(Integer)
+    page: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    width: Mapped[int] = mapped_column(Integer)
+    height: Mapped[int] = mapped_column(Integer)
+    file_path: Mapped[str] = mapped_column(String(255))  # relative to MEDIA_ROOT

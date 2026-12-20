@@ -54,3 +54,19 @@ def book_track_codes(tracks_per_unit: list[int]) -> list[tuple[int, int]]:
     """Return every (unit, track) in book order, e.g. [(1, 1), ..., (1, 12), (2, 1), ...]."""
     return [(unit, track) for unit, count in enumerate(tracks_per_unit, start=1)
             for track in range(1, count + 1)]
+
+# PDF file name pattern of each book whose pages are shown as images (importers/pages.py).
+PAGE_PDFS = {
+    "beginner-sb": "*Headway_Beginner_Student*.pdf",
+    "elementary-sb": "*Headway_Elementary_Student*.pdf",
+    "pre-intermediate-sb": "Headway Pre-Intermediate Student's Book*.pdf",
+    "intermediate-sb": "*Headway_Intermediate_Student*.pdf",
+    "upper-intermediate-sb": "*Headway_Upper_Intermediate_Student*.pdf",
+    "advanced-sb": "*Headway_Advanced_Student*.pdf",
+    "beginner-wb": "Headway Beginner Workbook*.pdf",
+    "elementary-wb": "Headway Elementary Workbook*.pdf",
+    "pre-intermediate-wb": "Headway Pre-Intermediate WorkBook*.pdf",
+    "intermediate-wb": "Headway Intermediate. Workbook*.pdf",
+    "upper-intermediate-wb": "Headway. Upper-Intermediate. Workbook*.pdf",
+    "advanced-wb": "Headway. Advanced. Workbook*.pdf",
+}

@@ -14,6 +14,7 @@ class BookOut(BaseModel):
     units_count: int
     answers_available: bool
     transcripts_available: bool
+    pages_available: bool
 
 
 class UnitSummaryOut(BaseModel):
@@ -118,3 +119,19 @@ class LessonOut(BaseModel):
     exercise_ids: list[int]
     track_ids: list[str]
     video_ids: list[int]
+
+
+class PageOut(BaseModel):
+    """One book page image. index = order in the PDF; page = number printed on it (None for
+    covers). The page of an exercise is the page where its section starts."""
+
+    index: int
+    page: int | None
+    width: int
+    height: int
+    image_url: str
+
+
+class BookPagesOut(BaseModel):
+    book_id: str
+    pages: list[PageOut]

@@ -4,8 +4,8 @@ from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.deps import get_current_user
-from app.schemas.content import (BookOut, ExerciseOut, TrackOut, UnitOut, UnitSummaryOut,
-                                 VideoOut)
+from app.schemas.content import (BookOut, BookPagesOut, ExerciseOut, TrackOut, UnitOut,
+                                 UnitSummaryOut, VideoOut)
 from app.services import content
 from app.services.cache import cached
 
@@ -62,3 +62,10 @@ def get_unit_videos(book_id: str, unit: int, db: Session = Depends(get_db)):
 def get_video(video_id: int, db: Session = Depends(get_db)):
     data = cached(f"video:{video_id}", lambda: content.video_detail(db, video_id))
     return content.with_stream_url(data)
+
+
+@router.get("/books/{book_id}/pages", response_model=BookPagesOut)
+def get_book_pages(book_id: str, db: Session = Depends(get_db)):
+    """Every page of a book as an image, with signed links (valid at least 2 hours)."""
+    data = cached(f"pages:{book_id}", lambda: content.book_pages(db, book_id))
+    return content.with_image_urls(data)

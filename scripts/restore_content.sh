@@ -22,7 +22,7 @@ compose=(docker compose --env-file "$ENV_FILE")
 
 # Empty the content tables first, so the restore can run again without duplicates.
 "${compose[@]}" exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -c \
-    "TRUNCATE lessons, exercise_tracks, answers, exercises, sections, videos, tracks, units, books RESTART IDENTITY CASCADE;"'
+    "TRUNCATE pages, lessons, exercise_tracks, answers, exercises, sections, videos, tracks, units, books RESTART IDENTITY CASCADE;"'
 
 "${compose[@]}" exec -T postgres sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" \
     --data-only --disable-triggers --single-transaction --no-owner' < "$DUMP_FILE"

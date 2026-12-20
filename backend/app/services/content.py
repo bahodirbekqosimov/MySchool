@@ -9,13 +9,14 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.errors import AppError
 from app.media_links import sign_media_path
-from app.models.content import Book, Exercise, Section, Track, Unit, Video
+from app.models.content import Book, Exercise, Page, Section, Track, Unit, Video
 
 
 def book_dict(book: Book) -> dict:
     return {"id": book.id, "level": book.level, "part": book.part, "title": book.title,
             "edition": book.edition, "units_count": len(book.units),
-            "answers_available": book.answers_available, "transcripts_available": book.transcripts_available}
+            "answers_available": book.answers_available, "transcripts_available": book.transcripts_available,
+            "pages_available": book.pages_available}
 
 
 def track_summary(track: Track) -> dict:
@@ -153,3 +154,19 @@ def strip_file_paths(unit: dict) -> dict:
     unit["videos"] = [{key: value for key, value in video.items() if key != "file_path"}
                       for video in unit["videos"]]
     return unit
+
+
+def book_pages(db: Session, book_id: str) -> dict:
+    """Every page of a book in PDF order. Image paths are signed later (links expire)."""
+    get_book(db, book_id)
+    pages = db.scalars(select(Page).where(Page.book_id == book_id).order_by(Page.index))
+    return {"book_id": book_id,
+            "pages": [{"index": page.index, "page": page.page, "width": page.width, "height": page.height,
+                       "file_path": page.file_path} for page in pages]}
+
+
+def with_image_urls(data: dict) -> dict:
+    """Replace each page's private file_path with a freshly signed image_url."""
+    pages = [{**{key: value for key, value in page.items() if key != "file_path"},
+              "image_url": sign_media_path(page["file_path"])} for page in data["pages"]]
+    return {"book_id": data["book_id"], "pages": pages}
