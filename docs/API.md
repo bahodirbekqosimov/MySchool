@@ -18,6 +18,7 @@ e-board) to play listenings, show videos, and see exercise answers for the
 | Base URL | `https://<server>/api/v1` |
 | Interactive docs | `https://<server>/docs` (Swagger; can be turned off on the server) |
 | CORS | The frontend's address must be listed in the server's `CORS_ORIGINS` |
+| Caching | Content `GET` answers have an `ETag` and `Cache-Control: private, max-age=300`; send `If-None-Match` to get `304` when nothing changed |
 | Format | JSON, UTF-8 |
 | Auth | JWT in header: `Authorization: Bearer <access_token>` |
 | Dates | ISO 8601, UTC (`2026-12-17T10:00:00Z`) |
@@ -110,7 +111,9 @@ Response `200`:
 Request: `{ "refresh_token": "eyJ..." }`
 
 Response `200`: same shape as login. The old refresh token stops working
-(rotation).
+(rotation). If the same old token comes again within **30 seconds** (for example the
+page reloaded while the answer was on its way), the API returns the same new pair
+instead of `401`, as long as that pair has not been used or logged out.
 
 ### `POST /auth/logout`
 
@@ -145,13 +148,16 @@ Request: `{ "refresh_token": "eyJ..." }` → `204`. The refresh token is revoked
     "edition": 5,
     "units_count": 12,
     "answers_available": true,
-    "transcripts_available": true
+    "transcripts_available": true,
+    "pages_available": true
   }
 ]
 ```
 
 `answers_available: false` means the answers are not imported yet (for now:
 Upper-Intermediate and Advanced). Show "Answers are not added yet" in the UI.
+`pages_available: true` means the book's pages can be shown as images
+(`GET /books/{book_id}/pages`).
 
 ### `GET /books/{book_id}`
 
@@ -223,8 +229,13 @@ can be one page earlier than the exercise itself.
 
 - `answers` is a list. For numbered items `item` is `"1"`, `"2"`, ...;
   for free text it is `null`.
-- `note` holds extra text such as `"Students' own answers"`.
+- `note` holds extra text such as `"Students' own answers"`, or
+  `"The answers are in the audioscript of track 1.3."` when the Teacher's Book gives the
+  answers as a script; then `answers` can be `[]` and the script is the track's
+  `transcript`.
 - If the book has no answers yet, `answers` is `[]`.
+- `page` is the Student's Book page where the exercise's section starts.
+- A section's `title` is `"Page 15"` when the Teacher's Book has no heading for it.
 
 ### `GET /books/{book_id}/units/{unit}/answers`
 
@@ -289,12 +300,39 @@ One video, same object as above.
 `<audio>` and `<video>` tags cannot send the `Authorization` header, so media
 files are protected with **signed links** instead of JWT.
 
-- The API returns `stream_url` with `md5` and `expires` parameters.
-- The link works for **2 hours**. After that nginx returns `403`; fetch the
-  track or video again to get a fresh link.
+- The API returns `stream_url` (and `image_url` for book pages) with `md5` and
+  `expires` parameters.
+- A link stays **the same for the whole clock hour** and works for **at least
+  2 hours** (up to 3). Same URL means the browser can use its cache. After it expires
+  nginx returns `403`; fetch the track, video or pages again to get a fresh link.
 - nginx serves the file and supports HTTP `Range` requests (`206 Partial
   Content`), so seeking and partial loading work out of the box.
 - Media files are cached by the browser (`Cache-Control: private, max-age=7200`).
+
+---
+
+## 8a. Book pages
+
+### `GET /books/{book_id}/pages`
+
+Every page of the book as a WebP image (about 1600 px wide), in PDF order.
+
+```json
+{
+  "book_id": "elementary-sb",
+  "pages": [
+    { "index": 1, "page": null, "width": 1600, "height": 2017,
+      "image_url": "https://<server>/media/pages/elementary-sb/0001.webp?md5=...&expires=..." },
+    { "index": 16, "page": 15, "width": 1600, "height": 2017, "image_url": "..." }
+  ]
+}
+```
+
+- `index`: order in the PDF, from 1.
+- `page`: the number printed on the page; `null` for covers and pages without one.
+  It is the same numbering as the exercises' `page`.
+- `image_url` is a signed link like the audio and video links (section 8).
+- Available for all Student's Books and Workbooks (`pages_available`).
 
 ---
 

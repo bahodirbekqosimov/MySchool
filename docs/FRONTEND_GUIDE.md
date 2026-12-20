@@ -33,7 +33,9 @@ POST /auth/login
 - **Refresh tokens work once.** `POST /auth/refresh` with `{ "refresh_token": "..." }`
   returns a new pair, and the old refresh token stops working. If several requests get
   401 at the same time, run **one** refresh and let all of them wait for it (see the code
-  below); two parallel refreshes would log the teacher out.
+  below); two parallel refreshes would log the teacher out. If the page reloads while a
+  refresh is on its way, sending the same old refresh token again within 30 seconds
+  returns the same new pair, so the teacher stays logged in.
 - Logout: `POST /auth/logout` with `{ "refresh_token": "..." }` → `204`, then forget both tokens.
 - `GET /auth/me` → `{ "id": 7, "username": "teacher1", "full_name": "...", "role": "teacher" }`.
   Show admin screens only when `role` is `"admin"`.
@@ -146,6 +148,10 @@ Every error has the same shape:
   - `transcript: null` → hide the transcript button.
   - Unit `title` can be `""` (Upper-Intermediate, Advanced) → show "Unit 3".
   - `page` can be `null`. `answers` can be `[]` (e.g. speaking exercises).
+  - `note: "The answers are in the audioscript of track 1.3."` → show that track's
+    transcript as the answer.
+  - A section called `"Page 15"` had no heading in the Teacher's Book.
+  - `pages_available: true` → the book's pages can be shown (section 5).
 
 ## 5. Screens and the requests they need
 
@@ -159,6 +165,7 @@ Every error has the same shape:
 | Listening player | `GET /books/{book_id}/tracks/{track_id}` |
 | Unit videos | `GET /books/{book_id}/units/{unit}/videos` (one video: `GET /videos/{video_id}`) |
 | Lesson plan | `GET /courses/{level}/lessons`, `GET /courses/{level}/lessons/{number}` |
+| Book page viewer | `GET /books/{book_id}/pages` |
 | Admin: teachers | `GET/POST /admin/teachers`, `PATCH/DELETE /admin/teachers/{id}` |
 
 Example responses (real data, shortened):
@@ -211,9 +218,26 @@ Notes:
 - Video `kind`: `"opener"` (short unit opener) or `"main"` (the "Watch a video" film).
 - A lesson gives ids only; load the exercises, tracks and videos with the requests above.
 
+**Book pages.** `GET /books/{book_id}/pages` returns every page as a WebP image (about
+1600 px wide, 150–300 KB) in PDF order:
+
+```jsonc
+{ "book_id": "elementary-sb", "pages": [
+  { "index": 1,  "page": null, "width": 1600, "height": 2017, "image_url": "https://api.myschool.memortech.uz/media/pages/elementary-sb/0001.webp?md5=...&expires=..." },
+  { "index": 16, "page": 15,   "width": 1600, "height": 2017, "image_url": "..." } ] }
+```
+
+- `index` is the order in the PDF; `page` is the number printed on the page (`null` for
+  covers). `page` uses the same numbers as the exercises' `page`.
+- An exercise's `page` is the page where its **section starts**; the exercise itself can be
+  on the next page, so let the teacher turn the page.
+- `image_url` is a signed link like `stream_url` (section 6).
+
 ## 6. Audio and video
 
-- `stream_url` is a **signed https link, valid for 2 hours**. Put it straight into
+- `stream_url` (and a page's `image_url`) is a **signed https link**. It stays the same
+  for the whole clock hour, so the browser can reuse its cached copy, and works for at
+  least 2 hours. Put it straight into
   `<audio src>` or `<video src>`. It needs no `Authorization` header: the signature is the
   permission. Seeking works (the server supports HTTP Range requests).
 - After 2 hours the link returns `403`. Listen for the media element's `error` event,
@@ -252,6 +276,8 @@ audio.addEventListener("error", async () => {
 - Content never changes during the day, so cache GET responses on the client (for example
   TanStack Query with a long `staleTime`). Do not keep a `stream_url` longer than about
   1.5 hours.
+- Content answers carry `ETag` and `Cache-Control: private, max-age=300`; the browser
+  revalidates them by itself and gets a small `304` when nothing changed.
 - The unit page needs one request; load answers only when the teacher asks for them.
 
 ## 9. Tell the backend developer
