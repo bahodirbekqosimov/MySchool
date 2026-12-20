@@ -32,7 +32,17 @@ def test_is_junk():
 def test_signed_link_shape():
     url = sign_media_path("audio/elementary-sb/1.13.mp3", now=1000)
     assert url.startswith("/media/audio/elementary-sb/1.13.mp3?md5=")
-    assert url.endswith("&expires=8200")
+    assert url.endswith("&expires=10800")  # end of the first hour (3600) + 2 hours
+
+
+def test_signed_links_stay_the_same_within_an_hour():
+    first = sign_media_path("audio/elementary-sb/1.13.mp3", now=7300)
+    later = sign_media_path("audio/elementary-sb/1.13.mp3", now=10700)
+    next_hour = sign_media_path("audio/elementary-sb/1.13.mp3", now=10900)
+    assert first == later  # same hour -> same URL, so the browser can use its cache
+    assert first != next_hour
+    expires = int(first.rsplit("=", 1)[1])
+    assert expires - 10700 >= 2 * 3600  # still valid for at least 2 hours
 
 
 def test_cd_numbered_tracks_map_to_book_codes():
