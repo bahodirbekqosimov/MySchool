@@ -29,18 +29,22 @@ def video_dict(video: Video) -> dict:
 
 
 def exercise_dict(exercise: Exercise, with_answers: bool) -> dict:
+    """An exercise as a dict. Without answers (unit page) it has the has_answers/has_note
+    flags; with answers it has the answers, the instruction and the Teacher's Book note."""
     data = {"id": exercise.id, "number": exercise.number, "page": exercise.page,
-            "track_ids": [track.code for track in exercise.tracks],
-            "has_answers": bool(exercise.answers)}
-    if with_answers:
-        unit = exercise.section.unit
-        data.update({
-            "book_id": unit.book_id, "unit": unit.number, "section": exercise.section.title,
-            "instruction": exercise.instruction,
-            "answers": [{"item": answer.item, "text": answer.text} for answer in exercise.answers],
-            "note": exercise.note,
-        })
-        del data["has_answers"]
+            "track_ids": [track.code for track in exercise.tracks]}
+    if not with_answers:
+        # Many exercises have no answer lines, only a note such as "The answers are in the
+        # audioscript of track 1.3"; has_note lets the frontend still show an answer button.
+        data.update({"has_answers": bool(exercise.answers), "has_note": bool(exercise.note)})
+        return data
+    unit = exercise.section.unit
+    data.update({
+        "book_id": unit.book_id, "unit": unit.number, "section": exercise.section.title,
+        "instruction": exercise.instruction,
+        "answers": [{"item": answer.item, "text": answer.text} for answer in exercise.answers],
+        "note": exercise.note,
+    })
     return data
 
 

@@ -156,6 +156,8 @@ Har bir xato bir xil ko'rinishda keladi:
   - `page` `null` bo'lishi mumkin. `answers` esa `[]` bo'lishi mumkin (masalan, speaking mashqlarida).
   - `note: "The answers are in the audioscript of track 1.3."` → javob sifatida shu trekning
     transkriptini ko'rsating.
+  - Unit sahifasida `has_note: true` (ko'pincha `has_answers: false` bilan) mashqda shunday
+    izoh borligini bildiradi → `has_answers` yoki `has_note` `true` bo'lsa, javob tugmasini ko'rsating.
   - `"Page 15"` deb nomlangan bo'lim Teacher's Book'da sarlavhasiz bo'lgan.
   - `pages_available: true` → kitob betlarini ko'rsatish mumkin (5-bo'lim).
 
@@ -189,7 +191,8 @@ Javob misollari (haqiqiy ma'lumotlar, qisqartirilgan):
 { "book_id": "elementary-sb", "number": 1, "title": "Nice to meet you!",
   "sections": [
     { "title": "Personal information",
-      "exercises": [ { "id": 2374, "number": 2, "page": 11, "track_ids": ["1.4"], "has_answers": true } ] }
+      "exercises": [ { "id": 2374, "number": 2, "page": 11, "track_ids": ["1.4"], "has_answers": true,
+                       "has_note": false } ] }
   ],
   "tracks": [ { "id": "1.13", "title": "Where's Maria?", "duration_sec": 66 } ],
   "videos": [ { "id": 42, "unit": 1, "kind": "opener", "title": "Unit 1 opener", "duration_sec": 103 },

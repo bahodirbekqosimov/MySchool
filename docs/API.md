@@ -186,7 +186,7 @@ endpoint), so this response stays small.
     {
       "title": "Listening and speaking",
       "exercises": [
-        { "id": 412, "number": 6, "page": 13, "track_ids": ["1.11"], "has_answers": true }
+        { "id": 412, "number": 6, "page": 13, "track_ids": ["1.11"], "has_answers": true, "has_note": false }
       ]
     }
   ],
@@ -203,6 +203,10 @@ endpoint), so this response stays small.
 `page` can be `null` when the page number is unknown. It is the Student's Book
 page where the exercise's section starts (taken from the Teacher's Book), so it
 can be one page earlier than the exercise itself.
+
+`has_note` is `true` when the exercise has a Teacher's Book `note` (see the next
+section), e.g. "The answers are in the audioscript of track 1.3". Such exercises often
+have `has_answers: false`, so show the answer button when either flag is `true`.
 
 ---
 

@@ -45,9 +45,21 @@ def test_unit_detail_has_no_answers_or_paths(client, teacher_headers, sample_boo
     unit = client.get(f"{API}/books/elementary-sb/units/1", headers=teacher_headers).json()
     exercise = unit["sections"][0]["exercises"][0]
     assert exercise == {"id": sample_book["exercise_id"], "number": 6, "page": 15,
-                        "track_ids": ["1.13"], "has_answers": True}
+                        "track_ids": ["1.13"], "has_answers": True, "has_note": False}
     assert unit["tracks"][0]["id"] == "1.13"
     assert "file_path" not in unit["videos"][0]
+
+
+def test_note_only_exercise_has_note(client, teacher_headers, sample_book):
+    """An exercise whose answers are in an audioscript has a note but no answer lines."""
+    with SessionLocal() as db:
+        exercise = db.get(Exercise, sample_book["exercise_id"])
+        exercise.note = "The answers are in the audioscript of track 1.13."
+        exercise.answers = []
+        db.commit()
+    unit = client.get(f"{API}/books/elementary-sb/units/1", headers=teacher_headers).json()
+    exercise = unit["sections"][0]["exercises"][0]
+    assert exercise["has_answers"] is False and exercise["has_note"] is True
 
 
 def test_exercise_answers(client, teacher_headers, sample_book):

@@ -25,13 +25,15 @@ class UnitSummaryOut(BaseModel):
 
 
 class ExerciseSummaryOut(BaseModel):
-    """An exercise on the unit page (without answers)."""
+    """An exercise on the unit page (without answers). has_note: the Teacher's Book note says
+    where the answers are (e.g. in a track's audioscript), even when has_answers is false."""
 
     id: int
     number: int
     page: int | None
     track_ids: list[str]
     has_answers: bool
+    has_note: bool = False  # the default keeps unit pages cached before this field valid
 
 
 class SectionOut(BaseModel):

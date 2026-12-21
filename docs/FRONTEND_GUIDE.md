@@ -150,6 +150,8 @@ Every error has the same shape:
   - `page` can be `null`. `answers` can be `[]` (e.g. speaking exercises).
   - `note: "The answers are in the audioscript of track 1.3."` → show that track's
     transcript as the answer.
+  - Unit page: `has_note: true` (often with `has_answers: false`) means the exercise has
+    such a note → show the answer button when `has_answers` or `has_note` is `true`.
   - A section called `"Page 15"` had no heading in the Teacher's Book.
   - `pages_available: true` → the book's pages can be shown (section 5).
 
@@ -183,7 +185,8 @@ Example responses (real data, shortened):
 { "book_id": "elementary-sb", "number": 1, "title": "Nice to meet you!",
   "sections": [
     { "title": "Personal information",
-      "exercises": [ { "id": 2374, "number": 2, "page": 11, "track_ids": ["1.4"], "has_answers": true } ] }
+      "exercises": [ { "id": 2374, "number": 2, "page": 11, "track_ids": ["1.4"], "has_answers": true,
+                       "has_note": false } ] }
   ],
   "tracks": [ { "id": "1.13", "title": "Where's Maria?", "duration_sec": 66 } ],
   "videos": [ { "id": 42, "unit": 1, "kind": "opener", "title": "Unit 1 opener", "duration_sec": 103 },
