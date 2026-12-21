@@ -43,3 +43,10 @@ def test_next_to_label_links_the_listening_exercise():
     listening = make_exercise(7, 3, 11, ("1.5",))
     found = next_to_label((824, 1078, 840, 1102), 3, page, (1600, 2017), {"1.5": [listening]}, set())
     assert found is listening
+
+
+def test_answer_ranges_fill_a_missed_heading():
+    from importers.workbook_key import answer_ranges
+    # Page 85 has units 1 and 2, the heading of unit 4 was not read, 99 is a misread.
+    headings = [(85, [1, 2]), (86, [3]), (87, []), (88, [99, 5]), (89, [])]
+    assert answer_ranges(headings, 5) == {1: (85, 85), 2: (85, 86), 3: (86, 88), 4: (86, 88), 5: (88, 89)}

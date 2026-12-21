@@ -158,6 +158,8 @@ Every error has the same shape:
   - `part: "rb"` → MySchool's "My Reading Book" (`beginner-rb`, `beginner-plus-rb`,
     `elementary-rb`, `pre-intermediate-rb`): pages only, no units, every `page` is `null`
     (use `index`). Level `beginner-plus` exists only for this book.
+  - Workbook unit `answer_pages: [84, 85]` = printed pages of the Answer key with this unit's
+    answers → an "Answers" button that opens the book at the first one. `null` in other books.
   - `pages_available: true` → the book's pages can be shown (section 5).
 
 ## 5. Screens and the requests they need
@@ -184,7 +186,8 @@ Example responses (real data, shortened):
   "answers_available": true, "transcripts_available": true }
 
 // GET /books/elementary-sb/units → list of these
-{ "number": 1, "title": "Nice to meet you!", "pages": [10, 19], "tracks_count": 16, "videos_count": 2 }
+{ "number": 1, "title": "Nice to meet you!", "pages": [10, 19], "answer_pages": null,
+  "tracks_count": 16, "videos_count": 2 }
 
 // GET /books/elementary-sb/units/1  (no answers here, so it stays small)
 { "book_id": "elementary-sb", "number": 1, "title": "Nice to meet you!", "pages": [10, 19],

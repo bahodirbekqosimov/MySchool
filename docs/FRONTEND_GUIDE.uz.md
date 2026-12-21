@@ -164,6 +164,9 @@ Har bir xato bir xil ko'rinishda keladi:
   - `part: "rb"` → MySchool'ning "My Reading Book" kitoblari (`beginner-rb`, `beginner-plus-rb`,
     `elementary-rb`, `pre-intermediate-rb`): faqat betlar, unit yo'q, hamma `page` `null`
     (`index` dan foydalaning). `beginner-plus` darajasi faqat shu kitobda bor.
+  - Workbook unitidagi `answer_pages: [84, 85]` — kitob oxiridagi Answer key'ning shu unit
+    javoblari turgan bosma betlari → "Javoblar" tugmasi kitobni birinchisida ochadi. Boshqa
+    kitoblarda `null`.
   - `pages_available: true` → kitob betlarini ko'rsatish mumkin (5-bo'lim).
 
 ## 5. Sahifalar va ularga kerakli so'rovlar
@@ -190,7 +193,8 @@ Javob misollari (haqiqiy ma'lumotlar, qisqartirilgan):
   "answers_available": true, "transcripts_available": true }
 
 // GET /books/elementary-sb/units → list of these
-{ "number": 1, "title": "Nice to meet you!", "pages": [10, 19], "tracks_count": 16, "videos_count": 2 }
+{ "number": 1, "title": "Nice to meet you!", "pages": [10, 19], "answer_pages": null,
+  "tracks_count": 16, "videos_count": 2 }
 
 // GET /books/elementary-sb/units/1  (no answers here, so it stays small)
 { "book_id": "elementary-sb", "number": 1, "title": "Nice to meet you!", "pages": [10, 19],

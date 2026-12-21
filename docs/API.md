@@ -172,13 +172,20 @@ One book, same object as in the list above.
 
 ```json
 [
-  { "number": 1, "title": "Getting to know you", "pages": [10, 19], "tracks_count": 16, "videos_count": 2 }
+  { "number": 1, "title": "Getting to know you", "pages": [10, 19], "answer_pages": null,
+    "tracks_count": 16, "videos_count": 2 }
 ]
 ```
 
 `pages` is `[first, last]`: the printed page numbers where the unit starts and ends
 (the same numbers as `page` in `GET /books/{book_id}/pages`), read from the page
 footers. It is `null` when not known. The unit page below has the same field.
+
+`answer_pages` (Workbooks only, else `null`) is `[first, last]` printed page numbers
+of the Answer key at the back of the Workbook that hold this unit's answers. The key
+is shown as page images: OCR of the scanned key text is not reliable enough to turn
+it into answer items. A page can also hold the end of the previous unit or the start
+of the next one.
 
 ### `GET /books/{book_id}/units/{unit}`
 
@@ -192,6 +199,7 @@ endpoint), so this response stays small.
   "number": 1,
   "title": "Getting to know you",
   "pages": [10, 19],
+  "answer_pages": null,
   "sections": [
     {
       "title": "Listening and speaking",
@@ -456,7 +464,8 @@ both books some scripts are printed on the unit pages instead; those tracks have
 
 Workbook audio exists only for Elementary, Upper-Intermediate and Advanced: the
 other Workbooks have listening exercises, but their audio files are not available
-yet. Workbook books have tracks but no exercises or answers yet.
+yet. Workbooks have no exercise list; their answers are the Answer key pages
+(`answer_pages` of each unit).
 
 Answers and transcripts are parsed automatically from the Teacher's Books, so a
 few exercises may be split or merged wrongly. Report such cases with the

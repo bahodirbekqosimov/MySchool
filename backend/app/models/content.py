@@ -44,6 +44,9 @@ class Unit(Base):
     # Printed page numbers where the unit starts and ends (importers/unit_pages.py).
     first_page: Mapped[int | None] = mapped_column(Integer, nullable=True)
     last_page: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # Workbooks: printed pages of the Answer key with this unit's answers (importers/workbook_answers.py).
+    answer_first_page: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    answer_last_page: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     book: Mapped[Book] = relationship(back_populates="units")
     sections: Mapped[list["Section"]] = relationship(

@@ -18,11 +18,13 @@ class BookOut(BaseModel):
 
 
 class UnitSummaryOut(BaseModel):
-    """A unit in the book's unit list. pages = [first, last] printed page (None if unknown)."""
+    """A unit in the book's unit list. pages = [first, last] printed page (None if unknown);
+    answer_pages = the same for the Workbook Answer key pages with the unit's answers."""
 
     number: int
     title: str
-    pages: list[int] | None = None  # the default keeps unit lists cached before this field valid
+    pages: list[int] | None = None  # the defaults keep unit lists cached before these fields valid
+    answer_pages: list[int] | None = None
     tracks_count: int
     videos_count: int
 
@@ -59,12 +61,14 @@ class VideoSummaryOut(BaseModel):
 
 
 class UnitOut(BaseModel):
-    """Everything on one unit page. pages = [first, last] printed page (None if unknown)."""
+    """Everything on one unit page. pages = [first, last] printed page (None if unknown);
+    answer_pages = the Workbook Answer key pages with the unit's answers (None if none)."""
 
     book_id: str
     number: int
     title: str
     pages: list[int] | None = None
+    answer_pages: list[int] | None = None
     sections: list[SectionOut]
     tracks: list[TrackSummaryOut]
     videos: list[VideoSummaryOut]

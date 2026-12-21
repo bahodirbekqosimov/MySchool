@@ -29,6 +29,7 @@ The source PDFs and zips are not in git. Point the importers at the folder that 
 .venv/bin/python -m importers.pages ~/Desktop          # book page images -> MEDIA_ROOT/pages
 .venv/bin/python -m importers.unit_pages               # unit page ranges (OCR of the page footers)
 .venv/bin/python -m importers.hotspots                 # track labels and exercise numbers on the pages
+.venv/bin/python -m importers.workbook_answers         # Workbook Answer key pages of each unit
 ```
 
 Run them in this order: the Teacher's Book import links exercises to tracks that

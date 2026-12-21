@@ -93,6 +93,13 @@ def unit_pages(unit: Unit) -> list[int] | None:
     return [unit.first_page, unit.last_page]
 
 
+def answer_pages(unit: Unit) -> list[int] | None:
+    """[first, last] printed page of the Workbook Answer key with the unit's answers, or None."""
+    if unit.answer_first_page is None or unit.answer_last_page is None:
+        return None
+    return [unit.answer_first_page, unit.answer_last_page]
+
+
 def list_units(db: Session, book_id: str) -> list[dict]:
     """Units of a book with their printed page range and track and video counts."""
     book = get_book(db, book_id)
@@ -101,7 +108,7 @@ def list_units(db: Session, book_id: str) -> list[dict]:
     video_counts = dict(db.execute(select(Video.unit_id, func.count()).where(Video.book_id == book_id)
                                    .group_by(Video.unit_id)).all())
     return [{"number": unit.number, "title": unit.title, "pages": unit_pages(unit),
-             "tracks_count": track_counts.get(unit.id, 0), "videos_count": video_counts.get(unit.id, 0)}
+             "answer_pages": answer_pages(unit), "tracks_count": track_counts.get(unit.id, 0), "videos_count": video_counts.get(unit.id, 0)}
             for unit in book.units]
 
 
@@ -110,6 +117,7 @@ def unit_detail(db: Session, book_id: str, number: int) -> dict:
     unit = get_unit(db, book_id, number, full=True)
     return {
         "book_id": book_id, "number": unit.number, "title": unit.title, "pages": unit_pages(unit),
+        "answer_pages": answer_pages(unit),
         "sections": [{"title": section.title,
                       "exercises": [exercise_dict(exercise, False) for exercise in section.exercises]}
                      for section in unit.sections],

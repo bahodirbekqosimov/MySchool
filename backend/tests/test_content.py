@@ -38,7 +38,7 @@ def test_books_and_units(client, teacher_headers, sample_book):
     books = client.get(f"{API}/books", headers=teacher_headers).json()
     assert books[0]["id"] == "elementary-sb" and books[0]["units_count"] == 1
     units = client.get(f"{API}/books/elementary-sb/units", headers=teacher_headers).json()
-    assert units == [{"number": 1, "title": "Nice to meet you!", "pages": [10, 19],
+    assert units == [{"number": 1, "title": "Nice to meet you!", "pages": [10, 19], "answer_pages": None,
                       "tracks_count": 1, "videos_count": 1}]
 
 
