@@ -167,9 +167,13 @@ One book, same object as in the list above.
 
 ```json
 [
-  { "number": 1, "title": "Getting to know you", "tracks_count": 16, "videos_count": 2 }
+  { "number": 1, "title": "Getting to know you", "pages": [10, 19], "tracks_count": 16, "videos_count": 2 }
 ]
 ```
+
+`pages` is `[first, last]`: the printed page numbers where the unit starts and ends
+(the same numbers as `page` in `GET /books/{book_id}/pages`), read from the page
+footers. It is `null` when not known. The unit page below has the same field.
 
 ### `GET /books/{book_id}/units/{unit}`
 
@@ -182,6 +186,7 @@ endpoint), so this response stays small.
   "book_id": "pre-intermediate-sb",
   "number": 1,
   "title": "Getting to know you",
+  "pages": [10, 19],
   "sections": [
     {
       "title": "Listening and speaking",

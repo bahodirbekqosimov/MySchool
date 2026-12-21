@@ -159,6 +159,8 @@ Har bir xato bir xil ko'rinishda keladi:
   - Unit sahifasida `has_note: true` (ko'pincha `has_answers: false` bilan) mashqda shunday
     izoh borligini bildiradi → `has_answers` yoki `has_note` `true` bo'lsa, javob tugmasini ko'rsating.
   - `"Page 15"` deb nomlangan bo'lim Teacher's Book'da sarlavhasiz bo'lgan.
+  - Unit `pages: [10, 19]` — unit boshlanadigan va tugaydigan bosma bet raqamlari → kitobni
+    birinchisida oching (`GET /books/{book_id}/pages` dagi `page`). Noma'lum bo'lsa `null`.
   - `pages_available: true` → kitob betlarini ko'rsatish mumkin (5-bo'lim).
 
 ## 5. Sahifalar va ularga kerakli so'rovlar
@@ -185,10 +187,10 @@ Javob misollari (haqiqiy ma'lumotlar, qisqartirilgan):
   "answers_available": true, "transcripts_available": true }
 
 // GET /books/elementary-sb/units → list of these
-{ "number": 1, "title": "Nice to meet you!", "tracks_count": 16, "videos_count": 2 }
+{ "number": 1, "title": "Nice to meet you!", "pages": [10, 19], "tracks_count": 16, "videos_count": 2 }
 
 // GET /books/elementary-sb/units/1  (no answers here, so it stays small)
-{ "book_id": "elementary-sb", "number": 1, "title": "Nice to meet you!",
+{ "book_id": "elementary-sb", "number": 1, "title": "Nice to meet you!", "pages": [10, 19],
   "sections": [
     { "title": "Personal information",
       "exercises": [ { "id": 2374, "number": 2, "page": 11, "track_ids": ["1.4"], "has_answers": true,

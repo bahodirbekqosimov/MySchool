@@ -13,7 +13,7 @@ def sample_book():
     with SessionLocal() as db:
         book = Book(id="elementary-sb", level="elementary", part="sb", title="Headway Elementary SB",
                     answers_available=True, transcripts_available=True)
-        unit = Unit(number=1, title="Nice to meet you!")
+        unit = Unit(number=1, title="Nice to meet you!", first_page=10, last_page=19)
         book.units.append(unit)
         db.add(book)
         db.flush()
@@ -38,7 +38,8 @@ def test_books_and_units(client, teacher_headers, sample_book):
     books = client.get(f"{API}/books", headers=teacher_headers).json()
     assert books[0]["id"] == "elementary-sb" and books[0]["units_count"] == 1
     units = client.get(f"{API}/books/elementary-sb/units", headers=teacher_headers).json()
-    assert units == [{"number": 1, "title": "Nice to meet you!", "tracks_count": 1, "videos_count": 1}]
+    assert units == [{"number": 1, "title": "Nice to meet you!", "pages": [10, 19],
+                      "tracks_count": 1, "videos_count": 1}]
 
 
 def test_unit_detail_has_no_answers_or_paths(client, teacher_headers, sample_book):
@@ -46,7 +47,7 @@ def test_unit_detail_has_no_answers_or_paths(client, teacher_headers, sample_boo
     exercise = unit["sections"][0]["exercises"][0]
     assert exercise == {"id": sample_book["exercise_id"], "number": 6, "page": 15,
                         "track_ids": ["1.13"], "has_answers": True, "has_note": False}
-    assert unit["tracks"][0]["id"] == "1.13"
+    assert unit["tracks"][0]["id"] == "1.13" and unit["pages"] == [10, 19]
     assert "file_path" not in unit["videos"][0]
 
 

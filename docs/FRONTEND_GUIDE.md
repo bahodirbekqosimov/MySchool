@@ -153,6 +153,8 @@ Every error has the same shape:
   - Unit page: `has_note: true` (often with `has_answers: false`) means the exercise has
     such a note → show the answer button when `has_answers` or `has_note` is `true`.
   - A section called `"Page 15"` had no heading in the Teacher's Book.
+  - Unit `pages: [10, 19]` = printed first and last page of the unit → open the book
+    at the first one (`page` in `GET /books/{book_id}/pages`). `null` when not known.
   - `pages_available: true` → the book's pages can be shown (section 5).
 
 ## 5. Screens and the requests they need
@@ -179,10 +181,10 @@ Example responses (real data, shortened):
   "answers_available": true, "transcripts_available": true }
 
 // GET /books/elementary-sb/units → list of these
-{ "number": 1, "title": "Nice to meet you!", "tracks_count": 16, "videos_count": 2 }
+{ "number": 1, "title": "Nice to meet you!", "pages": [10, 19], "tracks_count": 16, "videos_count": 2 }
 
 // GET /books/elementary-sb/units/1  (no answers here, so it stays small)
-{ "book_id": "elementary-sb", "number": 1, "title": "Nice to meet you!",
+{ "book_id": "elementary-sb", "number": 1, "title": "Nice to meet you!", "pages": [10, 19],
   "sections": [
     { "title": "Personal information",
       "exercises": [ { "id": 2374, "number": 2, "page": 11, "track_ids": ["1.4"], "has_answers": true,

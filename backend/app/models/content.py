@@ -41,6 +41,9 @@ class Unit(Base):
     book_id: Mapped[str] = mapped_column(ForeignKey("books.id", ondelete="CASCADE"), index=True)
     number: Mapped[int] = mapped_column(Integer)
     title: Mapped[str] = mapped_column(String(120), default="")
+    # Printed page numbers where the unit starts and ends (importers/unit_pages.py).
+    first_page: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    last_page: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     book: Mapped[Book] = relationship(back_populates="units")
     sections: Mapped[list["Section"]] = relationship(

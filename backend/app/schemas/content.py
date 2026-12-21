@@ -18,8 +18,11 @@ class BookOut(BaseModel):
 
 
 class UnitSummaryOut(BaseModel):
+    """A unit in the book's unit list. pages = [first, last] printed page (None if unknown)."""
+
     number: int
     title: str
+    pages: list[int] | None = None  # the default keeps unit lists cached before this field valid
     tracks_count: int
     videos_count: int
 
@@ -56,11 +59,12 @@ class VideoSummaryOut(BaseModel):
 
 
 class UnitOut(BaseModel):
-    """Everything on one unit page."""
+    """Everything on one unit page. pages = [first, last] printed page (None if unknown)."""
 
     book_id: str
     number: int
     title: str
+    pages: list[int] | None = None
     sections: list[SectionOut]
     tracks: list[TrackSummaryOut]
     videos: list[VideoSummaryOut]
