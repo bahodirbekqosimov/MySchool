@@ -33,7 +33,8 @@ def test_page_unit_uses_printed_ranges():
 def test_in_book_order_goes_forward_then_back():
     ordered = [make_exercise(1, 1, 10), make_exercise(2, 2, 10), make_exercise(3, 1, 11), make_exercise(4, 2, 11)]
     assert in_book_order(ordered, 0, 2, 11, set()).id == 2  # forward from the pointer
-    assert in_book_order(ordered, 3, 1, 11, {3}).id == 1  # backward when the one ahead is used
+    assert in_book_order(ordered, 3, 1, 10, {3}).id == 1  # backward, same page, when the one ahead is used
+    assert in_book_order(ordered, 3, 1, 11, {3}) is None  # never one left over from an earlier page
     assert in_book_order(ordered, 0, 2, 20, set()) is None  # its section starts too far back
 
 
