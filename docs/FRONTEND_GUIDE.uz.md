@@ -235,7 +235,9 @@ Izohlar:
 ```jsonc
 { "book_id": "elementary-sb", "pages": [
   { "index": 1,  "page": null, "width": 1600, "height": 2017, "image_url": "https://api.myschool.memortech.uz/media/pages/elementary-sb/0001.webp?md5=...&expires=..." },
-  { "index": 16, "page": 15,   "width": 1600, "height": 2017, "image_url": "..." } ] }
+  { "index": 16, "page": 15,   "width": 1600, "height": 2017, "image_url": "...",
+    "tracks":    [ { "id": "1.13", "x": 9.0, "y": 53.3, "w": 3.8, "h": 1.4 } ],   // track label box
+    "exercises": [ { "id": 2374, "x": 7.4, "y": 54.0 } ] } ] }               // exercise number centre
 ```
 
 - `index` — PDF ichidagi tartib raqami, `page` — betga bosilgan raqam (muqovalarda `null`).
@@ -243,6 +245,13 @@ Izohlar:
 - Mashqning `page` qiymati — uning **bo'limi boshlanadigan bet**. Mashqning o'zi keyingi
   betda bo'lishi mumkin, shuning uchun ustozga betni varaqlash imkonini bering.
 - `image_url` — `stream_url` kabi imzolangan link (6-bo'lim).
+- `tracks` — betga bosilgan trek belgilari: har biri betning chap-yuqori burchagidan
+  foizda olingan to'rtburchak (`x`, `w` — kenglikdan, `y`, `h` — balandlikdan) → Play
+  tugmasini shu yerga qo'ying. `exercises` — har bir mashq raqamining markazi (foizda) →
+  javob (✓) tugmasini shu yerga qo'ying. Ikkalasi ham skaner qilingan betlardan OCR bilan
+  topilgan, shuning uchun ba'zilari tushib qolishi mumkin: bet yonidagi trek va mashqlar
+  ro'yxatini ham qoldiring. Mashq raqamlari faqat mashqlari bor kitoblarda bor
+  (Beginner–Intermediate Student's Book).
 
 ## 6. Audio va video
 

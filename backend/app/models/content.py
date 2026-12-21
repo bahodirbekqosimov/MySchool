@@ -1,5 +1,5 @@
 """Book content models: books, units, sections, exercises, answers, tracks, videos."""
-from sqlalchemy import Boolean, Column, ForeignKey, Integer, String, Table, Text, UniqueConstraint
+from sqlalchemy import JSON, Boolean, Column, ForeignKey, Integer, String, Table, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
@@ -147,3 +147,7 @@ class Page(Base):
     width: Mapped[int] = mapped_column(Integer)
     height: Mapped[int] = mapped_column(Integer)
     file_path: Mapped[str] = mapped_column(String(255))  # relative to MEDIA_ROOT
+    # Button places in % of the page size from its top-left corner (importers/hotspots.py):
+    # track labels [{"id": "1.4", "x", "y", "w", "h"}], exercise numbers [{"id": 2374, "x", "y"}].
+    track_marks: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    exercise_marks: Mapped[list | None] = mapped_column(JSON, nullable=True)

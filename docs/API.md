@@ -332,7 +332,9 @@ Every page of the book as a WebP image (about 1600 px wide), in PDF order.
   "pages": [
     { "index": 1, "page": null, "width": 1600, "height": 2017,
       "image_url": "https://<server>/media/pages/elementary-sb/0001.webp?md5=...&expires=..." },
-    { "index": 16, "page": 15, "width": 1600, "height": 2017, "image_url": "..." }
+    { "index": 16, "page": 15, "width": 1600, "height": 2017, "image_url": "...",
+      "tracks": [ { "id": "1.13", "x": 9.0, "y": 53.3, "w": 3.8, "h": 1.4 } ],
+      "exercises": [ { "id": 2374, "x": 7.4, "y": 54.0 } ] }
   ]
 }
 ```
@@ -341,6 +343,11 @@ Every page of the book as a WebP image (about 1600 px wide), in PDF order.
 - `page`: the number printed on the page; `null` for covers and pages without one.
   It is the same numbering as the exercises' `page`.
 - `image_url` is a signed link like the audio and video links (section 8).
+- `tracks`: track labels printed on the page; each is a box in % of the page width
+  (`x`, `w`) and height (`y`, `h`) from the top-left corner.
+- `exercises`: the centre of each exercise number on the page, in %.
+- Both come from OCR of the scanned pages, so some labels and numbers can be
+  missing. Exercise numbers exist only in books with exercises.
 - Available for all Student's Books and Workbooks (`pages_available`).
 
 ---

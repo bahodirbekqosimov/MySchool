@@ -229,7 +229,9 @@ Notes:
 ```jsonc
 { "book_id": "elementary-sb", "pages": [
   { "index": 1,  "page": null, "width": 1600, "height": 2017, "image_url": "https://api.myschool.memortech.uz/media/pages/elementary-sb/0001.webp?md5=...&expires=..." },
-  { "index": 16, "page": 15,   "width": 1600, "height": 2017, "image_url": "..." } ] }
+  { "index": 16, "page": 15,   "width": 1600, "height": 2017, "image_url": "...",
+    "tracks":    [ { "id": "1.13", "x": 9.0, "y": 53.3, "w": 3.8, "h": 1.4 } ],   // track label box
+    "exercises": [ { "id": 2374, "x": 7.4, "y": 54.0 } ] } ] }               // exercise number centre
 ```
 
 - `index` is the order in the PDF; `page` is the number printed on the page (`null` for
@@ -237,6 +239,12 @@ Notes:
 - An exercise's `page` is the page where its **section starts**; the exercise itself can be
   on the next page, so let the teacher turn the page.
 - `image_url` is a signed link like `stream_url` (section 6).
+- `tracks`: the track labels printed on the page, each a box in % of the page width
+  (`x`, `w`) and height (`y`, `h`) from the top-left corner → put the Play button there.
+  `exercises`: the centre of each exercise number in % → put the answer (✓) button there.
+  Both are found by OCR in the scanned pages, so some can be missing: keep the list of
+  tracks and exercises next to the page. Exercise numbers exist only in books with
+  exercises (Beginner to Intermediate Student's Books).
 
 ## 6. Audio and video
 

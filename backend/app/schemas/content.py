@@ -127,15 +127,37 @@ class LessonOut(BaseModel):
     video_ids: list[int]
 
 
+class PageTrackOut(BaseModel):
+    """A track label on the page image: its box in % of the page width (x, w) and height
+    (y, h), measured from the top-left corner."""
+
+    id: str
+    x: float
+    y: float
+    w: float
+    h: float
+
+
+class PageExerciseOut(BaseModel):
+    """The centre of an exercise number on the page image, in % from the top-left corner."""
+
+    id: int
+    x: float
+    y: float
+
+
 class PageOut(BaseModel):
     """One book page image. index = order in the PDF; page = number printed on it (None for
-    covers). The page of an exercise is the page where its section starts."""
+    covers). The page of an exercise is the page where its section starts. tracks and
+    exercises say where to put Play and answer buttons on the image."""
 
     index: int
     page: int | None
     width: int
     height: int
     image_url: str
+    tracks: list[PageTrackOut] = []  # the defaults keep pages cached before these fields valid
+    exercises: list[PageExerciseOut] = []
 
 
 class BookPagesOut(BaseModel):

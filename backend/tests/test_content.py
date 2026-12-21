@@ -142,11 +142,16 @@ def test_book_pages(client, teacher_headers, sample_book):
         db.add_all([Page(book_id="elementary-sb", index=1, page=None, width=1600, height=2017,
                          file_path="pages/elementary-sb/0001.webp"),
                     Page(book_id="elementary-sb", index=16, page=15, width=1600, height=2017,
-                         file_path="pages/elementary-sb/0016.webp")])
+                         file_path="pages/elementary-sb/0016.webp",
+                         track_marks=[{"id": "1.13", "x": 9.0, "y": 53.3, "w": 3.8, "h": 1.4}],
+                         exercise_marks=[{"id": sample_book["exercise_id"], "x": 7.4, "y": 54.0}])])
         db.get(Book, "elementary-sb").pages_available = True
         db.commit()
     data = client.get(f"{API}/books/elementary-sb/pages", headers=teacher_headers).json()
     assert [(p["index"], p["page"]) for p in data["pages"]] == [(1, None), (16, 15)]
+    assert data["pages"][0]["tracks"] == [] and data["pages"][0]["exercises"] == []
+    assert data["pages"][1]["tracks"] == [{"id": "1.13", "x": 9.0, "y": 53.3, "w": 3.8, "h": 1.4}]
+    assert data["pages"][1]["exercises"] == [{"id": sample_book["exercise_id"], "x": 7.4, "y": 54.0}]
     assert data["pages"][1]["image_url"].startswith("/media/pages/elementary-sb/0016.webp?md5=")
     assert "file_path" not in data["pages"][0]
     books = client.get(f"{API}/books", headers=teacher_headers).json()

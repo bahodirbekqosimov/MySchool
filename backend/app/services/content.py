@@ -173,7 +173,8 @@ def book_pages(db: Session, book_id: str) -> dict:
     pages = db.scalars(select(Page).where(Page.book_id == book_id).order_by(Page.index))
     return {"book_id": book_id,
             "pages": [{"index": page.index, "page": page.page, "width": page.width, "height": page.height,
-                       "file_path": page.file_path} for page in pages]}
+                       "file_path": page.file_path, "tracks": page.track_marks or [],
+                       "exercises": page.exercise_marks or []} for page in pages]}
 
 
 def with_image_urls(data: dict) -> dict:
