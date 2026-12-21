@@ -35,18 +35,19 @@ def find_dark_boxes(page: Image.Image) -> list[Box]:
     return boxes
 
 
-def read_codes(gray: Image.Image, box: Box) -> list[str]:
-    """Possible track codes in a label box, best first.
+def read_codes(gray: Image.Image, box: Box, valid: set[str]) -> list[str]:
+    """The codes from `valid` that the label box can mean, best first.
 
-    The part right of the speaker icon is read first, then the whole box. The icon is
-    often read as a digit ("41.5" for "1.5"), so shorter unit numbers are offered too;
-    the caller keeps a code that exists in the book."""
+    The part right of the speaker icon is read first: the icon is often read as a digit
+    ("41.5" for "1.5"). The whole box is read when that part gives no valid code, e.g.
+    when it cut off the first digit of "10.1"."""
     x0, y0, x1, y1 = box
     for left in (x0 + int((x1 - x0) * ICON_SHARE), x0):
         crop = gray.crop((max(left - 4, 0), max(y0 - 4, 0), x1 + 4, y1 + 4))
         crop = crop.resize((crop.width * SCALE_UP, crop.height * SCALE_UP), Image.Resampling.LANCZOS)
         image = ImageOps.expand(label_to_black_on_white(crop), 20, fill=255)
-        codes = codes_from_text(run_tesseract(image, "--psm", "7", "-c", "tessedit_char_whitelist=0123456789."))
+        text = run_tesseract(image, "--psm", "7", "-c", "tessedit_char_whitelist=0123456789.")
+        codes = [code for code in codes_from_text(text) if code in valid]
         if codes:
             return codes
     return []
@@ -75,8 +76,8 @@ def overlaps(first: Box, second: Box) -> bool:
     return first[0] < second[2] and second[0] < first[2] and first[1] < second[3] and second[1] < first[3]
 
 
-def page_labels(image_path: Path) -> tuple[tuple[int, int], list[tuple[Box, list[str]]]]:
-    """Return (page size, [(label box, possible codes)]) for one page image."""
+def page_labels(image_path: Path, valid: set[str]) -> tuple[tuple[int, int], list[tuple[Box, list[str]]]]:
+    """Return (page size, [(label box, codes from `valid` it can mean)]) for one page image."""
     page = Image.open(image_path).convert("RGB")
     gray = page.convert("L")
     boxes = find_label_boxes(page)
@@ -85,7 +86,7 @@ def page_labels(image_path: Path) -> tuple[tuple[int, int], list[tuple[Box, list
     for box in boxes:
         if not looks_like_label(gray, box):
             continue
-        codes = read_codes(gray, box)
+        codes = read_codes(gray, box, valid)
         if codes:
             labels.append((box, codes))
     return page.size, labels

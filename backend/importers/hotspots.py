@@ -46,9 +46,9 @@ def track_marks(size: tuple[int, int], labels: list, codes: set[str]) -> list[di
     return marks
 
 
-def scan_page(image_path: Path, with_digits: bool) -> tuple:
+def scan_page(image_path: Path, with_digits: bool, valid_codes: set[str]) -> tuple:
     """Run in a worker process: (page size, track labels, coloured digits or [])."""
-    size, labels = page_labels(image_path)
+    size, labels = page_labels(image_path, valid_codes)
     return size, labels, page_digits(image_path, [box for box, _ in labels]) if with_digits else []
 
 
@@ -58,13 +58,20 @@ def import_book(db: Session, book: Book, media_root: Path) -> None:
     unit_of_code = {track.code: track.unit.number for track in
                     db.scalars(select(Track).where(Track.book_id == book.id))}
     with_digits = any(section.exercises for unit in book.units for section in unit.sections)
+    if not unit_of_code and not with_digits:
+        for page in pages:  # a book without audio and exercises has nothing to place
+            page.track_marks, page.exercise_marks = [], []
+        print(f"{book.id}: no tracks or exercises")
+        return
+    # A unit page can only have its own unit's tracks; front and back pages any track.
+    page_codes = [{code for code, number in unit_of_code.items()
+                   if page_unit(page.page, book.units) in (None, number)} for page in pages]
     with ProcessPoolExecutor() as pool:
         scans = list(pool.map(scan_page, [media_root / page.file_path for page in pages],
-                              [with_digits] * len(pages), chunksize=2))
+                              [with_digits] * len(pages), page_codes, chunksize=2))
     on_unit_pages: set[str] = set()
-    for page, (size, labels, _) in zip(pages, scans):
+    for page, codes, (size, labels, _) in zip(pages, page_codes, scans):
         unit = page_unit(page.page, book.units)
-        codes = {code for code, number in unit_of_code.items() if unit is None or number == unit}
         page.track_marks = track_marks(size, labels, codes)
         if unit is not None:
             on_unit_pages |= {mark["id"] for mark in page.track_marks}
