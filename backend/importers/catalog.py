@@ -27,8 +27,19 @@ MEDIA_ZIPS = {
 }
 
 
+# MySchool's own reading books (made in Canva): page images only, no units, audio or video.
+# (book id, level, title); their PDFs are in PAGE_PDFS.
+READING_BOOKS = [
+    ("beginner-rb", "beginner", "My Reading Book Beginner"),
+    ("beginner-plus-rb", "beginner-plus", "My Reading Book Beginner+"),
+    ("elementary-rb", "elementary", "My Reading Book Elementary"),
+    ("pre-intermediate-rb", "pre-intermediate", "My Reading Book Pre-Intermediate"),
+]
+
+
 def all_books() -> list[dict]:
-    """Return every book (SB and WB for each level) with id, level, part, title, units and position."""
+    """Return every book (SB and WB for each level, then the reading books) with id, level,
+    part (sb, wb or rb), title, edition, units and position."""
     books = []
     for index, level in enumerate(LEVELS):
         for part_index, (part, part_title) in enumerate((("sb", "Student's Book"), ("wb", "Workbook"))):
@@ -37,9 +48,13 @@ def all_books() -> list[dict]:
                 "level": level,
                 "part": part,
                 "title": f"Headway {LEVEL_TITLES[level]} {part_title}",
+                "edition": 5,
                 "units": UNITS_PER_LEVEL.get(level, DEFAULT_UNITS),
                 "position": index * 2 + part_index,
             })
+    for index, (book_id, level, title) in enumerate(READING_BOOKS):
+        books.append({"id": book_id, "level": level, "part": "rb", "title": title, "edition": 1,
+                      "units": 0, "position": len(LEVELS) * 2 + index})
     return books
 
 # Beginner Student's Book audio files are numbered by CD ("2.04" = CD 2, track 4), not by
@@ -69,4 +84,8 @@ PAGE_PDFS = {
     "intermediate-wb": "Headway Intermediate. Workbook*.pdf",
     "upper-intermediate-wb": "Headway. Upper-Intermediate. Workbook*.pdf",
     "advanced-wb": "Headway. Advanced. Workbook*.pdf",
+    "beginner-rb": "BEGINNER READING.pdf",
+    "beginner-plus-rb": "BEGINNER + READING*.pdf",
+    "elementary-rb": "ELEMENTARY READING.pdf",
+    "pre-intermediate-rb": "PRE-INTERMEDIATE (*.pdf",
 }

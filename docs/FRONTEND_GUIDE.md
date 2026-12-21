@@ -155,6 +155,9 @@ Every error has the same shape:
   - A section called `"Page 15"` had no heading in the Teacher's Book.
   - Unit `pages: [10, 19]` = printed first and last page of the unit → open the book
     at the first one (`page` in `GET /books/{book_id}/pages`). `null` when not known.
+  - `part: "rb"` → MySchool's "My Reading Book" (`beginner-rb`, `beginner-plus-rb`,
+    `elementary-rb`, `pre-intermediate-rb`): pages only, no units, every `page` is `null`
+    (use `index`). Level `beginner-plus` exists only for this book.
   - `pages_available: true` → the book's pages can be shown (section 5).
 
 ## 5. Screens and the requests they need

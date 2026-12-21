@@ -12,8 +12,8 @@ def ensure_books(db: Session) -> None:
     for info in all_books():
         book = db.get(Book, info["id"])
         if book is None:
-            book = Book(id=info["id"], level=info["level"], part=info["part"],
-                        title=info["title"], position=info["position"])
+            book = Book(id=info["id"], level=info["level"], part=info["part"], title=info["title"],
+                        edition=info["edition"], position=info["position"])
             db.add(book)
             db.flush()
         existing = set(db.scalars(select(Unit.number).where(Unit.book_id == book.id)))

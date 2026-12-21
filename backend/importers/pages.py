@@ -14,11 +14,13 @@ from sqlalchemy import delete
 from app.config import get_settings
 from app.db import SessionLocal
 from app.models.content import Book, Page
-from importers.catalog import PAGE_PDFS
+from importers.catalog import PAGE_PDFS, READING_BOOKS
 from importers.common import clear_content_cache, ensure_books
 from importers.page_images import assign_page_numbers, render_page_image
 
 PARALLEL_PAGES = 6
+# MySchool's reading books print no page numbers; OCR would only find stray digits.
+UNNUMBERED_BOOKS = {book_id for book_id, _, _ in READING_BOOKS}
 
 
 def pdf_page_count(pdf_path: Path) -> int:
@@ -34,7 +36,8 @@ def import_book_pages(book_id: str, pdf_path: Path, media_root: Path) -> None:
     with ProcessPoolExecutor(max_workers=PARALLEL_PAGES) as pool:
         results = list(pool.map(render_page_image, [pdf_path] * count, range(1, count + 1),
                                 [media_root / path for path in relative_paths]))
-    numbers = assign_page_numbers([number for _, _, number in results])
+    numbers = [None] * count if book_id in UNNUMBERED_BOOKS \
+        else assign_page_numbers([number for _, _, number in results])
     with SessionLocal() as db:
         db.execute(delete(Page).where(Page.book_id == book_id))
         for index, ((width, height, _), page, path) in enumerate(zip(results, numbers, relative_paths), start=1):

@@ -161,6 +161,9 @@ Har bir xato bir xil ko'rinishda keladi:
   - `"Page 15"` deb nomlangan bo'lim Teacher's Book'da sarlavhasiz bo'lgan.
   - Unit `pages: [10, 19]` — unit boshlanadigan va tugaydigan bosma bet raqamlari → kitobni
     birinchisida oching (`GET /books/{book_id}/pages` dagi `page`). Noma'lum bo'lsa `null`.
+  - `part: "rb"` → MySchool'ning "My Reading Book" kitoblari (`beginner-rb`, `beginner-plus-rb`,
+    `elementary-rb`, `pre-intermediate-rb`): faqat betlar, unit yo'q, hamma `page` `null`
+    (`index` dan foydalaning). `beginner-plus` darajasi faqat shu kitobda bor.
   - `pages_available: true` → kitob betlarini ko'rsatish mumkin (5-bo'lim).
 
 ## 5. Sahifalar va ularga kerakli so'rovlar

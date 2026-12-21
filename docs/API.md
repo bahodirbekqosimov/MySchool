@@ -60,10 +60,15 @@ All errors use the same shape:
 
 ### Books
 
-A book id is `<level>-<part>`, where part is `sb` (Student's Book) or
-`wb` (Workbook).
+A book id is `<level>-<part>`, where part is `sb` (Student's Book), `wb`
+(Workbook) or `rb` (MySchool's own "My Reading Book").
 
-Examples: `elementary-sb`, `pre-intermediate-wb`, `advanced-sb`.
+Examples: `elementary-sb`, `pre-intermediate-wb`, `advanced-sb`, `elementary-rb`.
+
+The reading books are `beginner-rb`, `beginner-plus-rb` (level `beginner-plus`),
+`elementary-rb` and `pre-intermediate-rb`. They have pages only: no units
+(`units_count: 0`), tracks, videos or exercises, and no printed page numbers
+(every `page` is `null`; use `index`). Their `edition` is `1`.
 
 ### Tracks (listenings)
 
@@ -348,7 +353,7 @@ Every page of the book as a WebP image (about 1600 px wide), in PDF order.
 - `exercises`: the centre of each exercise number on the page, in %.
 - Both come from OCR of the scanned pages, so some labels and numbers can be
   missing. Exercise numbers exist only in books with exercises.
-- Available for all Student's Books and Workbooks (`pages_available`).
+- Available for all Student's Books, Workbooks and reading books (`pages_available`).
 
 ---
 
@@ -449,8 +454,9 @@ Audioscript pages. The Upper-Intermediate book prints only some scripts, and in
 both books some scripts are printed on the unit pages instead; those tracks have
 `transcript: null`.
 
-Workbook audio exists only for Elementary, Upper-Intermediate and Advanced.
-Workbook books have tracks but no exercises or answers yet.
+Workbook audio exists only for Elementary, Upper-Intermediate and Advanced: the
+other Workbooks have listening exercises, but their audio files are not available
+yet. Workbook books have tracks but no exercises or answers yet.
 
 Answers and transcripts are parsed automatically from the Teacher's Books, so a
 few exercises may be split or merged wrongly. Report such cases with the
