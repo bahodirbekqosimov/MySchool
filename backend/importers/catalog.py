@@ -26,6 +26,14 @@ MEDIA_ZIPS = {
     "advanced-wb": {"audio": "Headway. Advanced. Workbook*Audio*.zip"},
 }
 
+# Workbook audio that came as single mp3 files ("Beginner_WB_7.1.mp3"), not as a zip:
+# book id -> file name pattern with the unit and track numbers (importers/loose_audio.py).
+LOOSE_AUDIO = {
+    "beginner-wb": r"^Beginner_WB_(\d{1,2})\.(\d{1,2})\.mp3$",
+    "pre-intermediate-wb": r"^PreInter_WB_(\d{1,2})\.(\d{1,2})\.mp3$",
+    "intermediate-wb": r"^Intermediate WB_(\d{1,2})\.(\d{1,2})\.mp3$",
+}
+
 
 # MySchool's own reading books (made in Canva): page images only, no units, audio or video.
 # (book id, level, title); their PDFs are in PAGE_PDFS.

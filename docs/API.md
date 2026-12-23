@@ -499,9 +499,8 @@ Audioscript pages. The Upper-Intermediate book prints only some scripts, and in
 both books some scripts are printed on the unit pages instead; those tracks have
 `transcript: null`.
 
-Workbook audio exists only for Elementary, Upper-Intermediate and Advanced: the
-other Workbooks have listening exercises, but their audio files are not available
-yet. Workbooks have no exercise list; their answers are the Answer key pages
+All six Workbooks have audio (Beginner, Pre-Intermediate and Intermediate since
+2026-12-23). Workbooks have no exercise list; their answers are the Answer key pages
 (`answer_pages` of each unit).
 
 Answers and transcripts are parsed automatically from the Teacher's Books, so a
