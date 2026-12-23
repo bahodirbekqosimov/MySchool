@@ -131,11 +131,26 @@ Request: `{ "refresh_token": "eyJ..." }` → `204`. The refresh token is revoked
   "id": 7,
   "username": "dilnoza",
   "full_name": "Dilnoza Karimova",
-  "role": "teacher"
+  "role": "teacher",
+  "created_at": "2026-12-17T10:00:00Z"
 }
 ```
 
-`role` is `teacher` or `admin`.
+`role` is `superadmin`, `admin` or `teacher`.
+
+### `PATCH /auth/me`
+
+The profile page: `{ "full_name": "Dilnoza Karimova" }` → the same object as `GET /auth/me`.
+
+### `POST /auth/me/password`
+
+```json
+{ "current_password": "old-secret", "new_password": "new-secret1" }
+```
+
+→ `200` with a new token pair (same shape as login): all other sessions end, so store
+these tokens. `400` if the current password is wrong; wrong attempts count like failed
+logins (`429` after too many). New password: at least 8 characters.
 
 ---
 
@@ -401,34 +416,56 @@ Student's Book pages. They may be empty if page numbers are unknown.
 
 ---
 
-## 10. Admin (role `admin` only)
+## 10. Accounts (superadmin and admins)
 
-### `GET /admin/teachers`
+Three roles:
+
+| Role | Sees in `/admin/users` | Can create | Can change and delete |
+|---|---|---|---|
+| `superadmin` | every admin and teacher | admins and teachers | every admin and teacher, also their `role` |
+| `admin` | only the teachers they created | teachers | only the teachers they created |
+| `teacher` | — (`403`) | — | — |
+
+An admin never sees other admins or their teachers: those ids answer `404`. Nobody
+changes their own account here (`400`); use the profile (`/auth/me`). The superadmin
+account is made only on the server with `python -m app.cli create-superadmin <username>`.
+
+The same endpoints also answer at the old path `/admin/teachers` (deprecated).
+
+### `GET /admin/users`
 
 ```json
 [
-  { "id": 7, "username": "dilnoza", "full_name": "Dilnoza Karimova",
-    "role": "teacher", "is_active": true, "created_at": "2026-12-17T10:00:00Z" }
+  { "id": 7, "username": "dilnoza", "full_name": "Dilnoza Karimova", "role": "teacher",
+    "is_active": true, "created_at": "2026-12-17T10:00:00Z",
+    "created_by_id": 3, "created_by_username": "aziza" }
 ]
 ```
 
-### `POST /admin/teachers`
+Superadmin filters: `?role=admin`, `?role=teacher`, `?created_by=3` (that admin's
+teachers). `created_by_id` is `null` for accounts made on the command line or whose
+creator was deleted.
+
+### `POST /admin/users`
 
 ```json
-{ "username": "dilnoza", "full_name": "Dilnoza Karimova", "password": "secret123" }
+{ "username": "dilnoza", "full_name": "Dilnoza Karimova", "password": "secret123", "role": "teacher" }
 ```
 
-→ `201` with the teacher object. `409 conflict` if the username is taken.
-Password: at least 8 characters.
+→ `201` with the account. `role` is `teacher` (default) or `admin`; only the superadmin
+may create admins (`403` otherwise). `409 conflict` if the username is taken.
+Username: 3–50 characters (letters, digits, `.`, `_`, `-`). Password: at least 8 characters.
 
-### `PATCH /admin/teachers/{id}`
+### `PATCH /admin/users/{id}`
 
-Any of: `full_name`, `password` (reset), `is_active` (block / unblock).
-Blocking a teacher also revokes all their refresh tokens.
+Any of: `full_name`, `password` (reset), `is_active` (block / unblock), `role`
+(superadmin only: `teacher` or `admin`). Blocking or a password reset also revokes all
+the account's refresh tokens.
 
-### `DELETE /admin/teachers/{id}`
+### `DELETE /admin/users/{id}`
 
-→ `204`.
+→ `204`. The teachers of a deleted admin stay (`created_by_id` becomes `null`); then
+only the superadmin manages them.
 
 ---
 

@@ -29,17 +29,18 @@ def client() -> TestClient:
 
 
 from app.db import SessionLocal  # noqa: E402
-from app.models.user import ROLE_ADMIN, ROLE_TEACHER, User  # noqa: E402
+from app.models.user import ROLE_ADMIN, ROLE_SUPERADMIN, ROLE_TEACHER, User  # noqa: E402
 from app.security import hash_password  # noqa: E402
 
 TEST_PASSWORD = "password123"
 
 
-def make_user(username: str, role: str = ROLE_TEACHER, is_active: bool = True) -> User:
+def make_user(username: str, role: str = ROLE_TEACHER, is_active: bool = True,
+              created_by_id: int | None = None) -> User:
     """Insert a user with TEST_PASSWORD and return it."""
     with SessionLocal() as db:
-        user = User(username=username, full_name=username.title(), role=role,
-                    is_active=is_active, password_hash=hash_password(TEST_PASSWORD))
+        user = User(username=username, full_name=username.title(), role=role, is_active=is_active,
+                    created_by_id=created_by_id, password_hash=hash_password(TEST_PASSWORD))
         db.add(user)
         db.commit()
         return user
@@ -61,3 +62,9 @@ def teacher_headers(client) -> dict:
 def admin_headers(client) -> dict:
     make_user("boss", role=ROLE_ADMIN)
     return login_headers(client, "boss")
+
+
+@pytest.fixture
+def superadmin_headers(client) -> dict:
+    make_user("myschool", role=ROLE_SUPERADMIN)
+    return login_headers(client, "myschool")

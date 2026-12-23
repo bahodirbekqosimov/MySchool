@@ -14,6 +14,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 cp .env.example .env          # then fill in the values
 .venv/bin/alembic upgrade head
 .venv/bin/python -m app.cli create-admin <username> <full name>
+.venv/bin/python -m app.cli create-superadmin <username> <full name>   # manages the admins
 .venv/bin/uvicorn app.main:app --reload
 ```
 

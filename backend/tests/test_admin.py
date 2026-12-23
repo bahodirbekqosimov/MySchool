@@ -1,4 +1,5 @@
-"""Tests for the admin teacher-management endpoints."""
+"""Tests for account management: the superadmin, admins and the teachers they create."""
+from tests.conftest import ROLE_ADMIN, make_user
 
 TEACHERS = "/api/v1/admin/teachers"
 
@@ -53,3 +54,46 @@ def test_admin_cannot_block_self(client, admin_headers):
     me = client.get("/api/v1/auth/me", headers=admin_headers).json()
     response = client.patch(f"{TEACHERS}/{me['id']}", json={"is_active": False}, headers=admin_headers)
     assert response.status_code == 400
+
+
+USERS = "/api/v1/admin/users"
+
+
+def test_superadmin_creates_admins_and_sees_everyone(client, superadmin_headers):
+    admin = client.post(USERS, json={"username": "aziza", "password": "secret123", "role": "admin"},
+                        headers=superadmin_headers)
+    assert admin.status_code == 201 and admin.json()["role"] == "admin"
+    assert admin.json()["created_by_username"] == "myschool"
+    client.post(USERS, json={"username": "ali", "password": "secret123"}, headers=superadmin_headers)
+    listed = client.get(USERS, headers=superadmin_headers).json()
+    assert [(user["username"], user["role"]) for user in listed] == [("aziza", "admin"), ("ali", "teacher")]
+    admins = client.get(f"{USERS}?role=admin", headers=superadmin_headers).json()
+    assert [user["username"] for user in admins] == ["aziza"]
+
+
+def test_admin_sees_and_manages_only_own_teachers(client, admin_headers):
+    other_admin = make_user("other", role=ROLE_ADMIN)
+    foreign = make_user("foreign", created_by_id=other_admin.id)
+    mine = client.post(USERS, json={"username": "mine", "password": "secret123"}, headers=admin_headers).json()
+    assert client.post(USERS, json={"username": "new_admin", "password": "secret123", "role": "admin"},
+                       headers=admin_headers).status_code == 403
+    assert [user["username"] for user in client.get(USERS, headers=admin_headers).json()] == ["mine"]
+    for user_id in (foreign.id, other_admin.id):
+        assert client.patch(f"{USERS}/{user_id}", json={"full_name": "X"}, headers=admin_headers).status_code == 404
+        assert client.delete(f"{USERS}/{user_id}", headers=admin_headers).status_code == 404
+    assert client.patch(f"{USERS}/{mine['id']}", json={"role": "admin"}, headers=admin_headers).status_code == 403
+    assert client.delete(f"{USERS}/{mine['id']}", headers=admin_headers).status_code == 204
+
+
+def test_superadmin_manages_admins_and_their_teachers(client, superadmin_headers):
+    admin = make_user("aziza", role=ROLE_ADMIN)
+    teacher = make_user("ali", created_by_id=admin.id)
+    by_admin = client.get(f"{USERS}?created_by={admin.id}", headers=superadmin_headers).json()
+    assert [user["username"] for user in by_admin] == ["ali"]
+    promoted = client.patch(f"{USERS}/{teacher.id}", json={"role": "admin"}, headers=superadmin_headers)
+    assert promoted.json()["role"] == "admin"
+    assert client.delete(f"{USERS}/{admin.id}", headers=superadmin_headers).status_code == 204
+    left = client.get(USERS, headers=superadmin_headers).json()
+    assert [(user["username"], user["created_by_id"]) for user in left] == [("ali", None)]
+    me = client.get("/api/v1/auth/me", headers=superadmin_headers).json()
+    assert client.delete(f"{USERS}/{me['id']}", headers=superadmin_headers).status_code == 400

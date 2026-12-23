@@ -1,11 +1,12 @@
-"""Auth endpoints: login, refresh, logout, me."""
+"""Auth endpoints: login, refresh, logout, and the user's own profile (me)."""
 from fastapi import APIRouter, Depends, Response
 from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.deps import get_current_user
 from app.models.user import User
-from app.schemas.auth import LoginRequest, MeResponse, RefreshRequest, TokenResponse
+from app.schemas.auth import (LoginRequest, MeResponse, PasswordChange, ProfileUpdate, RefreshRequest,
+                              TokenResponse)
 from app.services import auth as auth_service
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -34,3 +35,18 @@ def logout(body: RefreshRequest):
 def me(user: User = Depends(get_current_user)):
     """Return the logged-in user."""
     return user
+
+
+@router.patch("/me", response_model=MeResponse)
+def update_me(body: ProfileUpdate, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Change your own name (profile page)."""
+    user.full_name = body.full_name
+    db.commit()
+    return user
+
+
+@router.post("/me/password", response_model=TokenResponse)
+def change_my_password(body: PasswordChange, user: User = Depends(get_current_user),
+                       db: Session = Depends(get_db)):
+    """Change your own password. Other sessions end; use the returned tokens from now on."""
+    return auth_service.change_password(db, user, body.current_password, body.new_password)

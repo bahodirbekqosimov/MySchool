@@ -8,7 +8,8 @@ from app.config import get_settings
 from app.errors import AppError
 from app.models.user import User
 from app.redis_client import get_redis
-from app.security import create_access_token, create_refresh_token, decode_token, verify_password
+from app.security import (create_access_token, create_refresh_token, decode_token, hash_password,
+                          verify_password)
 
 
 def _failures_key(username: str) -> str:
@@ -131,3 +132,24 @@ def revoke_all_tokens(user_id: int) -> None:
     for token_id in redis.smembers(_user_tokens_key(user_id)):
         redis.delete(_refresh_key(token_id))
     redis.delete(_user_tokens_key(user_id))
+
+
+def change_password(db: Session, user: User, current_password: str, new_password: str) -> dict:
+    """Change a user's own password and return a new token pair (all other sessions end).
+
+    A wrong current password counts like a failed login, so it cannot be guessed. Raises
+    400 for a wrong password and 429 after too many failures."""
+    settings = get_settings()
+    redis = get_redis()
+    failures_key = _failures_key(user.username)
+    if int(redis.get(failures_key) or 0) >= settings.login_max_failures:
+        raise AppError(429, "Too many failed attempts. Try again later.")
+    if not verify_password(current_password, user.password_hash):
+        if redis.incr(failures_key) == 1:
+            redis.expire(failures_key, settings.login_window_minutes * 60)
+        raise AppError(400, "The current password is wrong")
+    user.password_hash = hash_password(new_password)
+    db.commit()
+    redis.delete(failures_key)
+    revoke_all_tokens(user.id)
+    return issue_tokens(user.id)

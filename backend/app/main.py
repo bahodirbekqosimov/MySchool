@@ -29,8 +29,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         # Tokens travel in the Authorization header, not cookies, so no credentials mode.
         app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"],
                            allow_headers=["Authorization", "Content-Type"])
-    for router in (health.router, auth.router, admin.router, content.router, lessons.router):
+    for router in (health.router, auth.router, content.router, lessons.router):
         app.include_router(router, prefix=API_PREFIX)
+    app.include_router(admin.router, prefix=f"{API_PREFIX}/admin/users")
+    # The old path of the same endpoints; the frontend still uses it.
+    app.include_router(admin.router, prefix=f"{API_PREFIX}/admin/teachers", deprecated=True)
     return app
 
 

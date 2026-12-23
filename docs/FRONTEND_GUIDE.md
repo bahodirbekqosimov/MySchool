@@ -37,7 +37,8 @@ POST /auth/login
   refresh is on its way, sending the same old refresh token again within 30 seconds
   returns the same new pair, so the teacher stays logged in.
 - Logout: `POST /auth/logout` with `{ "refresh_token": "..." }` → `204`, then forget both tokens.
-- `GET /auth/me` → `{ "id": 7, "username": "teacher1", "full_name": "...", "role": "teacher" }`.
+- `GET /auth/me` → `{ "id": 7, "username": "teacher1", "full_name": "...", "role": "teacher", "created_at": "..." }`;
+  `role` is `superadmin`, `admin` or `teacher`.
   Show admin screens only when `role` is `"admin"`.
 - Login errors: `401` wrong username or password, `403` account blocked, `429` five
   wrong passwords in 15 minutes (show "Try again later"; even the right password is
@@ -175,7 +176,8 @@ Every error has the same shape:
 | Unit videos | `GET /books/{book_id}/units/{unit}/videos` (one video: `GET /videos/{video_id}`) |
 | Lesson plan | `GET /courses/{level}/lessons`, `GET /courses/{level}/lessons/{number}` |
 | Book page viewer | `GET /books/{book_id}/pages` |
-| Admin: teachers | `GET/POST /admin/teachers`, `PATCH/DELETE /admin/teachers/{id}` |
+| Accounts (superadmin, admin) | `GET/POST /admin/users`, `PATCH/DELETE /admin/users/{id}` |
+| Profile | `GET/PATCH /auth/me`, `POST /auth/me/password` |
 
 Example responses (real data, shortened):
 
@@ -276,14 +278,24 @@ audio.addEventListener("error", async () => {
   in lists and `preload="metadata"` for video, and do not create a player for every track
   of a unit at once.
 
-## 7. Admin screens (role `admin` only)
+## 7. Account screens (superadmin and admins) and the profile
+
+| Role | Sees | Can create | Can change and delete |
+|---|---|---|---|
+| `superadmin` | every admin and teacher | admins and teachers | every admin and teacher, also their `role` |
+| `admin` | only the teachers they created | teachers | only the teachers they created |
 
 | Request | Body | Result |
 |---|---|---|
-| `GET /admin/teachers` | | list of `{ id, username, full_name, role, is_active, created_at }` |
-| `POST /admin/teachers` | `{ "username", "full_name", "password" }` | `201` + teacher; `409` if the username is taken |
-| `PATCH /admin/teachers/{id}` | any of `full_name`, `password`, `is_active` | changed teacher |
-| `DELETE /admin/teachers/{id}` | | `204` |
+| `GET /admin/users` | | list of `{ id, username, full_name, role, is_active, created_at, created_by_id, created_by_username }`; superadmin filters `?role=admin`, `?role=teacher`, `?created_by=<admin id>` |
+| `POST /admin/users` | `{ "username", "full_name", "password", "role" }` (`role`: `teacher` default, `admin` superadmin only) | `201` + account; `409` if the username is taken; `403` if an admin sends `role: "admin"` |
+| `PATCH /admin/users/{id}` | any of `full_name`, `password`, `is_active`, `role` (superadmin only) | changed account |
+| `DELETE /admin/users/{id}` | | `204` |
+| `PATCH /auth/me` | `{ "full_name" }` | own profile |
+| `POST /auth/me/password` | `{ "current_password", "new_password" }` | new token pair (store it); `400` wrong current password |
+
+- An admin gets `404` for accounts they do not manage; nobody edits themselves in
+  `/admin/users` (`400`): that is the profile page. `/admin/teachers` still works (old path).
 
 - Username: 3–50 characters, letters, digits, `.`, `_`, `-`. Password: at least 8 characters.
 - Blocking (`is_active: false`) logs the teacher out at once. After a password reset their

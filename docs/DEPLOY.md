@@ -69,6 +69,7 @@ docker compose ps              # postgres, redis and api should become "healthy"
 ```bash
 scripts/restore_content.sh                                   # loads deploy_bundle/content.dump
 docker compose exec api python -m app.cli create-admin admin "Full Name"   # asks for a password
+docker compose exec api python -m app.cli create-superadmin myschool "MySchool"   # the superadmin
 ```
 
 `restore_content.sh` replaces old content and keeps teacher accounts, so it is safe to run again.

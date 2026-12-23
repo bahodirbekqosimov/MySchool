@@ -1,11 +1,11 @@
-"""FastAPI dependencies: current user from the Bearer token, admin check."""
+"""FastAPI dependencies: current user from the Bearer token, admin-level check."""
 from fastapi import Depends
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.errors import AppError
-from app.models.user import ROLE_ADMIN, User
+from app.models.user import STAFF_ROLES, User
 from app.security import decode_token
 
 bearer_scheme = HTTPBearer(auto_error=False)
@@ -30,7 +30,8 @@ def get_current_user(
 
 
 def require_admin(user: User = Depends(get_current_user)) -> User:
-    """Allow only admins. Raises 403 for teachers."""
-    if user.role != ROLE_ADMIN:
+    """Allow admins and the superadmin (what each may change is checked in the router).
+    Raises 403 for teachers."""
+    if user.role not in STAFF_ROLES:
         raise AppError(403, "Admin access required")
     return user

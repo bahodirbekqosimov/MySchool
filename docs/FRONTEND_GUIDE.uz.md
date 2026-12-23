@@ -41,7 +41,8 @@ POST /auth/login
   shuning uchun ustoz tizimdan chiqib ketmaydi.
 - Chiqish: `POST /auth/logout` ga `{ "refresh_token": "..." }` → `204`, keyin ikkala
   tokenni ham unuting.
-- `GET /auth/me` → `{ "id": 7, "username": "teacher1", "full_name": "...", "role": "teacher" }`.
+- `GET /auth/me` → `{ "id": 7, "username": "teacher1", "full_name": "...", "role": "teacher", "created_at": "..." }`;
+  `role`: `superadmin`, `admin` yoki `teacher`.
   Admin sahifalarini faqat `role` qiymati `"admin"` bo'lganda ko'rsating.
 - Login xatolari: `401` login yoki parol noto'g'ri, `403` akkaunt bloklangan, `429`
   15 daqiqa ichida 5 marta noto'g'ri parol kiritilgan. Oxirgisida "Keyinroq urinib
@@ -182,7 +183,8 @@ Har bir xato bir xil ko'rinishda keladi:
 | Unit videolari | `GET /books/{book_id}/units/{unit}/videos` (bitta video: `GET /videos/{video_id}`) |
 | Dars rejasi | `GET /courses/{level}/lessons`, `GET /courses/{level}/lessons/{number}` |
 | Kitob betlari | `GET /books/{book_id}/pages` |
-| Admin: ustozlar | `GET/POST /admin/teachers`, `PATCH/DELETE /admin/teachers/{id}` |
+| Hisoblar (superadmin, admin) | `GET/POST /admin/users`, `PATCH/DELETE /admin/users/{id}` |
+| Profil | `GET/PATCH /auth/me`, `POST /auth/me/password` |
 
 Javob misollari (haqiqiy ma'lumotlar, qisqartirilgan):
 
@@ -285,14 +287,24 @@ audio.addEventListener("error", async () => {
   `preload="none"`, videolar uchun `preload="metadata"` ishlating va unitdagi har bir trek
   uchun bir vaqtning o'zida pleyer yaratmang.
 
-## 7. Admin sahifalari (faqat `admin` roli uchun)
+## 7. Hisoblar sahifalari (superadmin va admin) va profil
+
+| Rol | Ko'radi | Qo'sha oladi | O'zgartira va o'chira oladi |
+|---|---|---|---|
+| `superadmin` | hamma admin va ustozlar | admin va ustoz | hamma admin va ustozni, `role` ni ham |
+| `admin` | faqat o'zi qo'shgan ustozlar | ustoz | faqat o'zi qo'shgan ustozlarni |
 
 | So'rov | Tana (body) | Natija |
 |---|---|---|
-| `GET /admin/teachers` | | `{ id, username, full_name, role, is_active, created_at }` ro'yxati |
-| `POST /admin/teachers` | `{ "username", "full_name", "password" }` | `201` va ustoz; username band bo'lsa `409` |
-| `PATCH /admin/teachers/{id}` | `full_name`, `password`, `is_active` dan istalgani | o'zgartirilgan ustoz |
-| `DELETE /admin/teachers/{id}` | | `204` |
+| `GET /admin/users` | | `{ id, username, full_name, role, is_active, created_at, created_by_id, created_by_username }` ro'yxati; superadmin filtrlari: `?role=admin`, `?role=teacher`, `?created_by=<admin id>` |
+| `POST /admin/users` | `{ "username", "full_name", "password", "role" }` (`role`: `teacher` standart, `admin` faqat superadmin) | `201` va hisob; username band bo'lsa `409`; admin `role: "admin"` yuborsa `403` |
+| `PATCH /admin/users/{id}` | `full_name`, `password`, `is_active`, `role` (faqat superadmin) dan istalgani | o'zgartirilgan hisob |
+| `DELETE /admin/users/{id}` | | `204` |
+| `PATCH /auth/me` | `{ "full_name" }` | o'z profili |
+| `POST /auth/me/password` | `{ "current_password", "new_password" }` | yangi token juftligi (saqlang); joriy parol xato bo'lsa `400` |
+
+- Admin o'zi boshqarmaydigan hisoblar uchun `404` oladi; hech kim o'zini `/admin/users` da
+  o'zgartirmaydi (`400`): buning uchun profil sahifasi. `/admin/teachers` ham ishlaydi (eski yo'l).
 
 - Username: 3–50 belgi, harflar, raqamlar, `.`, `_` va `-`. Parol: kamida 8 belgi.
 - Bloklash (`is_active: false`) ustozni darhol tizimdan chiqaradi. Parol almashtirilgandan
