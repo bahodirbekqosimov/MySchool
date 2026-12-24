@@ -45,6 +45,24 @@ READING_BOOKS = [
 ]
 
 
+# Kids: Oxford "Family and Friends" 2nd edition (levels 1-5). Page images only, no units.
+# (book id, level, part, title); part: cb = Class Book, wb = Workbook, tb = Teacher's Book.
+KIDS_BOOKS = [
+    ("kids-1-cb", "kids-1", "cb", "Family and Friends 1 Class Book"),
+    ("kids-1-wb", "kids-1", "wb", "Family and Friends 1 Workbook"),
+    ("kids-2-cb", "kids-2", "cb", "Family and Friends 2 Class Book"),
+    ("kids-2-wb", "kids-2", "wb", "Family and Friends 2 Workbook"),
+    ("kids-3-cb", "kids-3", "cb", "Family and Friends 3 Class Book"),
+    ("kids-3-wb", "kids-3", "wb", "Family and Friends 3 Workbook"),
+    ("kids-3-tb", "kids-3", "tb", "Family and Friends 3 Teacher's Book"),
+    ("kids-4-cb", "kids-4", "cb", "Family and Friends 4 Class Book"),
+    ("kids-4-wb", "kids-4", "wb", "Family and Friends 4 Workbook"),
+    ("kids-4-tb", "kids-4", "tb", "Family and Friends 4 Teacher's Book"),
+    ("kids-5-cb", "kids-5", "cb", "Family and Friends 5 Class Book"),
+    ("kids-5-wb", "kids-5", "wb", "Family and Friends 5 Workbook"),
+]
+
+
 def all_books() -> list[dict]:
     """Return every book (SB and WB for each level, then the reading books) with id, level,
     part (sb, wb or rb), title, edition, units and position."""
@@ -63,6 +81,9 @@ def all_books() -> list[dict]:
     for index, (book_id, level, title) in enumerate(READING_BOOKS):
         books.append({"id": book_id, "level": level, "part": "rb", "title": title, "edition": 1,
                       "units": 0, "position": len(LEVELS) * 2 + index})
+    for index, (book_id, level, part, title) in enumerate(KIDS_BOOKS):
+        books.append({"id": book_id, "level": level, "part": part, "title": title, "edition": 2,
+                      "units": 0, "position": len(LEVELS) * 2 + len(READING_BOOKS) + index})
     return books
 
 # Beginner Student's Book audio files are numbered by CD ("2.04" = CD 2, track 4), not by
@@ -96,4 +117,17 @@ PAGE_PDFS = {
     "beginner-plus-rb": "BEGINNER + READING*.pdf",
     "elementary-rb": "ELEMENTARY READING.pdf",
     "pre-intermediate-rb": "PRE-INTERMEDIATE (*.pdf",
+    # Kids books are in the Telegram downloads folder (run importers.pages with that folder).
+    "kids-1-cb": "ClassBook-1.pdf",
+    "kids-1-wb": "Work book-1.pdf",
+    "kids-2-cb": "Family And Friends Class Book 2*.pdf",
+    "kids-2-wb": "Family+and+Friends+2+WB.pdf",
+    "kids-3-cb": "Family-and-Friends-3-Class-Book.pdf",
+    "kids-3-wb": "Family.and_.Friends_Level.3_WB*.pdf",
+    "kids-3-tb": "Family and Friends 3 TB.pdf",
+    "kids-4-cb": "Family and Friends 4 SB.pdf",
+    "kids-4-wb": "Family and Friends 4 WB.pdf",
+    "kids-4-tb": "Family and Friends 4 TB.pdf",
+    "kids-5-cb": "Family_and_Friends_5_2nd_CB.pdf",
+    "kids-5-wb": "Family_and_Friends_5_2nd_WB.pdf",
 }

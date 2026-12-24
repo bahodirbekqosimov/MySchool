@@ -168,6 +168,8 @@ Har bir xato bir xil ko'rinishda keladi:
   - Workbook unitidagi `answer_pages: [84, 85]` — kitob oxiridagi Answer key'ning shu unit
     javoblari turgan bosma betlari → "Javoblar" tugmasi kitobni birinchisida ochadi. Boshqa
     kitoblarda `null`.
+  - Kids: `kids-1` … `kids-5` darajalari (Family and Friends), `cb` (Class Book), `wb`, `tb`
+    (Teacher's Book): faqat betlar, unit yo'q → o'quvchini `index=1` dan oching.
   - `pages_available: true` → kitob betlarini ko'rsatish mumkin (5-bo'lim).
 
 ## 5. Sahifalar va ularga kerakli so'rovlar

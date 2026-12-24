@@ -70,6 +70,12 @@ The reading books are `beginner-rb`, `beginner-plus-rb` (level `beginner-plus`),
 (`units_count: 0`), tracks, videos or exercises, and no printed page numbers
 (every `page` is `null`; use `index`). Their `edition` is `1`.
 
+Kids books: Oxford "Family and Friends" 2nd edition, levels `kids-1` … `kids-5`.
+Parts: `cb` (Class Book), `wb` (Workbook), `tb` (Teacher's Book; levels 3 and 4 only).
+Ids: `kids-1-cb`, `kids-1-wb`, … `kids-3-tb`, `kids-4-tb`, `kids-5-cb`, `kids-5-wb`.
+They have pages only (no units, audio or exercises); `page` is the printed number
+where it could be read, else `null`.
+
 ### Tracks (listenings)
 
 A track id is the number printed next to the 🔊 icon in the book:

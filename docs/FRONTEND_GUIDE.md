@@ -161,6 +161,8 @@ Every error has the same shape:
     (use `index`). Level `beginner-plus` exists only for this book.
   - Workbook unit `answer_pages: [84, 85]` = printed pages of the Answer key with this unit's
     answers → an "Answers" button that opens the book at the first one. `null` in other books.
+  - Kids: levels `kids-1` … `kids-5` (Family and Friends), parts `cb` (Class Book), `wb`, `tb`
+    (Teacher's Book): pages only, no units → open the reader at `index=1`.
   - `pages_available: true` → the book's pages can be shown (section 5).
 
 ## 5. Screens and the requests they need
