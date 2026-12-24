@@ -34,6 +34,12 @@ LOOSE_AUDIO = {
     "intermediate-wb": r"^Intermediate WB_(\d{1,2})\.(\d{1,2})\.mp3$",
 }
 
+# Kids class audio numbered through the whole book ("Track001.mp3"); the Kids books have no
+# units, so all tracks go into one unit 1 with this title. book id -> (pattern, unit title).
+KIDS_AUDIO = {
+    "kids-5-cb": (r"^Track(\d{3})\.mp3$", "Class audio"),
+}
+
 
 # MySchool's own reading books (made in Canva): page images only, no units, audio or video.
 # (book id, level, title); their PDFs are in PAGE_PDFS.
