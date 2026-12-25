@@ -1,8 +1,6 @@
 """Tests for media file name parsing and signed links."""
-import re
-
 from app.media_links import sign_media_path
-from importers.catalog import KIDS_AUDIO
+from importers.loose_audio import kids_track_number
 from importers.media_names import is_junk, parse_track, parse_video
 
 
@@ -30,10 +28,19 @@ def test_parse_video_variants():
 
 def test_kids_4_file_names():
     """Kids 4 tracks have two name styles; the number at the end is the track number."""
-    pattern, _ = KIDS_AUDIO["kids-4-cb"]
-    assert re.match(pattern, "03 Track 3.mp3").group(1) == "3"
-    assert re.match(pattern, "Family 4 - 117.mp3").group(1) == "117"
-    assert re.match(pattern, "Track003.mp3") is None
+    assert kids_track_number("kids-4-cb", "03 Track 3.mp3") == 3
+    assert kids_track_number("kids-4-cb", "Family 4 - 117.mp3") == 117
+    assert kids_track_number("kids-4-cb", "Track003.mp3") is None
+
+
+def test_kids_2_numbers_go_on_through_the_cds():
+    """Every CD starts at "Track 01", but the book numbers the tracks 1-168."""
+    assert kids_track_number("kids-2-cb", "Track 69.mp3") == 69
+    assert kids_track_number("kids-2-cb", "Track 01 (1).mp3") == 70
+    assert kids_track_number("kids-2-cb", "Track 64 (1).mp3") == 133
+    assert kids_track_number("kids-2-cb", "Track 01 (2).mp3") == 134
+    assert kids_track_number("kids-2-cb", "Track 35 (2).mp3") == 168
+    assert kids_track_number("kids-2-cb", "Track001.mp3") is None
 
 
 def test_is_junk():

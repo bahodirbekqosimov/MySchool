@@ -38,8 +38,16 @@ LOOSE_AUDIO = {
 # units, so all tracks go into one unit 1 with this title. book id -> (pattern, unit title).
 # Kids 4 comes from CDs copied in two ways: "03 Track 3.mp3" (1-50) and "Family 4 - 117.mp3" (51-136).
 KIDS_AUDIO = {
+    "kids-2-cb": (r"^Track (\d{2})(?: \((\d)\))?\.mp3$", "Class audio"),
     "kids-4-cb": (r"^(?:\d{2} Track|Family 4 -) (\d{1,3})\.mp3$", "Class audio"),
     "kids-5-cb": (r"^Track(\d{3})\.mp3$", "Class audio"),
+}
+
+# Kids 2 came as three CDs, each numbered from 1 again: "Track 01.mp3" (CD 1), "Track 01 (1).mp3"
+# (CD 2), "Track 01 (2).mp3" (CD 3). The book numbers them 1-168, so this many tracks come before
+# each CD. book id -> {mark in brackets: tracks before this CD}
+KIDS_CD_START = {
+    "kids-2-cb": {None: 0, "1": 69, "2": 133},
 }
 
 
