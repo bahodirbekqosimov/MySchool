@@ -75,8 +75,9 @@ Parts: `cb` (Class Book), `wb` (Workbook), `tb` (Teacher's Book; levels 3 and 4 
 Ids: `kids-1-cb`, `kids-1-wb`, … `kids-3-tb`, `kids-4-tb`, `kids-5-cb`, `kids-5-wb`.
 They have pages only (no units, audio or exercises); `page` is the printed number
 where it could be read, else `null`.
-`kids-5-cb` also has its class audio: one unit 1 "Class audio" with tracks `1` … `117`
-(`GET /books/kids-5-cb/units/1`, `GET /books/kids-5-cb/tracks/{n}`).
+`kids-4-cb` and `kids-5-cb` also have their class audio: one unit 1 "Class audio" with tracks
+`1` … `136` (Kids 4) and `1` … `117` (Kids 5); see `GET /books/{id}/units/1` and
+`GET /books/{id}/tracks/{n}`. The number is the one printed next to the exercise.
 
 ### Tracks (listenings)
 

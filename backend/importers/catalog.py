@@ -36,7 +36,9 @@ LOOSE_AUDIO = {
 
 # Kids class audio numbered through the whole book ("Track001.mp3"); the Kids books have no
 # units, so all tracks go into one unit 1 with this title. book id -> (pattern, unit title).
+# Kids 4 comes from CDs copied in two ways: "03 Track 3.mp3" (1-50) and "Family 4 - 117.mp3" (51-136).
 KIDS_AUDIO = {
+    "kids-4-cb": (r"^(?:\d{2} Track|Family 4 -) (\d{1,3})\.mp3$", "Class audio"),
     "kids-5-cb": (r"^Track(\d{3})\.mp3$", "Class audio"),
 }
 
