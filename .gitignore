@@ -19,6 +19,7 @@ node_modules/
 # Media and raw source files (too big and copyrighted, live on the server only)
 media/
 source/
+Kids/
 *.zip
 *.mp3
 *.mp4

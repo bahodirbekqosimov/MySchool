@@ -168,8 +168,10 @@ Har bir xato bir xil ko'rinishda keladi:
   - Workbook unitidagi `answer_pages: [84, 85]` — kitob oxiridagi Answer key'ning shu unit
     javoblari turgan bosma betlari → "Javoblar" tugmasi kitobni birinchisida ochadi. Boshqa
     kitoblarda `null`.
-  - Kids: `kids-1` … `kids-5` darajalari (Family and Friends), `cb` (Class Book), `wb`, `tb`
-    (Teacher's Book): faqat betlar, unit yo'q → o'quvchini `index=1` dan oching.
+  - Kids: `kids-starter`, `kids-1` … `kids-6` darajalari (Family and Friends), `cb` (Class
+    Book) va `wb` (Workbook). Unitlar **0** dan boshlanadi ("Starter" unit; raqamni
+    `if (unit)` bilan tekshirmang), Class Book'ning oxirgi uniti "Culture". `sections` doim
+    `[]`: treklar, videolar va betlarni ko'rsating. Trek id'sida nuqta yo'q (`57`).
   - `pages_available: true` → kitob betlarini ko'rsatish mumkin (5-bo'lim).
 
 ## 5. Sahifalar va ularga kerakli so'rovlar
@@ -237,7 +239,8 @@ Javob misollari (haqiqiy ma'lumotlar, qisqartirilgan):
 Izohlar:
 - `answers[].item` raqamli bandlar uchun `"1"`, `"2"`, ... bo'ladi, erkin matnli javob uchun esa `null`.
 - `instruction` — Teacher's Book'dagi mashq izohi. Uni "Ustoz uchun izoh" sifatida ko'rsatish mumkin.
-- Video `kind`: `"opener"` (unitga qisqa kirish videosi) yoki `"main"` (kitobdagi "Watch a video" filmi).
+- Video `kind`: `"opener"` (unitga qisqa kirish videosi) yoki `"main"` (kitobdagi "Watch a video"
+  filmi); Kids kitoblarida `"story"`, `"skills"` yoki `"fluency"`.
 - Dars faqat id'larni beradi. Mashq, trek va videolarni yuqoridagi so'rovlar bilan yuklang.
 
 **Kitob betlari.** `GET /books/{book_id}/pages` kitobning har bir betini WebP rasm sifatida

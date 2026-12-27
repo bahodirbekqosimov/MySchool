@@ -70,19 +70,23 @@ The reading books are `beginner-rb`, `beginner-plus-rb` (level `beginner-plus`),
 (`units_count: 0`), tracks, videos or exercises, and no printed page numbers
 (every `page` is `null`; use `index`). Their `edition` is `1`.
 
-Kids books: Oxford "Family and Friends" 2nd edition, levels `kids-1` … `kids-5`.
-Parts: `cb` (Class Book), `wb` (Workbook), `tb` (Teacher's Book; levels 3 and 4 only).
-Ids: `kids-1-cb`, `kids-1-wb`, … `kids-3-tb`, `kids-4-tb`, `kids-5-cb`, `kids-5-wb`.
-They have pages only (no units, audio or exercises); `page` is the printed number
-where it could be read, else `null`.
-`kids-2-cb`, `kids-4-cb` and `kids-5-cb` also have their class audio: one unit 1 "Class audio"
-with tracks `1` … `168` (Kids 2), `1` … `136` (Kids 4) and `1` … `117` (Kids 5); see `GET /books/{id}/units/1` and
-`GET /books/{id}/tracks/{n}`. The number is the one printed next to the exercise.
+Kids books: Oxford "Family and Friends" 2nd edition (British), levels `kids-starter`,
+`kids-1` … `kids-6`, parts `cb` (Class Book) and `wb` (Workbook): `kids-starter-cb`,
+`kids-starter-wb`, `kids-1-cb`, … `kids-6-wb` (14 books). What is different from Headway:
+
+- Units start at **0**: unit 0 is the "Starter" unit at the front of the book. The last
+  Class Book unit is called "Culture" (the extra pages at the back). Use the `number`
+  values from `GET /books/{id}/units`, do not count from 1.
+- All pages, class audio and videos are there; there are no exercises or answers
+  (`sections` is `[]`). Workbooks have pages and units only.
+- A track id is a plain number without a dot: `57` (it goes on through the whole book).
+- Video `kind` is `story`, `skills` or `fluency`. A unit can have 0-3 videos. Starter has
+  stories only, levels 5 and 6 have fluency films only.
 
 ### Tracks (listenings)
 
 A track id is the number printed next to the 🔊 icon in the book:
-`<unit>.<number>`, for example `1.13` = unit 1, track 13.
+`<unit>.<number>`, for example `1.13` = unit 1, track 13 (Kids books: a plain number, `57`).
 The teacher sees the same number in the book and on the site.
 
 ### Exercises
@@ -333,7 +337,9 @@ Example: `GET /books/elementary-sb/tracks/1.13`
 ]
 ```
 
-`kind`: `opener` (short unit opener) or `main` (the "Watch a video" video).
+`kind`: `opener` (short unit opener) or `main` (the "Watch a video" video). Kids books:
+`story` (the unit's cartoon story), `skills` (Skills Time! film) or `fluency` (Everyday
+English film, in every third unit).
 
 ### `GET /videos/{video_id}`
 

@@ -161,8 +161,10 @@ Every error has the same shape:
     (use `index`). Level `beginner-plus` exists only for this book.
   - Workbook unit `answer_pages: [84, 85]` = printed pages of the Answer key with this unit's
     answers → an "Answers" button that opens the book at the first one. `null` in other books.
-  - Kids: levels `kids-1` … `kids-5` (Family and Friends), parts `cb` (Class Book), `wb`, `tb`
-    (Teacher's Book): pages only, no units → open the reader at `index=1`.
+  - Kids: levels `kids-starter`, `kids-1` … `kids-6` (Family and Friends), parts `cb` (Class
+    Book) and `wb` (Workbook). Units start at **0** ("Starter" unit; do not test the number
+    with `if (unit)`), the last Class Book unit is "Culture". `sections` is always `[]`: show
+    tracks, videos and the pages. Track ids have no dot (`57`).
   - `pages_available: true` → the book's pages can be shown (section 5).
 
 ## 5. Screens and the requests they need
@@ -230,7 +232,8 @@ Example responses (real data, shortened):
 Notes:
 - `answers[].item` is `"1"`, `"2"`, ... for numbered items and `null` for free text.
 - `instruction` is the Teacher's Book note for the exercise: useful as "Teacher's notes".
-- Video `kind`: `"opener"` (short unit opener) or `"main"` (the "Watch a video" film).
+- Video `kind`: `"opener"` (short unit opener) or `"main"` (the "Watch a video" film); in
+  Kids books `"story"`, `"skills"` or `"fluency"`.
 - A lesson gives ids only; load the exercises, tracks and videos with the requests above.
 
 **Book pages.** `GET /books/{book_id}/pages` returns every page as a WebP image (about

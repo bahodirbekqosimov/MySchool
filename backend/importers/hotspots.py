@@ -2,7 +2,8 @@
 image, so the frontend can put the Play and answer buttons on the page itself.
 
 Usage: python -m importers.hotspots [book id ...]
-Needs the page images (importers.pages) and the unit page ranges (importers.unit_pages).
+Needs the page images (importers.pages) and the unit page ranges (importers.unit_pages;
+for the Kids books importers.kids_media).
 Safe to run again: the hotspots are replaced.
 """
 import sys
@@ -17,6 +18,7 @@ from app.db import SessionLocal
 from app.models.content import Book, Page, Track, Unit
 from importers.common import clear_content_cache
 from importers.exercise_marks import exercise_marks, page_digits
+from importers.kids_labels import kids_page_labels
 from importers.page_labels import page_labels
 
 
@@ -46,9 +48,9 @@ def track_marks(size: tuple[int, int], labels: list, codes: set[str]) -> list[di
     return marks
 
 
-def scan_page(image_path: Path, with_digits: bool, valid_codes: set[str]) -> tuple:
+def scan_page(image_path: Path, with_digits: bool, valid_codes: set[str], is_kids: bool) -> tuple:
     """Run in a worker process: (page size, track labels, coloured digits or [])."""
-    size, labels = page_labels(image_path, valid_codes)
+    size, labels = (kids_page_labels if is_kids else page_labels)(image_path, valid_codes)
     return size, labels, page_digits(image_path, [box for box, _ in labels]) if with_digits else []
 
 
@@ -68,7 +70,8 @@ def import_book(db: Session, book: Book, media_root: Path) -> None:
                    if page_unit(page.page, book.units) in (None, number)} for page in pages]
     with ProcessPoolExecutor() as pool:
         scans = list(pool.map(scan_page, [media_root / page.file_path for page in pages],
-                              [with_digits] * len(pages), page_codes, chunksize=2))
+                              [with_digits] * len(pages), page_codes,
+                              [book.level.startswith("kids-")] * len(pages), chunksize=2))
     on_unit_pages: set[str] = set()
     for page, codes, (size, labels, _) in zip(pages, page_codes, scans):
         unit = page_unit(page.page, book.units)

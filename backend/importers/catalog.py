@@ -1,4 +1,5 @@
 """The list of books and where their media zips are found in the source folder."""
+from importers.kids_catalog import KIDS_BOOKS, KIDS_PDFS
 
 LEVELS = ["beginner", "elementary", "pre-intermediate", "intermediate", "upper-intermediate", "advanced"]
 
@@ -34,23 +35,6 @@ LOOSE_AUDIO = {
     "intermediate-wb": r"^Intermediate WB_(\d{1,2})\.(\d{1,2})\.mp3$",
 }
 
-# Kids class audio numbered through the whole book ("Track001.mp3"); the Kids books have no
-# units, so all tracks go into one unit 1 with this title. book id -> (pattern, unit title).
-# Kids 4 comes from CDs copied in two ways: "03 Track 3.mp3" (1-50) and "Family 4 - 117.mp3" (51-136).
-KIDS_AUDIO = {
-    "kids-2-cb": (r"^Track (\d{2})(?: \((\d)\))?\.mp3$", "Class audio"),
-    "kids-4-cb": (r"^(?:\d{2} Track|Family 4 -) (\d{1,3})\.mp3$", "Class audio"),
-    "kids-5-cb": (r"^Track(\d{3})\.mp3$", "Class audio"),
-}
-
-# Kids 2 came as three CDs, each numbered from 1 again: "Track 01.mp3" (CD 1), "Track 01 (1).mp3"
-# (CD 2), "Track 01 (2).mp3" (CD 3). The book numbers them 1-168, so this many tracks come before
-# each CD. book id -> {mark in brackets: tracks before this CD}
-KIDS_CD_START = {
-    "kids-2-cb": {None: 0, "1": 69, "2": 133},
-}
-
-
 # MySchool's own reading books (made in Canva): page images only, no units, audio or video.
 # (book id, level, title); their PDFs are in PAGE_PDFS.
 READING_BOOKS = [
@@ -58,24 +42,6 @@ READING_BOOKS = [
     ("beginner-plus-rb", "beginner-plus", "My Reading Book Beginner+"),
     ("elementary-rb", "elementary", "My Reading Book Elementary"),
     ("pre-intermediate-rb", "pre-intermediate", "My Reading Book Pre-Intermediate"),
-]
-
-
-# Kids: Oxford "Family and Friends" 2nd edition (levels 1-5). Page images only, no units.
-# (book id, level, part, title); part: cb = Class Book, wb = Workbook, tb = Teacher's Book.
-KIDS_BOOKS = [
-    ("kids-1-cb", "kids-1", "cb", "Family and Friends 1 Class Book"),
-    ("kids-1-wb", "kids-1", "wb", "Family and Friends 1 Workbook"),
-    ("kids-2-cb", "kids-2", "cb", "Family and Friends 2 Class Book"),
-    ("kids-2-wb", "kids-2", "wb", "Family and Friends 2 Workbook"),
-    ("kids-3-cb", "kids-3", "cb", "Family and Friends 3 Class Book"),
-    ("kids-3-wb", "kids-3", "wb", "Family and Friends 3 Workbook"),
-    ("kids-3-tb", "kids-3", "tb", "Family and Friends 3 Teacher's Book"),
-    ("kids-4-cb", "kids-4", "cb", "Family and Friends 4 Class Book"),
-    ("kids-4-wb", "kids-4", "wb", "Family and Friends 4 Workbook"),
-    ("kids-4-tb", "kids-4", "tb", "Family and Friends 4 Teacher's Book"),
-    ("kids-5-cb", "kids-5", "cb", "Family and Friends 5 Class Book"),
-    ("kids-5-wb", "kids-5", "wb", "Family and Friends 5 Workbook"),
 ]
 
 
@@ -133,17 +99,6 @@ PAGE_PDFS = {
     "beginner-plus-rb": "BEGINNER + READING*.pdf",
     "elementary-rb": "ELEMENTARY READING.pdf",
     "pre-intermediate-rb": "PRE-INTERMEDIATE (*.pdf",
-    # Kids books are in the Telegram downloads folder (run importers.pages with that folder).
-    "kids-1-cb": "ClassBook-1.pdf",
-    "kids-1-wb": "Work book-1.pdf",
-    "kids-2-cb": "Family And Friends Class Book 2*.pdf",
-    "kids-2-wb": "Family+and+Friends+2+WB.pdf",
-    "kids-3-cb": "Family-and-Friends-3-Class-Book.pdf",
-    "kids-3-wb": "Family.and_.Friends_Level.3_WB*.pdf",
-    "kids-3-tb": "Family and Friends 3 TB.pdf",
-    "kids-4-cb": "Family and Friends 4 SB.pdf",
-    "kids-4-wb": "Family and Friends 4 WB.pdf",
-    "kids-4-tb": "Family and Friends 4 TB.pdf",
-    "kids-5-cb": "Family_and_Friends_5_2nd_CB.pdf",
-    "kids-5-wb": "Family_and_Friends_5_2nd_WB.pdf",
+    # The Kids PDFs are in another folder (Kids/files): give that folder to importers.pages.
+    **KIDS_PDFS,
 }

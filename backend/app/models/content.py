@@ -121,7 +121,8 @@ class Track(Base):
 
 
 class Video(Base):
-    """A unit video. kind is 'opener' (short intro) or 'main' (the 'Watch a video' film)."""
+    """A unit video. kind is 'opener' (short intro) or 'main' (the 'Watch a video' film); in
+    the Kids books 'story', 'skills' or 'fluency'."""
 
     __tablename__ = "videos"
 

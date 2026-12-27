@@ -55,7 +55,7 @@ class TrackSummaryOut(BaseModel):
 class VideoSummaryOut(BaseModel):
     id: int
     unit: int
-    kind: str  # "opener" or "main"
+    kind: str  # "opener" or "main"; Kids books: "story", "skills" or "fluency"
     title: str
     duration_sec: int | None
 
