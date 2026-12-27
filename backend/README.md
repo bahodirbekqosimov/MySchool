@@ -32,6 +32,8 @@ The source PDFs and zips are not in git. Point the importers at the folder that 
 .venv/bin/python -m importers.hotspots                 # track labels and exercise numbers on the pages
 .venv/bin/python -m importers.workbook_answers         # Workbook Answer key pages of each unit
 .venv/bin/python -m importers.loose_audio ~/Downloads/"Telegram Desktop"  # Workbook audio sent as single mp3 files
+.venv/bin/python -m importers.kids_media ../Kids       # Kids books: units, class audio, videos
+.venv/bin/python -m importers.kids_resources ../Kids   # Kids books: PDF worksheets -> MEDIA_ROOT/resources
 ```
 
 Run them in this order: the Teacher's Book import links exercises to tracks that

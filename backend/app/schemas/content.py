@@ -15,6 +15,7 @@ class BookOut(BaseModel):
     answers_available: bool
     transcripts_available: bool
     pages_available: bool
+    resources_count: int = 0  # the default keeps books cached before this field valid
 
 
 class UnitSummaryOut(BaseModel):
@@ -167,3 +168,15 @@ class PageOut(BaseModel):
 class BookPagesOut(BaseModel):
     book_id: str
     pages: list[PageOut]
+
+
+class ResourceOut(BaseModel):
+    """A PDF worksheet or teacher's note. units = [first, last] unit it is for (None = the
+    whole book). file_url is a signed link (valid at least 2 hours)."""
+
+    id: int
+    kind: str
+    title: str
+    units: list[int] | None
+    pages_count: int
+    file_url: str

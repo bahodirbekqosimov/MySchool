@@ -2,7 +2,7 @@
 import pytest
 
 from app.db import SessionLocal
-from app.models.content import Answer, Book, Exercise, Section, Track, Unit, Video
+from app.models.content import Answer, Book, Exercise, Resource, Section, Track, Unit, Video
 
 API = "/api/v1"
 
@@ -157,3 +157,19 @@ def test_book_pages(client, teacher_headers, sample_book):
     books = client.get(f"{API}/books", headers=teacher_headers).json()
     assert books[0]["pages_available"] is True
     assert client.get(f"{API}/books/nope/pages", headers=teacher_headers).status_code == 404
+
+
+def test_resources_are_filtered_by_unit(client, teacher_headers, sample_book):
+    """?unit=N gives only the resources of that unit; the links are signed and need a login."""
+    with SessionLocal() as db:
+        for position, (title, first, last) in enumerate([("Notes", None, None), ("A", 1, 3), ("B", 4, 4)]):
+            db.add(Resource(book_id="elementary-sb", kind="values", title=title, first_unit=first, last_unit=last,
+                            pages_count=1, position=position, file_path=f"resources/elementary-sb/{title}.pdf"))
+        db.commit()
+    url = f"{API}/books/elementary-sb/resources"
+    everything = client.get(url, headers=teacher_headers).json()
+    assert [(item["title"], item["units"]) for item in everything] == [("Notes", None), ("A", [1, 3]), ("B", [4, 4])]
+    assert "md5=" in everything[0]["file_url"] and "file_path" not in everything[0]
+    assert [item["title"] for item in client.get(url, headers=teacher_headers, params={"unit": 2}).json()] == ["A"]
+    assert client.get(f"{API}/books/elementary-sb", headers=teacher_headers).json()["resources_count"] == 3
+    assert client.get(url).status_code == 401

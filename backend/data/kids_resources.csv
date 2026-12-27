@@ -1,0 +1,350 @@
+level,kind,title,first_unit,last_unit,file
+kids-starter,extra_writing,Handwriting practice,0,0,res_extra_writing0.pdf
+kids-starter,values,Greeting people,0,0,res_values0.pdf
+kids-starter,extra_writing,Handwriting practice,1,1,res_extra_writing1.pdf
+kids-starter,values,Be clean and tidy,1,1,res_values1.pdf
+kids-starter,values_project,A rainbow,1,3,res_values_time1.pdf
+kids-starter,extra_writing,Handwriting practice,2,2,res_extra_writing2.pdf
+kids-starter,values,Play respectfully,2,2,res_values2.pdf
+kids-starter,cut_and_make,Desk tidy,2,2,res_cut_make1.pdf
+kids-starter,extra_writing,Handwriting practice,3,3,res_extra_writing3.pdf
+kids-starter,values,Be kind to others,3,3,res_values3.pdf
+kids-starter,extra_writing,Handwriting practice,4,4,res_extra_writing4.pdf
+kids-starter,values,At other people's homes,4,4,res_values4.pdf
+kids-starter,values_project,A family portrait,4,6,res_values_time2.pdf
+kids-starter,extra_writing,Handwriting practice,5,5,res_extra_writing5.pdf
+kids-starter,values,Take care in the park,5,5,res_values5.pdf
+kids-starter,extra_writing,Handwriting practice,6,6,res_extra_writing6.pdf
+kids-starter,values,Take care at the zoo,6,6,res_values6.pdf
+kids-starter,cut_and_make,Bird in a cage,6,6,res_cut_make2.pdf
+kids-starter,extra_writing,Handwriting practice,7,7,res_extra_writing7.pdf
+kids-starter,values,Take care at school,7,7,res_values7.pdf
+kids-starter,values_project,An animal book,7,9,res_values_time3.pdf
+kids-starter,extra_writing,Handwriting practice,8,8,res_extra_writing8.pdf
+kids-starter,values,Cool clothes and warm clothes,8,8,res_values8.pdf
+kids-starter,extra_writing,Handwriting practice,9,9,res_extra_writing9.pdf
+kids-starter,values,Share with others,9,9,res_values9.pdf
+kids-starter,cut_and_make,Drink mat,9,9,res_cut_make3.pdf
+kids-1,extra_writing,Extra writing,1,1,res_extra_writing1 (1).pdf
+kids-1,writing_portfolio,Writing portfolio A,1,3,res_portfolio_1-3a.pdf
+kids-1,writing_portfolio,Writing portfolio B,1,3,res_portfolio_1-3b.pdf
+kids-1,values,Helping in the classroom,1,1,res_values1 (1).pdf
+kids-1,fluency_project,Make a puppet,1,3,res_fluency_time1.pdf
+kids-1,extra_writing,Extra writing,2,2,res_extra_writing2 (1).pdf
+kids-1,values,Be kind to people,2,2,res_values2 (1).pdf
+kids-1,extra_writing,Extra writing,3,3,res_extra_writing3 (1).pdf
+kids-1,values,Take care in the sun,3,3,res_values3 (1).pdf
+kids-1,cut_and_make,Paper lion,3,3,res_cut_make1 (1).pdf
+kids-1,extra_writing,Extra writing,4,4,res_extra_writing4 (1).pdf
+kids-1,writing_portfolio,Writing portfolio A,4,6,res_portfolio_4-6a.pdf
+kids-1,writing_portfolio,Writing portfolio B,4,6,res_portfolio_4-6b.pdf
+kids-1,values,People who help us,4,4,res_values4 (1).pdf
+kids-1,fluency_project,A park poster,4,6,res_fluency_time2.pdf
+kids-1,cut_and_make,Finger puppets,4,4,res_cut_make2 (1).pdf
+kids-1,extra_writing,Extra writing,5,5,res_extra_writing5 (1).pdf
+kids-1,values,Take care in the park,5,5,res_values5 (1).pdf
+kids-1,extra_writing,Extra writing,6,6,res_extra_writing6 (1).pdf
+kids-1,values,My family,6,6,res_values6 (1).pdf
+kids-1,extra_writing,Extra writing,7,7,res_extra_writing7 (1).pdf
+kids-1,writing_portfolio,Writing portfolio A,7,9,res_portfolio_7-9a.pdf
+kids-1,writing_portfolio,Writing portfolio B,7,9,res_portfolio_7-9b.pdf
+kids-1,values,Warm clothes and cool clothes,7,7,res_values7 (1).pdf
+kids-1,fluency_project,A clothes cube,7,9,res_fluency_time3.pdf
+kids-1,cut_and_make,Doll and doll's clothes,7,7,res_cut_make3 (1).pdf
+kids-1,extra_writing,Extra writing,8,8,res_extra_writing8 (1).pdf
+kids-1,values,My house,8,8,res_values8 (1).pdf
+kids-1,extra_writing,Extra writing,9,9,res_extra_writing9 (1).pdf
+kids-1,values,Healthy food,9,9,res_values9 (1).pdf
+kids-1,extra_writing,Extra writing,10,10,res_extra_writing10.pdf
+kids-1,writing_portfolio,Writing portfolio A,10,12,res_portfolio_10-12a.pdf
+kids-1,writing_portfolio,Writing portfolio B,10,12,res_portfolio_10-12b.pdf
+kids-1,values,Good friends,10,10,res_values10.pdf
+kids-1,fluency_project,A food plate,10,12,res_fluency_time4.pdf
+kids-1,extra_writing,Extra writing,11,11,res_extra_writing11.pdf
+kids-1,values,Be kind to animals,11,11,res_values11.pdf
+kids-1,cut_and_make,Animal mask,11,11,res_cut_make4.pdf
+kids-1,extra_writing,Extra writing,12,12,res_extra_writing12.pdf
+kids-1,values,Good for you!,12,12,res_values12.pdf
+kids-1,extra_writing,Extra writing,13,13,res_extra_writing13.pdf
+kids-1,writing_portfolio,Writing portfolio A,13,15,res_portfolio_13-15a.pdf
+kids-1,writing_portfolio,Writing portfolio B,13,15,res_portfolio_13-15b.pdf
+kids-1,values,Neat and tidy,13,13,res_values13.pdf
+kids-1,fluency_project,A bedroom poster,13,15,res_fluency_time5.pdf
+kids-1,extra_writing,Extra writing,14,14,res_extra_writing14.pdf
+kids-1,values,Keep fit,14,14,res_values14.pdf
+kids-1,extra_writing,Extra writing,15,15,res_extra_writing15.pdf
+kids-1,values,Take care on the beach,15,15,res_values15.pdf
+kids-1,cut_and_make,Beach mobile,15,15,res_cut_make5.pdf
+kids-1,play_script,Where is my hat?,,,res_play_scripts1.pdf
+kids-1,play_script,A present for Miss Jones,,,res_play_scripts2.pdf
+kids-2,teacher_notes,Teacher's notes,,,res_introduction.pdf
+kids-2,extra_writing,Extra writing,1,1,res_extra_writing1 (2).pdf
+kids-2,writing_portfolio,Writing portfolio A,1,3,res_portfolio_1-3a (1).pdf
+kids-2,writing_portfolio,Writing portfolio B,1,3,res_portfolio_1-3b (1).pdf
+kids-2,values,Keep your classroom tidy,1,1,res_values1 (2).pdf
+kids-2,fluency_project,A school word wheel,1,3,res_fluency_time1 (1).pdf
+kids-2,cut_and_make,My classroom,1,1,res_cut_make1 (2).pdf
+kids-2,extra_writing,Extra writing,2,2,res_extra_writing2 (2).pdf
+kids-2,values,Let's help each other,2,2,res_values2 (2).pdf
+kids-2,extra_writing,Extra writing,3,3,res_extra_writing3 (2).pdf
+kids-2,values,Sports and safety,3,3,res_values3 (2).pdf
+kids-2,extra_writing,Extra writing,4,4,res_extra_writing4 (2).pdf
+kids-2,writing_portfolio,Writing portfolio A,4,6,res_portfolio_4-6a (1).pdf
+kids-2,writing_portfolio,Writing portfolio B,4,6,res_portfolio_4-6b (1).pdf
+kids-2,values,Healthy food,4,4,res_values4 (2).pdf
+kids-2,fluency_project,A market stall,4,6,res_fluency_time2 (1).pdf
+kids-2,cut_and_make,A numbers board game,4,4,res_cut_make2 (2).pdf
+kids-2,extra_writing,Extra writing,5,5,res_extra_writing5 (2).pdf
+kids-2,values,Safety at school,5,5,res_values5 (2).pdf
+kids-2,extra_writing,Extra writing,6,6,res_extra_writing6 (2).pdf
+kids-2,values,Help your family,6,6,res_values6 (2).pdf
+kids-2,extra_writing,Extra writing,7,7,res_extra_writing7 (2).pdf
+kids-2,writing_portfolio,Writing portfolio A,7,9,res_portfolio_7-9a (1).pdf
+kids-2,writing_portfolio,Writing portfolio B,7,9,res_portfolio_7-9b (1).pdf
+kids-2,values,Be good at the party!,7,7,res_values7 (2).pdf
+kids-2,fluency_project,A mini book,7,9,res_fluency_time3 (1).pdf
+kids-2,extra_writing,Extra writing,8,8,res_extra_writing8 (2).pdf
+kids-2,values,Personal hygiene,8,8,res_values8 (2).pdf
+kids-2,cut_and_make,A clock,8,8,res_cut_make3 (2).pdf
+kids-2,extra_writing,Extra writing,9,9,res_extra_writing9 (2).pdf
+kids-2,values,All jobs are important,9,9,res_values9 (2).pdf
+kids-2,extra_writing,Extra writing,10,10,res_extra_writing10 (1).pdf
+kids-2,writing_portfolio,Writing portfolio A,10,12,res_portfolio_10-12a (1).pdf
+kids-2,writing_portfolio,Writing portfolio B,10,12,res_portfolio_10-12b (1).pdf
+kids-2,values,Let's look after our world,10,10,res_values10 (1).pdf
+kids-2,fluency_project,A present,10,12,res_fluency_time4 (1).pdf
+kids-2,cut_and_make,A weather card,10,10,res_cut_make4 (1).pdf
+kids-2,extra_writing,Extra writing,11,11,res_extra_writing11 (1).pdf
+kids-2,values,Let's take care of our things,11,11,res_values11 (1).pdf
+kids-2,extra_writing,Extra writing,12,12,res_extra_writing12 (1).pdf
+kids-2,values,Let's work together!,12,12,res_values12 (1).pdf
+kids-2,extra_writing,Extra writing,13,13,res_extra_writing13 (1).pdf
+kids-2,writing_portfolio,Writing portfolio A,13,15,res_portfolio_13-15a (1).pdf
+kids-2,writing_portfolio,Writing portfolio B,13,15,res_portfolio_13-15b (1).pdf
+kids-2,values,We're all different!,13,13,res_values13 (1).pdf
+kids-2,fluency_project,A card game,13,15,res_fluency_time5 (1).pdf
+kids-2,cut_and_make,Make an animal mask,13,13,res_cut_make5 (1).pdf
+kids-2,extra_writing,Extra writing,14,14,res_extra_writing14 (1).pdf
+kids-2,values,Let's be kind and good,14,14,res_values14 (1).pdf
+kids-2,extra_writing,Extra writing,15,15,res_extra_writing15 (1).pdf
+kids-2,values,Let's remember the values,15,15,res_values15 (1).pdf
+kids-2,play_script,Goldilocks and the Three Bears,,,res_play_scripts1 (1).pdf
+kids-2,play_script,Little Red Riding Hood,,,res_play_scripts2 (1).pdf
+kids-3,teacher_notes,Teacher's notes and answers,,,res_introduction (1).pdf
+kids-3,extra_writing,Extra writing,1,1,res_extra_writing1 (3).pdf
+kids-3,writing_skills,Hi! I'm Jenny.,1,3,res_writing_skills_1-3.pdf
+kids-3,writing_portfolio,Writing portfolio A,1,3,res_portfolio_1-3a (2).pdf
+kids-3,writing_portfolio,Writing portfolio B,1,3,res_portfolio_1-3b (2).pdf
+kids-3,values,Helpful and safe behaviour,1,3,res_values1 (3).pdf
+kids-3,fluency_project,Hobbies survey,1,3,res_fluency_time1 (2).pdf
+kids-3,cut_and_make,Flags of the world,1,1,res_cut_make1 (3).pdf
+kids-3,extra_writing,Extra writing,2,2,res_extra_writing2 (3).pdf
+kids-3,extra_writing,Extra writing,3,3,res_extra_writing3 (3).pdf
+kids-3,extra_writing,Extra writing,4,4,res_extra_writing4 (3).pdf
+kids-3,writing_skills,Ellen's dream,4,6,res_writing_skills_4-6.pdf
+kids-3,writing_portfolio,Writing portfolio A,4,6,res_portfolio_4-6a (2).pdf
+kids-3,writing_portfolio,Writing portfolio B,4,6,res_portfolio_4-6b (2).pdf
+kids-3,values,Respecting nature,4,6,res_values2 (3).pdf
+kids-3,fluency_project,A poster,4,6,res_fluency_time2 (2).pdf
+kids-3,cut_and_make,Make an optical illusion,4,4,res_cut_make2 (3).pdf
+kids-3,extra_writing,Extra writing,5,5,res_extra_writing5 (3).pdf
+kids-3,extra_writing,Extra writing,6,6,res_extra_writing6 (3).pdf
+kids-3,extra_writing,Extra writing,7,7,res_extra_writing7 (3).pdf
+kids-3,writing_skills,In my town,7,9,res_writing_skills_7-9.pdf
+kids-3,writing_portfolio,Writing portfolio A,7,9,res_portfolio_7-9a (2).pdf
+kids-3,writing_portfolio,Writing portfolio B,7,9,res_portfolio_7-9b (2).pdf
+kids-3,values,Behaving in public,7,9,res_values3 (3).pdf
+kids-3,fluency_project,A map of an island,7,9,res_fluency_time3 (2).pdf
+kids-3,extra_writing,Extra writing,8,8,res_extra_writing8 (3).pdf
+kids-3,extra_writing,Extra writing,9,9,res_extra_writing9 (3).pdf
+kids-3,cut_and_make,A quiz cube,9,9,res_cut_make3 (3).pdf
+kids-3,extra_writing,Extra writing,10,10,res_extra_writing10 (2).pdf
+kids-3,writing_skills,Trains and boats and planes,10,12,res_writing_skills_10-12.pdf
+kids-3,writing_portfolio,Writing portfolio A,10,12,res_portfolio_10-12a (2).pdf
+kids-3,writing_portfolio,Writing portfolio B,10,12,res_portfolio_10-12b (2).pdf
+kids-3,values,Thinking of others,10,12,res_values4 (3).pdf
+kids-3,fluency_project,A party scene,10,12,res_fluency_time4 (2).pdf
+kids-3,cut_and_make,Stop!,10,10,res_cut_make4 (2).pdf
+kids-3,extra_writing,Extra writing,11,11,res_extra_writing11 (2).pdf
+kids-3,extra_writing,Extra writing,12,12,res_extra_writing12 (2).pdf
+kids-3,extra_writing,Extra writing,13,13,res_extra_writing13 (2).pdf
+kids-3,writing_skills,We're having a lovely holiday!,13,15,res_writing_skills_13-15.pdf
+kids-3,writing_portfolio,Writing portfolio A,13,15,res_portfolio_13-15a (2).pdf
+kids-3,writing_portfolio,Writing portfolio B,13,15,res_portfolio_13-15b (2).pdf
+kids-3,values,Learning together safely,13,15,res_values5 (3).pdf
+kids-3,fluency_project,A holiday photo album,13,15,res_fluency_time5 (2).pdf
+kids-3,cut_and_make,A code wheel,13,13,res_cut_make5 (2).pdf
+kids-3,extra_writing,Extra writing,14,14,res_extra_writing14 (2).pdf
+kids-3,extra_writing,Extra writing,15,15,res_extra_writing15 (2).pdf
+kids-3,play_script,The Lazy Bear,,,res_play_scripts1 (2).pdf
+kids-3,play_script,The Gingerbread Man,,,res_play_scripts2 (2).pdf
+kids-4,teacher_notes,Teacher's notes and answers,,,res_introduction (2).pdf
+kids-4,language_practice,Language practice,1,1,res_lang_practice1.pdf
+kids-4,writing_skills,We don't like the same things,1,3,res_writing_skills_1-3 (1).pdf
+kids-4,writing_portfolio,Writing portfolio A,1,3,res_portfolio_1-3a (3).pdf
+kids-4,writing_portfolio,Writing portfolio B,1,3,res_portfolio_1-3b (3).pdf
+kids-4,values,Behaving in a restaurant,1,3,res_values1 (4).pdf
+kids-4,fluency_project,A café menu,1,3,res_fluency_time1 (3).pdf
+kids-4,cut_and_make,Restaurant role play,1,1,res_cut_make1 (4).pdf
+kids-4,language_practice,Language practice,2,2,res_lang_practice2.pdf
+kids-4,language_practice,Language practice,3,3,res_lang_practice3.pdf
+kids-4,language_practice,Language practice,4,4,res_lang_practice4.pdf
+kids-4,writing_skills,Make a paper plane!,4,6,res_writing_skills_4-6 (1).pdf
+kids-4,writing_portfolio,Writing portfolio A,4,6,res_portfolio_4-6a (3).pdf
+kids-4,writing_portfolio,Writing portfolio B,4,6,res_portfolio_4-6b (3).pdf
+kids-4,values,Being helpful on the sports field,4,6,res_values2 (4).pdf
+kids-4,fluency_project,A telephone,4,6,res_fluency_time2 (3).pdf
+kids-4,language_practice,Language practice,5,5,res_lang_practice5.pdf
+kids-4,language_practice,Language practice,6,6,res_lang_practice6.pdf
+kids-4,cut_and_make,The girl and the snake,6,6,res_cut_make2 (4).pdf
+kids-4,language_practice,Language practice,7,7,res_lang_practice7.pdf
+kids-4,writing_skills,Egypt is fantastic!,7,9,res_writing_skills_7-9 (1).pdf
+kids-4,writing_portfolio,Writing portfolio A,7,9,res_portfolio_7-9a (3).pdf
+kids-4,writing_portfolio,Writing portfolio B,7,9,res_portfolio_7-9b (3).pdf
+kids-4,values,Thinking of others,7,9,res_values3 (4).pdf
+kids-4,fluency_project,My own TV,7,9,res_fluency_time3 (3).pdf
+kids-4,cut_and_make,The solar system,7,7,res_cut_make3 (4).pdf
+kids-4,language_practice,Language practice,8,8,res_lang_practice8.pdf
+kids-4,language_practice,Language practice,9,9,res_lang_practice9.pdf
+kids-4,language_practice,Language practice,10,10,res_lang_practice10.pdf
+kids-4,writing_skills,"Stay fit, stay healthy",10,12,res_writing_skills_10-12 (1).pdf
+kids-4,writing_portfolio,Writing portfolio A,10,12,res_portfolio_10-12a (3).pdf
+kids-4,writing_portfolio,Writing portfolio B,10,12,res_portfolio_10-12b (3).pdf
+kids-4,values,Safety outside,10,12,res_values4 (4).pdf
+kids-4,fluency_project,A room cube,10,12,res_fluency_time4 (3).pdf
+kids-4,language_practice,Language practice,11,11,res_lang_practice11.pdf
+kids-4,cut_and_make,Have you ever ...?,11,11,res_cut_make4 (3).pdf
+kids-4,language_practice,Language practice,12,12,res_lang_practice12.pdf
+kids-4,language_practice,Language practice,13,13,res_lang_practice13.pdf
+kids-4,writing_skills,Mrs Brown's smoothie,13,15,res_writing_skills_13-15 (1).pdf
+kids-4,writing_portfolio,Writing portfolio A,13,15,res_portfolio_13-15a (3).pdf
+kids-4,writing_portfolio,Writing portfolio B,13,15,res_portfolio_13-15b (3).pdf
+kids-4,values,Safety in the kitchen,13,15,res_values5 (4).pdf
+kids-4,fluency_project,A games mini book,13,15,res_fluency_time5 (3).pdf
+kids-4,language_practice,Language practice,14,14,res_lang_practice14.pdf
+kids-4,language_practice,Language practice,15,15,res_lang_practice15.pdf
+kids-4,cut_and_make,A memory game,15,15,res_cut_make5 (3).pdf
+kids-4,play_script,Who's the winner?,,,res_play_scripts1 (3).pdf
+kids-4,play_script,The mystery of the flowers,,,res_play_scripts2 (3).pdf
+kids-5,teacher_notes,Teacher's notes and answers,,,res_introduction (3).pdf
+kids-5,language_practice,Language practice,1,1,res_lang_practice1 (1).pdf
+kids-5,speaking_skills,Speaking skills,1,1,res_speaking_skills1.pdf
+kids-5,writing_skills,A poem,1,1,res_writing_skills1.pdf
+kids-5,poster,Posters 1-2,1,2,res_posters1-2.pdf
+kids-5,writing_portfolio,Writing portfolio A,1,3,res_portfolio_1-3a (4).pdf
+kids-5,writing_portfolio,Writing portfolio B,1,3,res_portfolio_1-3b (4).pdf
+kids-5,values,A friendship between England and Japan,1,3,res_values1 (5).pdf
+kids-5,fluency_project,An event poster,1,3,res_fluency_time1 (4).pdf
+kids-5,language_practice,Language practice,2,2,res_lang_practice2 (1).pdf
+kids-5,speaking_skills,Speaking skills,2,2,res_speaking_skills2.pdf
+kids-5,writing_skills,A play script,2,2,res_writing_skills2.pdf
+kids-5,language_practice,Language practice,3,3,res_lang_practice3 (1).pdf
+kids-5,speaking_skills,Speaking skills,3,3,res_speaking_skills3.pdf
+kids-5,writing_skills,A story,3,3,res_writing_skills3.pdf
+kids-5,poster,Posters 3-4,3,4,res_posters3-4.pdf
+kids-5,language_practice,Language practice,4,4,res_lang_practice4 (1).pdf
+kids-5,speaking_skills,Speaking skills,4,4,res_speaking_skills4.pdf
+kids-5,writing_skills,An information text,4,4,res_writing_skills4.pdf
+kids-5,writing_portfolio,Writing portfolio A,4,6,res_portfolio_4-6a (4).pdf
+kids-5,writing_portfolio,Writing portfolio B,4,6,res_portfolio_4-6b (4).pdf
+kids-5,values,Saving water,4,6,res_values2 (5).pdf
+kids-5,fluency_project,A wildlife park map,4,6,res_fluency_time2 (4).pdf
+kids-5,language_practice,Language practice,5,5,res_lang_practice5 (1).pdf
+kids-5,speaking_skills,Speaking skills,5,5,res_speaking_skills5.pdf
+kids-5,writing_skills,A leaflet,5,5,res_writing_skills5.pdf
+kids-5,poster,Posters 5-6,5,6,res_posters5-6.pdf
+kids-5,language_practice,Language practice,6,6,res_lang_practice6 (1).pdf
+kids-5,speaking_skills,Speaking skills,6,6,res_speaking_skills6.pdf
+kids-5,writing_skills,A magazine article,6,6,res_writing_skills6.pdf
+kids-5,language_practice,Language practice,7,7,res_lang_practice7 (1).pdf
+kids-5,speaking_skills,Speaking skills,7,7,res_speaking_skills7.pdf
+kids-5,writing_skills,A newspaper report,7,7,res_writing_skills7.pdf
+kids-5,poster,Posters 7-8,7,8,res_posters7-8.pdf
+kids-5,writing_portfolio,Writing portfolio A,7,9,res_portfolio_7-9a (4).pdf
+kids-5,writing_portfolio,Writing portfolio B,7,9,res_portfolio_7-9b (4).pdf
+kids-5,values,A healthy lunchbox,7,9,res_values3 (5).pdf
+kids-5,fluency_project,An English text message,7,9,res_fluency_time3 (4).pdf
+kids-5,language_practice,Language practice,8,8,res_lang_practice8 (1).pdf
+kids-5,speaking_skills,Speaking skills,8,8,res_speaking_skills8.pdf
+kids-5,writing_skills,A personal account,8,8,res_writing_skills8.pdf
+kids-5,language_practice,Language practice,9,9,res_lang_practice9 (1).pdf
+kids-5,speaking_skills,Speaking skills,9,9,res_speaking_skills9.pdf
+kids-5,writing_skills,An interview,9,9,res_writing_skills9.pdf
+kids-5,poster,Posters 9-10,9,10,res_posters9-10.pdf
+kids-5,language_practice,Language practice,10,10,res_lang_practice10 (1).pdf
+kids-5,speaking_skills,Speaking skills,10,10,res_speaking_skills10.pdf
+kids-5,writing_skills,A descriptive account,10,10,res_writing_skills10.pdf
+kids-5,writing_portfolio,Writing portfolio A,10,12,res_portfolio_10-12a (4).pdf
+kids-5,writing_portfolio,Writing portfolio B,10,12,res_portfolio_10-12b (4).pdf
+kids-5,values,Learning from Grandma,10,12,res_values4 (5).pdf
+kids-5,fluency_project,A knowledge game,10,12,res_fluency_time4 (4).pdf
+kids-5,language_practice,Language practice,11,11,res_lang_practice11 (1).pdf
+kids-5,speaking_skills,Speaking skills,11,11,res_speaking_skills11.pdf
+kids-5,writing_skills,A film review,11,11,res_writing_skills11.pdf
+kids-5,poster,Posters 11-12,11,12,res_posters11-12.pdf
+kids-5,language_practice,Language practice,12,12,res_lang_practice12 (1).pdf
+kids-5,speaking_skills,Speaking skills,12,12,res_speaking_skills12.pdf
+kids-5,writing_skills,An opinion text,12,12,res_writing_skills12.pdf
+kids-5,play_script,Detectives at the parade,,,res_play_scripts1 (4).pdf
+kids-5,play_script,Red means danger!,,,res_play_scripts2 (4).pdf
+kids-6,teacher_notes,Teacher's notes and answers,,,res_introduction (4).pdf
+kids-6,language_practice,Language practice,1,1,res_lang_practice1 (2).pdf
+kids-6,speaking_skills,Speaking skills,1,1,res_speaking_skills1 (1).pdf
+kids-6,writing_skills,A story,1,1,res_writing_skills1 (1).pdf
+kids-6,poster,Posters 1-2,1,2,res_posters1-2 (1).pdf
+kids-6,writing_portfolio,Writing portfolio A,1,3,res_portfolio_1-3a (5).pdf
+kids-6,writing_portfolio,Writing portfolio B,1,3,res_portfolio_1-3b (5).pdf
+kids-6,values,Sportsmanship,1,3,res_values1 (6).pdf
+kids-6,fluency_project,A diary,1,3,res_fluency_time1 (5).pdf
+kids-6,language_practice,Language practice,2,2,res_lang_practice2 (2).pdf
+kids-6,speaking_skills,Speaking skills,2,2,res_speaking_skills2 (1).pdf
+kids-6,writing_skills,A concept map,2,2,res_writing_skills2 (1).pdf
+kids-6,language_practice,Language practice,3,3,res_lang_practice3 (2).pdf
+kids-6,speaking_skills,Speaking skills,3,3,res_speaking_skills3 (1).pdf
+kids-6,writing_skills,A letter,3,3,res_writing_skills3 (1).pdf
+kids-6,poster,Posters 3-4,3,4,res_posters3-4 (1).pdf
+kids-6,language_practice,Language practice,4,4,res_lang_practice4 (2).pdf
+kids-6,speaking_skills,Speaking skills,4,4,res_speaking_skills4 (1).pdf
+kids-6,writing_skills,A process diagram,4,4,res_writing_skills4 (1).pdf
+kids-6,writing_portfolio,Writing portfolio A,4,6,res_portfolio_4-6a (5).pdf
+kids-6,writing_portfolio,Writing portfolio B,4,6,res_portfolio_4-6b (5).pdf
+kids-6,values,Using your computer safely,4,6,res_values2 (6).pdf
+kids-6,fluency_project,An inventions poster,4,6,res_fluency_time2 (5).pdf
+kids-6,language_practice,Language practice,5,5,res_lang_practice5 (2).pdf
+kids-6,speaking_skills,Speaking skills,5,5,res_speaking_skills5 (1).pdf
+kids-6,writing_skills,A biography,5,5,res_writing_skills5 (1).pdf
+kids-6,poster,Posters 5-6,5,6,res_posters5-6 (1).pdf
+kids-6,language_practice,Language practice,6,6,res_lang_practice6 (2).pdf
+kids-6,speaking_skills,Speaking skills,6,6,res_speaking_skills6 (1).pdf
+kids-6,writing_skills,A research report,6,6,res_writing_skills6 (1).pdf
+kids-6,language_practice,Language practice,7,7,res_lang_practice7 (2).pdf
+kids-6,speaking_skills,Speaking skills,7,7,res_speaking_skills7 (1).pdf
+kids-6,writing_skills,A personalized text,7,7,res_writing_skills7 (1).pdf
+kids-6,poster,Posters 7-8,7,8,res_posters7-8 (1).pdf
+kids-6,writing_portfolio,Writing portfolio A,7,9,res_portfolio_7-9a (5).pdf
+kids-6,writing_portfolio,Writing portfolio B,7,9,res_portfolio_7-9b (5).pdf
+kids-6,values,A brave girl!,7,9,res_values3 (6).pdf
+kids-6,fluency_project,A survival game,7,9,res_fluency_time3 (5).pdf
+kids-6,language_practice,Language practice,8,8,res_lang_practice8 (2).pdf
+kids-6,speaking_skills,Speaking skills,8,8,res_speaking_skills8 (1).pdf
+kids-6,writing_skills,A tourist information leaflet,8,8,res_writing_skills8 (1).pdf
+kids-6,language_practice,Language practice,9,9,res_lang_practice9 (2).pdf
+kids-6,speaking_skills,Speaking skills,9,9,res_speaking_skills9 (1).pdf
+kids-6,writing_skills,An advice text,9,9,res_writing_skills9 (1).pdf
+kids-6,poster,Posters 9-10,9,10,res_posters9-10 (1).pdf
+kids-6,language_practice,Language practice,10,10,res_lang_practice10 (2).pdf
+kids-6,speaking_skills,Speaking skills,10,10,res_speaking_skills10 (1).pdf
+kids-6,writing_skills,An advert,10,10,res_writing_skills10 (1).pdf
+kids-6,writing_portfolio,Writing portfolio A,10,12,res_portfolio_10-12a (5).pdf
+kids-6,writing_portfolio,Writing portfolio B,10,12,res_portfolio_10-12b (5).pdf
+kids-6,values,Appreciating others,10,12,res_values4 (6).pdf
+kids-6,fluency_project,A space tourist brochure,10,12,res_fluency_time4 (5).pdf
+kids-6,language_practice,Language practice,11,11,res_lang_practice11 (2).pdf
+kids-6,speaking_skills,Speaking skills,11,11,res_speaking_skills11 (1).pdf
+kids-6,writing_skills,A poem,11,11,res_writing_skills11 (1).pdf
+kids-6,poster,Posters 11-12,11,12,res_posters11-12 (1).pdf
+kids-6,language_practice,Language practice,12,12,res_lang_practice12 (2).pdf
+kids-6,speaking_skills,Speaking skills,12,12,res_speaking_skills12 (1).pdf
+kids-6,writing_skills,An opinion essay,12,12,res_writing_skills12 (1).pdf
+kids-6,play_script,Save the club house!,,,res_play_scripts1 (5).pdf
+kids-6,play_script,Desert island survivors,,,res_play_scripts2 (5).pdf

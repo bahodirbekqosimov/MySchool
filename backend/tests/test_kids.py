@@ -1,6 +1,7 @@
-"""Tests for the Kids (Family and Friends) importers: units, track files and video titles."""
+"""Tests for the Kids (Family and Friends) importers: units, track files, video titles, resources."""
 from importers.kids_catalog import KIDS_BOOKS, KIDS_FIRST_TRACKS, KIDS_TRACK_COUNTS
 from importers.kids_media import track_file_name, track_unit
+from importers.kids_resources import read_resources
 from importers.kids_units import kids_units
 from importers.kids_videos import FILM_TITLES, VIDEO_FILES
 
@@ -43,3 +44,15 @@ def test_every_film_has_a_title():
     """There are exactly as many titles as Skills Time! and Fluency Time! films."""
     for level, kind, _, count in VIDEO_FILES:
         assert len(FILM_TITLES[level, kind][1]) == count
+
+
+def test_resource_list_is_complete():
+    """The CSV lists all 349 PDFs once, each with a title and with units that its book has."""
+    resources = read_resources()
+    assert len(resources) == 349
+    assert len({item["source_file"] for item in resources}) == len({item["file_path"] for item in resources}) == 349
+    last_units = {book_id: kids_units(book_id)[-1][0] for book_id in {item["book_id"] for item in resources}}
+    for item in resources:
+        assert item["title"] and len(item["kind"]) <= 20
+        if item["first_unit"] is not None:
+            assert 0 <= item["first_unit"] <= item["last_unit"] < last_units[item["book_id"]]

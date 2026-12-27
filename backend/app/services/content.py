@@ -13,10 +13,11 @@ from app.models.content import Book, Exercise, Page, Section, Track, Unit, Video
 
 
 def book_dict(book: Book) -> dict:
+    """A book as the API returns it, with the number of its units and resources."""
     return {"id": book.id, "level": book.level, "part": book.part, "title": book.title,
             "edition": book.edition, "units_count": len(book.units),
             "answers_available": book.answers_available, "transcripts_available": book.transcripts_available,
-            "pages_available": book.pages_available}
+            "pages_available": book.pages_available, "resources_count": len(book.resources)}
 
 
 def track_summary(track: Track) -> dict:
@@ -78,7 +79,7 @@ def get_unit(db: Session, book_id: str, number: int, full: bool = False) -> Unit
 
 def list_books(db: Session) -> list[dict]:
     """All books in display order."""
-    books = db.scalars(select(Book).options(selectinload(Book.units)).order_by(Book.position))
+    books = db.scalars(select(Book).options(selectinload(Book.units), selectinload(Book.resources)).order_by(Book.position))
     return [book_dict(book) for book in books]
 
 
@@ -190,3 +191,24 @@ def with_image_urls(data: dict) -> dict:
     pages = [{**{key: value for key, value in page.items() if key != "file_path"},
               "image_url": sign_media_path(page["file_path"])} for page in data["pages"]]
     return {"book_id": data["book_id"], "pages": pages}
+
+
+def book_resources(db: Session, book_id: str) -> list[dict]:
+    """The PDF worksheets and teacher's notes of a book, in unit order."""
+    return [{"id": resource.id, "kind": resource.kind, "title": resource.title,
+             "units": None if resource.first_unit is None else [resource.first_unit, resource.last_unit],
+             "pages_count": resource.pages_count, "file_path": resource.file_path}
+            for resource in get_book(db, book_id).resources]
+
+
+def resources_of_unit(resources: list[dict], unit: int | None) -> list[dict]:
+    """Only the resources for one unit; all of them when unit is None."""
+    if unit is None:
+        return resources
+    return [item for item in resources if item["units"] and item["units"][0] <= unit <= item["units"][1]]
+
+
+def with_file_url(resource: dict) -> dict:
+    """Replace the private file_path with a freshly signed file_url."""
+    return {**{key: value for key, value in resource.items() if key != "file_path"},
+            "file_url": sign_media_path(resource["file_path"])}

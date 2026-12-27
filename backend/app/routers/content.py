@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.deps import get_current_user
-from app.schemas.content import (BookOut, BookPagesOut, ExerciseOut, TrackOut, UnitOut,
+from app.schemas.content import (BookOut, BookPagesOut, ExerciseOut, ResourceOut, TrackOut, UnitOut,
                                  UnitSummaryOut, VideoOut)
 from app.services import content
 from app.services.cache import cached
@@ -69,3 +69,10 @@ def get_book_pages(book_id: str, db: Session = Depends(get_db)):
     """Every page of a book as an image, with signed links (valid at least 2 hours)."""
     data = cached(f"pages:{book_id}", lambda: content.book_pages(db, book_id))
     return content.with_image_urls(data)
+
+
+@router.get("/books/{book_id}/resources", response_model=list[ResourceOut])
+def get_book_resources(book_id: str, unit: int | None = None, db: Session = Depends(get_db)):
+    """PDF worksheets and teacher's notes of a book; ?unit=3 gives only those for unit 3."""
+    data = cached(f"resources:{book_id}", lambda: content.book_resources(db, book_id))
+    return [content.with_file_url(item) for item in content.resources_of_unit(data, unit)]

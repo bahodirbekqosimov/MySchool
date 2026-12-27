@@ -40,9 +40,9 @@ server {
         proxy_pass http://api:8000;
     }
 
-    # Audio, video and book pages: only with a valid, unexpired signed link from the API
-    # (built in backend/app/media_links.py from the same secret). Range requests,
-    # which players use for seeking, work out of the box for static files.
+    # Audio, video, book pages and PDF worksheets: only with a valid, unexpired signed
+    # link from the API (built in backend/app/media_links.py from the same secret). Range
+    # requests, which players use for seeking, work out of the box for static files.
     location /media/ {
         alias /srv/media/;
         secure_link $arg_md5,$arg_expires;
@@ -54,6 +54,7 @@ server {
             audio/mpeg mp3;
             video/mp4 mp4;
             image/webp webp;
+            application/pdf pdf;
         }
         add_header Cache-Control "private, max-age=7200" always;
         add_header X-Content-Type-Options nosniff always;

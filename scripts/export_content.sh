@@ -8,7 +8,7 @@ set -euo pipefail
 
 DATABASE_URL="${1:-postgresql://myschool@localhost:5433/myschool}"
 OUT_DIR="deploy_bundle"
-CONTENT_TABLES=(books units sections exercises answers tracks exercise_tracks videos lessons pages)
+CONTENT_TABLES=(books units sections exercises answers tracks exercise_tracks videos lessons pages resources)
 
 table_args=()
 for table in "${CONTENT_TABLES[@]}"; do

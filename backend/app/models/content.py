@@ -1,4 +1,4 @@
-"""Book content models: books, units, sections, exercises, answers, tracks, videos."""
+"""Book content models: books, units, sections, exercises, answers, tracks, videos, pages, resources."""
 from sqlalchemy import JSON, Boolean, Column, ForeignKey, Integer, String, Table, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -29,6 +29,7 @@ class Book(Base):
     pages_available: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
 
     units: Mapped[list["Unit"]] = relationship(back_populates="book", order_by="Unit.number")
+    resources: Mapped[list["Resource"]] = relationship(order_by="Resource.position")
 
 
 class Unit(Base):
@@ -155,3 +156,20 @@ class Page(Base):
     # track labels [{"id": "1.4", "x", "y", "w", "h"}], exercise numbers [{"id": 2374, "x", "y"}].
     track_marks: Mapped[list | None] = mapped_column(JSON, nullable=True)
     exercise_marks: Mapped[list | None] = mapped_column(JSON, nullable=True)
+
+
+class Resource(Base):
+    """A PDF worksheet or teacher's note that goes with a book (importers/kids_resources.py).
+    first_unit..last_unit = the units it is for; both None = for the whole book."""
+
+    __tablename__ = "resources"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    book_id: Mapped[str] = mapped_column(ForeignKey("books.id", ondelete="CASCADE"), index=True)
+    kind: Mapped[str] = mapped_column(String(20))  # "values", "extra_writing", ... (docs/API.md)
+    title: Mapped[str] = mapped_column(String(200))
+    first_unit: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    last_unit: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    pages_count: Mapped[int] = mapped_column(Integer)
+    position: Mapped[int] = mapped_column(Integer)  # sort order inside the book
+    file_path: Mapped[str] = mapped_column(String(255))  # relative to MEDIA_ROOT

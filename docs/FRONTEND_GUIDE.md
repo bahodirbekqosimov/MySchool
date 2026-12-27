@@ -165,6 +165,8 @@ Every error has the same shape:
     Book) and `wb` (Workbook). Units start at **0** ("Starter" unit; do not test the number
     with `if (unit)`), the last Class Book unit is "Culture". `sections` is always `[]`: show
     tracks, videos and the pages. Track ids have no dot (`57`).
+  - `resources_count` above 0 → the book has printable PDF worksheets (section 5). For now
+    only the Kids Class Books have them.
   - `pages_available: true` → the book's pages can be shown (section 5).
 
 ## 5. Screens and the requests they need
@@ -180,6 +182,7 @@ Every error has the same shape:
 | Unit videos | `GET /books/{book_id}/units/{unit}/videos` (one video: `GET /videos/{video_id}`) |
 | Lesson plan | `GET /courses/{level}/lessons`, `GET /courses/{level}/lessons/{number}` |
 | Book page viewer | `GET /books/{book_id}/pages` |
+| PDF worksheets of a unit or a book | `GET /books/{book_id}/resources?unit={unit}`, `GET /books/{book_id}/resources` |
 | Accounts (superadmin, admin) | `GET/POST /admin/users`, `PATCH/DELETE /admin/users/{id}` |
 | Profile | `GET/PATCH /auth/me`, `POST /auth/me/password` |
 
@@ -189,7 +192,7 @@ Example responses (real data, shortened):
 // GET /books → list of these
 { "id": "elementary-sb", "level": "elementary", "part": "sb",
   "title": "Headway Elementary Student's Book", "edition": 5, "units_count": 12,
-  "answers_available": true, "transcripts_available": true }
+  "answers_available": true, "transcripts_available": true, "resources_count": 0 }
 
 // GET /books/elementary-sb/units → list of these
 { "number": 1, "title": "Nice to meet you!", "pages": [10, 19], "answer_pages": null,
@@ -259,11 +262,29 @@ Notes:
   tracks and exercises next to the page. Exercise numbers exist only in books with
   exercises (Beginner to Intermediate Student's Books).
 
+**Resources (PDF worksheets).** `GET /books/{book_id}/resources` lists the printable
+worksheets of a Kids Class Book; `?unit=3` gives only those for unit 3:
+
+```jsonc
+// GET /books/kids-1-cb/resources?unit=3 → list of these
+{ "id": 377, "kind": "writing_portfolio", "title": "Writing portfolio A", "units": [1, 3], "pages_count": 1,
+  "file_url": "https://api.myschool.memortech.uz/media/resources/kids-1-cb/writing_portfolio-01.pdf?md5=...&expires=..." }
+```
+
+- Ask only when the book's `resources_count` is above 0, and hide the section when the list
+  is empty. Unit 0 is valid: send `?unit=0` for it.
+- `units: [1, 3]` = for units 1 to 3. `units: null` = for the whole book (play scripts,
+  teacher's notes): these come only without `?unit`, so show them on the book page.
+- `kind` has 12 values; the table is in `docs/API.md`, section 8b. `teacher_notes` is for the
+  teacher only (answer keys): mark it, so nobody opens it on the e-board by mistake.
+- Open `file_url` in a new tab (`<a href={file_url} target="_blank" rel="noopener">`): the
+  browser shows the PDF and prints it. It is a signed link too (section 6).
+
 ## 6. Audio and video
 
-- `stream_url` (and a page's `image_url`) is a **signed https link**. It stays the same
-  for the whole clock hour, so the browser can reuse its cached copy, and works for at
-  least 2 hours. Put it straight into
+- `stream_url` (also a page's `image_url` and a worksheet's `file_url`) is a **signed https
+  link**. It stays the same for the whole clock hour, so the browser can reuse its cached
+  copy, and works for at least 2 hours. Put it straight into
   `<audio src>` or `<video src>`. It needs no `Authorization` header: the signature is the
   permission. Seeking works (the server supports HTTP Range requests).
 - After 2 hours the link returns `403`. Listen for the media element's `error` event,

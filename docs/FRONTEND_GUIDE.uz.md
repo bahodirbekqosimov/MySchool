@@ -172,6 +172,8 @@ Har bir xato bir xil ko'rinishda keladi:
     Book) va `wb` (Workbook). Unitlar **0** dan boshlanadi ("Starter" unit; raqamni
     `if (unit)` bilan tekshirmang), Class Book'ning oxirgi uniti "Culture". `sections` doim
     `[]`: treklar, videolar va betlarni ko'rsating. Trek id'sida nuqta yo'q (`57`).
+  - `resources_count` 0 dan katta → kitobning chop etiladigan PDF varaqlari bor (5-bo'lim).
+    Hozircha faqat Kids Class Book'larda.
   - `pages_available: true` → kitob betlarini ko'rsatish mumkin (5-bo'lim).
 
 ## 5. Sahifalar va ularga kerakli so'rovlar
@@ -187,6 +189,7 @@ Har bir xato bir xil ko'rinishda keladi:
 | Unit videolari | `GET /books/{book_id}/units/{unit}/videos` (bitta video: `GET /videos/{video_id}`) |
 | Dars rejasi | `GET /courses/{level}/lessons`, `GET /courses/{level}/lessons/{number}` |
 | Kitob betlari | `GET /books/{book_id}/pages` |
+| Unit yoki kitobning PDF varaqlari | `GET /books/{book_id}/resources?unit={unit}`, `GET /books/{book_id}/resources` |
 | Hisoblar (superadmin, admin) | `GET/POST /admin/users`, `PATCH/DELETE /admin/users/{id}` |
 | Profil | `GET/PATCH /auth/me`, `POST /auth/me/password` |
 
@@ -196,7 +199,7 @@ Javob misollari (haqiqiy ma'lumotlar, qisqartirilgan):
 // GET /books → list of these
 { "id": "elementary-sb", "level": "elementary", "part": "sb",
   "title": "Headway Elementary Student's Book", "edition": 5, "units_count": 12,
-  "answers_available": true, "transcripts_available": true }
+  "answers_available": true, "transcripts_available": true, "resources_count": 0 }
 
 // GET /books/elementary-sb/units → list of these
 { "number": 1, "title": "Nice to meet you!", "pages": [10, 19], "answer_pages": null,
@@ -267,11 +270,29 @@ Izohlar:
   ro'yxatini ham qoldiring. Mashq raqamlari faqat mashqlari bor kitoblarda bor
   (Beginner–Intermediate Student's Book).
 
+**Resources (PDF varaqlar).** `GET /books/{book_id}/resources` Kids Class Book'ning chop
+etiladigan varaqlarini qaytaradi; `?unit=3` faqat 3-unit varaqlarini beradi:
+
+```jsonc
+// GET /books/kids-1-cb/resources?unit=3 → list of these
+{ "id": 377, "kind": "writing_portfolio", "title": "Writing portfolio A", "units": [1, 3], "pages_count": 1,
+  "file_url": "https://api.myschool.memortech.uz/media/resources/kids-1-cb/writing_portfolio-01.pdf?md5=...&expires=..." }
+```
+
+- Faqat kitobning `resources_count` qiymati 0 dan katta bo'lsa so'rang, ro'yxat bo'sh bo'lsa
+  bo'limni yashiring. 0-unit ham to'g'ri: u uchun `?unit=0` yuboring.
+- `units: [1, 3]` — 1–3-unitlar uchun. `units: null` — butun kitob uchun (sahna asarlari va
+  ustoz uchun izohlar): ular faqat `?unit` siz keladi, shuning uchun kitob sahifasida ko'rsating.
+- `kind` ning 12 xil qiymati bor, jadvali `docs/API.md` ning 8b-bo'limida. `teacher_notes` faqat
+  ustoz uchun (javoblar kaliti): uni belgilab qo'ying, e-board'da adashib ochilmasin.
+- `file_url` ni yangi tabda oching (`<a href={file_url} target="_blank" rel="noopener">`):
+  PDF'ni brauzerning o'zi ko'rsatadi va chop etadi. Bu ham imzolangan link (6-bo'lim).
+
 ## 6. Audio va video
 
-- `stream_url` (va betdagi `image_url`) — **imzolangan https link**. U butun soat davomida
-  bir xil qoladi, shuning uchun brauzer keshdagi nusxani qayta ishlatadi, va kamida 2 soat
-  amal qiladi. Uni to'g'ridan-to'g'ri
+- `stream_url` (betdagi `image_url` va varaqdagi `file_url` ham) — **imzolangan https link**.
+  U butun soat davomida bir xil qoladi, shuning uchun brauzer keshdagi nusxani qayta
+  ishlatadi, va kamida 2 soat amal qiladi. Uni to'g'ridan-to'g'ri
   `<audio src>` yoki `<video src>` ga qo'ying. `Authorization` header kerak emas: ruxsat
   imzoning o'zida. Oldinga-orqaga o'tkazish ishlaydi (server HTTP Range so'rovlarini
   qo'llab-quvvatlaydi).

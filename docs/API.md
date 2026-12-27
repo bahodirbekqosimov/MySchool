@@ -82,6 +82,7 @@ Kids books: Oxford "Family and Friends" 2nd edition (British), levels `kids-star
 - A track id is a plain number without a dot: `57` (it goes on through the whole book).
 - Video `kind` is `story`, `skills` or `fluency`. A unit can have 0-3 videos. Starter has
   stories only, levels 5 and 6 have fluency films only.
+- Class Books also have printable PDF worksheets (section 8b).
 
 ### Tracks (listenings)
 
@@ -182,7 +183,8 @@ logins (`429` after too many). New password: at least 8 characters.
     "units_count": 12,
     "answers_available": true,
     "transcripts_available": true,
-    "pages_available": true
+    "pages_available": true,
+    "resources_count": 0
   }
 ]
 ```
@@ -190,7 +192,8 @@ logins (`429` after too many). New password: at least 8 characters.
 `answers_available: false` means the answers are not imported yet (for now:
 Upper-Intermediate and Advanced). Show "Answers are not added yet" in the UI.
 `pages_available: true` means the book's pages can be shown as images
-(`GET /books/{book_id}/pages`).
+(`GET /books/{book_id}/pages`). `resources_count` is the number of PDF worksheets
+(`GET /books/{book_id}/resources`); `0` = the book has none.
 
 ### `GET /books/{book_id}`
 
@@ -352,11 +355,11 @@ One video, same object as above.
 `<audio>` and `<video>` tags cannot send the `Authorization` header, so media
 files are protected with **signed links** instead of JWT.
 
-- The API returns `stream_url` (and `image_url` for book pages) with `md5` and
-  `expires` parameters.
+- The API returns `stream_url` (`image_url` for book pages, `file_url` for PDF worksheets)
+  with `md5` and `expires` parameters.
 - A link stays **the same for the whole clock hour** and works for **at least
   2 hours** (up to 3). Same URL means the browser can use its cache. After it expires
-  nginx returns `403`; fetch the track, video or pages again to get a fresh link.
+  nginx returns `403`; fetch the track, video, pages or resources again to get a fresh link.
 - nginx serves the file and supports HTTP `Range` requests (`206 Partial
   Content`), so seeking and partial loading work out of the box.
 - Media files are cached by the browser (`Cache-Control: private, max-age=7200`).
@@ -392,6 +395,51 @@ Every page of the book as a WebP image (about 1600 px wide), in PDF order.
 - Both come from OCR of the scanned pages, so some labels and numbers can be
   missing. Exercise numbers exist only in books with exercises.
 - Available for all Student's Books, Workbooks and reading books (`pages_available`).
+
+---
+
+## 8b. Resources (PDF worksheets)
+
+### `GET /books/{book_id}/resources`
+
+Printable PDF worksheets and teacher's notes that go with a book. For now only the seven
+Kids Class Books have them (349 files); every other book returns `[]`. The order is:
+teacher's notes, worksheets by unit, play scripts.
+
+`?unit=N` returns only the worksheets for that unit, for example `?unit=3`:
+
+```json
+[
+  { "id": 377, "kind": "writing_portfolio", "title": "Writing portfolio A", "units": [1, 3], "pages_count": 1,
+    "file_url": "https://<server>/media/resources/kids-1-cb/writing_portfolio-01.pdf?md5=...&expires=..." },
+  { "id": 384, "kind": "values", "title": "Take care in the sun", "units": [3, 3], "pages_count": 1,
+    "file_url": "..." }
+]
+```
+
+- `units` is `[first, last]`: the units the file is for. A file for units 1-3 is in the list
+  of each of these units. `null` means the whole book; such files come only without `?unit`.
+- Kids units start at 0, so `?unit=0` is a valid request. Only the Starter book has
+  worksheets for unit 0; in levels 1-6 units "Starter" (0) and "Culture" return `[]`.
+- `file_url` is a signed link like the audio and video links (section 8). It opens without
+  the `Authorization` header and is served as `application/pdf`.
+- `resources_count` in `GET /books` is the number of files of the book (`0` = none).
+- Do not store the `id` or the link: ids change when the content is imported again.
+
+| `kind` | What it is | Kids levels |
+|---|---|---|
+| `extra_writing` | Extra writing for one unit (Starter: handwriting practice) | Starter, 1-3 |
+| `language_practice` | Grammar and vocabulary practice for one unit | 4-6 |
+| `speaking_skills` | Speaking in pairs, for one unit | 5, 6 |
+| `writing_skills` | Writing practice: for three units in levels 3-4, for one unit in 5-6 | 3-6 |
+| `poster` | The texts of two class posters, for two units | 5, 6 |
+| `writing_portfolio` | Writing after every three units, in two levels: A and B | 1-6 |
+| `values` | Values (good behaviour): for one unit in Starter, 1-2, for three units in 3-6 | all |
+| `values_project` | Values Time! project, for three units | Starter |
+| `fluency_project` | Fluency Time! project, for three units | 1-6 |
+| `cut_and_make` | Something to cut out and make, for one unit | Starter, 1-4 |
+| `play_script` | A short play to act out; for the whole book | 1-6 |
+| `teacher_notes` | For the teacher: how to use the worksheets; levels 3-6 also have the answer keys | 2-6 |
 
 ---
 
