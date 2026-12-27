@@ -1,12 +1,12 @@
 """The Kids videos: which file belongs to which level and unit, and their titles.
-
 Kinds: "story" (the unit story), "skills" (Skills Time! film), "fluency" (Fluency Time! film,
-one after every three units). The files come from a Telegram channel that gives a repeated
-name a number: "Skills1.DVD.mp4" is level 1 and "Skills1 (1).DVD.mp4" is level 2."""
+one after every three units)."""
 import re
 from pathlib import Path
 
 # (level id, kind, file name pattern whose group 1 is the number, number of videos).
+# The files come from a Telegram channel that gives a repeated name a number:
+# "Skills1.DVD.mp4" is level 1 and "Skills1 (1).DVD.mp4" is level 2.
 # The patterns are case-sensitive on purpose: ".DVD" and ".dvd" files are different levels.
 VIDEO_FILES = [
     ("kids-1", "skills", r"Skills(\d+)\.DVD\.mp4", 16),

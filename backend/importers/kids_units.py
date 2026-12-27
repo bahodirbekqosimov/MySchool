@@ -1,7 +1,5 @@
 """The units of the Kids books: title and first printed page, checked by eye on the page
-images. Unit 0 is the "Starter" unit. A unit runs until the page before the next one, so the
-Fluency Time! and Review pages belong to the unit before them. The last Class Book unit is
-"Culture" (the extra reading pages at the back), which the Workbook units leave out."""
+images. Unit 0 is the "Starter" unit."""
 
 _PAGES_1_2 = [4, 8, 14, 20, 30, 36, 42, 52, 58, 64, 74, 80, 86, 96, 102, 108]
 _PAGES_3_4 = [4, 8, 14, 20, 32, 38, 44, 56, 62, 68, 80, 86, 92, 104, 110, 116]
@@ -9,7 +7,8 @@ _PAGES_5_6 = [4, 8, 16, 24, 38, 46, 54, 68, 76, 84, 98, 106, 114]
 _PAGES_STARTER = [4, 10, 16, 22, 32, 38, 44, 54, 60, 66]
 _WORKBOOK_5_6 = [2, 6, 14, 22, 32, 40, 48, 58, 66, 74, 84, 92, 100]
 
-# level id -> first Class Book page of each unit, then [first, last] page of Culture
+# level id -> first Class Book page of each unit, then [first, last] page of "Culture": the extra
+# reading pages at the back, which are the last unit of the Class Book. The Workbooks have none.
 CLASS_BOOK_PAGES = {
     "kids-starter": (_PAGES_STARTER, [76, 77]),
     "kids-1": (_PAGES_1_2, [118, 123]),
@@ -71,6 +70,8 @@ def kids_units(book_id: str) -> list[tuple[int, str, int, int]]:
         titles, starts, last_page = [*titles, "Culture"], [*starts, culture[0]], culture[1]
     else:
         starts, last_page = WORKBOOK_PAGES[level]
+    # A unit runs until the page before the next one, so the Fluency Time! and Review pages
+    # belong to the unit before them.
     ends = [start - 1 for start in starts[1:]] + [last_page]
     return [(number, title, first, last)
             for number, (title, first, last) in enumerate(zip(titles, starts, ends, strict=True))]

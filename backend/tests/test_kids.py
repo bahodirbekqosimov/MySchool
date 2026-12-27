@@ -6,6 +6,7 @@ from importers.kids_videos import FILM_TITLES, VIDEO_FILES
 
 
 def test_track_file_names_count_the_earlier_levels():
+    """A repeated file name gets the number of earlier levels that have the same track."""
     assert track_file_name("kids-starter", 5) == "Track005.mp3"
     assert track_file_name("kids-1", 5) == "Track005 (1).mp3"
     assert track_file_name("kids-1", 126) == "Track126.mp3"  # Starter has only 125 tracks
@@ -13,18 +14,21 @@ def test_track_file_names_count_the_earlier_levels():
 
 
 def test_every_track_has_its_own_file():
+    """No two of the 977 tracks are read from the same file."""
     names = [track_file_name(level, number) for level, count in KIDS_TRACK_COUNTS.items()
              for number in range(1, count + 1)]
     assert len(names) == len(set(names)) == 977
 
 
 def test_track_unit():
+    """Tracks are numbered in page order, so the number alone tells the unit."""
     assert track_unit("kids-1", 9) == 0
     assert track_unit("kids-1", 10) == 1
     assert track_unit("kids-1", 164) == 16  # Culture
 
 
 def test_units_follow_each_other_without_gaps():
+    """Units are numbered 0, 1, 2 ... and each one starts on the page after the one before it."""
     for book_id, _, part, _ in KIDS_BOOKS:
         units = kids_units(book_id)
         assert [unit[0] for unit in units] == list(range(len(units)))
@@ -36,5 +40,6 @@ def test_units_follow_each_other_without_gaps():
 
 
 def test_every_film_has_a_title():
+    """There are exactly as many titles as Skills Time! and Fluency Time! films."""
     for level, kind, _, count in VIDEO_FILES:
         assert len(FILM_TITLES[level, kind][1]) == count

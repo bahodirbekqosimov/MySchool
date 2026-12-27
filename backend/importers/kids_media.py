@@ -1,8 +1,6 @@
 """Import the Kids books' units, class audio and videos into MEDIA_ROOT and the database.
-
 Usage: python -m importers.kids_media <Kids folder> (it has files/ and video_files/)
-Safe to run again: files that are already copied are skipped, rows are updated.
-"""
+Safe to run again: files that are already copied are skipped, rows are updated."""
 import shutil
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -96,6 +94,7 @@ def import_videos(db: Session, source: Path, media_root: Path) -> int:
 
 
 def main(source: Path) -> None:
+    """Import the units, class audio and videos of every Kids level from the given folder."""
     media_root = Path(get_settings().media_root).resolve()
     with SessionLocal() as db:
         ensure_books(db)
