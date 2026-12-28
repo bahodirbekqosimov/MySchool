@@ -111,7 +111,8 @@ class Track(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     book_id: Mapped[str] = mapped_column(ForeignKey("books.id", ondelete="CASCADE"), index=True)
-    unit_id: Mapped[int] = mapped_column(ForeignKey("units.id", ondelete="CASCADE"), index=True)
+    # None in the reading books: they have no units, their stories are numbered 1, 2, 3 ...
+    unit_id: Mapped[int | None] = mapped_column(ForeignKey("units.id", ondelete="CASCADE"), index=True)
     code: Mapped[str] = mapped_column(String(10))
     number: Mapped[int] = mapped_column(Integer)  # track number inside the unit, for sorting
     title: Mapped[str] = mapped_column(String(200), default="")
@@ -119,7 +120,7 @@ class Track(Base):
     file_path: Mapped[str] = mapped_column(String(255))  # relative to MEDIA_ROOT
     transcript: Mapped[str | None] = mapped_column(Text, nullable=True)
 
-    unit: Mapped[Unit] = relationship(back_populates="tracks")
+    unit: Mapped[Unit | None] = relationship(back_populates="tracks")
     exercises: Mapped[list[Exercise]] = relationship(secondary=exercise_tracks, back_populates="tracks")
 
 

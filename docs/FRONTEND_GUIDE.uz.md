@@ -163,8 +163,9 @@ Har bir xato bir xil ko'rinishda keladi:
   - Unit `pages: [10, 19]` — unit boshlanadigan va tugaydigan bosma bet raqamlari → kitobni
     birinchisida oching (`GET /books/{book_id}/pages` dagi `page`). Noma'lum bo'lsa `null`.
   - `part: "rb"` → MySchool'ning "My Reading Book" kitoblari (`beginner-rb`, `beginner-plus-rb`,
-    `elementary-rb`, `pre-intermediate-rb`): faqat betlar, unit yo'q, hamma `page` `null`
-    (`index` dan foydalaning). `beginner-plus` darajasi faqat shu kitobda bor.
+    `elementary-rb`, `pre-intermediate-rb`): unit yo'q, hamma `page` `null` (`index` dan
+    foydalaning). `beginner-plus` darajasi faqat shu kitobda bor. Birinchi uchtasida audio bor:
+    har bir hikoyaga bitta trek, trek id'si hikoyaning raqami, `unit` esa `null`.
   - Workbook unitidagi `answer_pages: [84, 85]` — kitob oxiridagi Answer key'ning shu unit
     javoblari turgan bosma betlari → "Javoblar" tugmasi kitobni birinchisida ochadi. Boshqa
     kitoblarda `null`.
@@ -172,6 +173,8 @@ Har bir xato bir xil ko'rinishda keladi:
     Book) va `wb` (Workbook). Unitlar **0** dan boshlanadi ("Starter" unit; raqamni
     `if (unit)` bilan tekshirmang), Class Book'ning oxirgi uniti "Culture". `sections` doim
     `[]`: treklar, videolar va betlarni ko'rsating. Trek id'sida nuqta yo'q (`57`).
+  - `tracks_count` 0 dan katta → kitobning audiosi bor. Hozircha Kids Workbook'larda va
+    `pre-intermediate-rb` da `0`.
   - `resources_count` 0 dan katta → kitobning chop etiladigan PDF varaqlari bor (5-bo'lim).
     Hozircha faqat Kids Class Book'larda.
   - `pages_available: true` → kitob betlarini ko'rsatish mumkin (5-bo'lim).
@@ -186,6 +189,7 @@ Har bir xato bir xil ko'rinishda keladi:
 | "Javobni ko'rsatish" tugmasi | `GET /exercises/{exercise_id}` |
 | Unitning barcha javoblari | `GET /books/{book_id}/units/{unit}/answers` |
 | Listening pleyeri | `GET /books/{book_id}/tracks/{track_id}` |
+| Kitobning hamma audiosi, Reading kitobining hikoyalari | `GET /books/{book_id}/tracks` |
 | Unit videolari | `GET /books/{book_id}/units/{unit}/videos` (bitta video: `GET /videos/{video_id}`) |
 | Dars rejasi | `GET /courses/{level}/lessons`, `GET /courses/{level}/lessons/{number}` |
 | Kitob betlari | `GET /books/{book_id}/pages` |
@@ -199,7 +203,7 @@ Javob misollari (haqiqiy ma'lumotlar, qisqartirilgan):
 // GET /books → list of these
 { "id": "elementary-sb", "level": "elementary", "part": "sb",
   "title": "Headway Elementary Student's Book", "edition": 5, "units_count": 12,
-  "answers_available": true, "transcripts_available": true, "resources_count": 0 }
+  "answers_available": true, "transcripts_available": true, "resources_count": 0, "tracks_count": 169 }
 
 // GET /books/elementary-sb/units → list of these
 { "number": 1, "title": "Nice to meet you!", "pages": [10, 19], "answer_pages": null,

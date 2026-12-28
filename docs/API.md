@@ -66,9 +66,14 @@ A book id is `<level>-<part>`, where part is `sb` (Student's Book), `wb`
 Examples: `elementary-sb`, `pre-intermediate-wb`, `advanced-sb`, `elementary-rb`.
 
 The reading books are `beginner-rb`, `beginner-plus-rb` (level `beginner-plus`),
-`elementary-rb` and `pre-intermediate-rb`. They have pages only: no units
-(`units_count: 0`), tracks, videos or exercises, and no printed page numbers
-(every `page` is `null`; use `index`). Their `edition` is `1`.
+`elementary-rb` and `pre-intermediate-rb`. They have no units (`units_count: 0`),
+videos or exercises, and no printed page numbers (every `page` is `null`; use
+`index`). Their `edition` is `1`.
+
+The stories of the first three reading books have audio: 72, 38 and 40 tracks. A track id
+is the number of the story in the book (`1` … `72`), `title` is the title of the story and
+`unit` is `null`. `pre-intermediate-rb` has no audio yet, and neither has story 19 of
+`beginner-plus-rb` ("Sammy Seal").
 
 Kids books: Oxford "Family and Friends" 2nd edition (British), levels `kids-starter`,
 `kids-1` … `kids-6`, parts `cb` (Class Book) and `wb` (Workbook): `kids-starter-cb`,
@@ -87,7 +92,8 @@ Kids books: Oxford "Family and Friends" 2nd edition (British), levels `kids-star
 ### Tracks (listenings)
 
 A track id is the number printed next to the 🔊 icon in the book:
-`<unit>.<number>`, for example `1.13` = unit 1, track 13 (Kids books: a plain number, `57`).
+`<unit>.<number>`, for example `1.13` = unit 1, track 13. Kids books: a plain number, `57`.
+Reading books: the number of the story, `3`.
 The teacher sees the same number in the book and on the site.
 
 ### Exercises
@@ -184,7 +190,8 @@ logins (`429` after too many). New password: at least 8 characters.
     "answers_available": true,
     "transcripts_available": true,
     "pages_available": true,
-    "resources_count": 0
+    "resources_count": 0,
+    "tracks_count": 169
   }
 ]
 ```
@@ -193,7 +200,8 @@ logins (`429` after too many). New password: at least 8 characters.
 Upper-Intermediate and Advanced). Show "Answers are not added yet" in the UI.
 `pages_available: true` means the book's pages can be shown as images
 (`GET /books/{book_id}/pages`). `resources_count` is the number of PDF worksheets
-(`GET /books/{book_id}/resources`); `0` = the book has none.
+(`GET /books/{book_id}/resources`) and `tracks_count` the number of audio tracks
+(`GET /books/{book_id}/tracks`); `0` = the book has none.
 
 ### `GET /books/{book_id}`
 
@@ -299,6 +307,22 @@ list). Useful for a "show all answers" screen.
 
 ## 6. Listenings
 
+### `GET /books/{book_id}/tracks`
+
+Every track of a book in book order (by unit, then by number). This is the way to list
+the stories of a reading book, which has no units: `GET /books/beginner-rb/tracks`
+
+```json
+[
+  { "id": "1", "title": "My Friend Ben", "duration_sec": 9, "unit": null },
+  { "id": "2", "title": "Mika and My Bag", "duration_sec": 16, "unit": null }
+]
+```
+
+- `unit` is the number of the unit; `null` in the reading books.
+- `title` is `""` when the book prints none (Kids books).
+- A book without audio gives `[]`. There are no links here: get one track to play it.
+
 ### `GET /books/{book_id}/tracks/{track_id}`
 
 Example: `GET /books/elementary-sb/tracks/1.13`
@@ -316,6 +340,7 @@ Example: `GET /books/elementary-sb/tracks/1.13`
 }
 ```
 
+- `unit` is `null` in the reading books.
 - `transcript` can be `null` if it is not available yet.
 - `stream_url` is a signed link (see section 8). Put it directly into
   `<audio src="...">`. It starts with `/media/...`, or with the server address
@@ -390,10 +415,11 @@ Every page of the book as a WebP image (about 1600 px wide), in PDF order.
   It is the same numbering as the exercises' `page`.
 - `image_url` is a signed link like the audio and video links (section 8).
 - `tracks`: track labels printed on the page; each is a box in % of the page width
-  (`x`, `w`) and height (`y`, `h`) from the top-left corner.
+  (`x`, `w`) and height (`y`, `h`) from the top-left corner. In the reading books the box
+  is around the title of the story, so pressing the title can play it.
 - `exercises`: the centre of each exercise number on the page, in %.
-- Both come from OCR of the scanned pages, so some labels and numbers can be
-  missing. Exercise numbers exist only in books with exercises.
+- Both come from OCR of the scanned pages, so some labels and numbers can be missing
+  (not in the reading books). Exercise numbers exist only in books with exercises.
 - Available for all Student's Books, Workbooks and reading books (`pages_available`).
 
 ---
@@ -565,6 +591,9 @@ both books some scripts are printed on the unit pages instead; those tracks have
 All six Workbooks have audio (Beginner, Pre-Intermediate and Intermediate since
 2026-12-23). Workbooks have no exercise list; their answers are the Answer key pages
 (`answer_pages` of each unit).
+
+Reading books: audio of 150 stories (Beginner 72, Beginner+ 38, Elementary 40), no
+transcripts because the text is on the page. Pre-Intermediate has no audio yet.
 
 Answers and transcripts are parsed automatically from the Teacher's Books, so a
 few exercises may be split or merged wrongly. Report such cases with the

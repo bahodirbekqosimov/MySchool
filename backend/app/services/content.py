@@ -5,19 +5,20 @@ their 'file_path'; routers swap it for a fresh signed 'stream_url' (links expire
 they must never be cached).
 """
 from sqlalchemy import func, select
-from sqlalchemy.orm import Session, selectinload
+from sqlalchemy.orm import Session, contains_eager, selectinload
 
 from app.errors import AppError
 from app.media_links import sign_media_path
 from app.models.content import Book, Exercise, Page, Section, Track, Unit, Video
 
 
-def book_dict(book: Book) -> dict:
-    """A book as the API returns it, with the number of its units and resources."""
+def book_dict(book: Book, tracks_count: int) -> dict:
+    """A book as the API returns it, with the number of its units, tracks and resources."""
     return {"id": book.id, "level": book.level, "part": book.part, "title": book.title,
             "edition": book.edition, "units_count": len(book.units),
             "answers_available": book.answers_available, "transcripts_available": book.transcripts_available,
-            "pages_available": book.pages_available, "resources_count": len(book.resources)}
+            "pages_available": book.pages_available, "resources_count": len(book.resources),
+            "tracks_count": tracks_count}
 
 
 def track_summary(track: Track) -> dict:
@@ -77,14 +78,21 @@ def get_unit(db: Session, book_id: str, number: int, full: bool = False) -> Unit
     return unit
 
 
+def track_counts(db: Session) -> dict[str, int]:
+    """Number of tracks of every book that has audio."""
+    return dict(db.execute(select(Track.book_id, func.count()).group_by(Track.book_id)).all())
+
+
 def list_books(db: Session) -> list[dict]:
     """All books in display order."""
+    counts = track_counts(db)
     books = db.scalars(select(Book).options(selectinload(Book.units), selectinload(Book.resources)).order_by(Book.position))
-    return [book_dict(book) for book in books]
+    return [book_dict(book, counts.get(book.id, 0)) for book in books]
 
 
 def book_detail(db: Session, book_id: str) -> dict:
-    return book_dict(get_book(db, book_id))
+    """One book as the API returns it."""
+    return book_dict(get_book(db, book_id), track_counts(db).get(book_id, 0))
 
 
 def unit_pages(unit: Unit) -> list[int] | None:
@@ -140,13 +148,26 @@ def exercise_detail(db: Session, exercise_id: int) -> dict:
     return exercise_dict(exercise, True)
 
 
+def unit_number(track: Track) -> int | None:
+    """The unit of a track, or None in the reading books, which have no units."""
+    return track.unit.number if track.unit else None
+
+
+def book_tracks(db: Session, book_id: str) -> list[dict]:
+    """Every track of a book in book order: by unit, then by number."""
+    get_book(db, book_id)
+    tracks = db.scalars(select(Track).outerjoin(Track.unit).options(contains_eager(Track.unit))
+                        .where(Track.book_id == book_id).order_by(Unit.number, Track.number))
+    return [{**track_summary(track), "unit": unit_number(track)} for track in tracks]
+
+
 def track_detail(db: Session, book_id: str, code: str) -> dict:
     """One track with its transcript and the exercises that use it."""
     get_book(db, book_id)
     track = db.scalar(select(Track).where(Track.book_id == book_id, Track.code == code))
     if track is None:
         raise AppError(404, f"Track {code} does not exist in book {book_id}")
-    return {**track_summary(track), "book_id": book_id, "unit": track.unit.number,
+    return {**track_summary(track), "book_id": book_id, "unit": unit_number(track),
             "exercise_ids": [exercise.id for exercise in track.exercises],
             "transcript": track.transcript, "file_path": track.file_path}
 

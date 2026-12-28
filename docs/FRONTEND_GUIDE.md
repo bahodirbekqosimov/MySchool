@@ -157,14 +157,17 @@ Every error has the same shape:
   - Unit `pages: [10, 19]` = printed first and last page of the unit → open the book
     at the first one (`page` in `GET /books/{book_id}/pages`). `null` when not known.
   - `part: "rb"` → MySchool's "My Reading Book" (`beginner-rb`, `beginner-plus-rb`,
-    `elementary-rb`, `pre-intermediate-rb`): pages only, no units, every `page` is `null`
-    (use `index`). Level `beginner-plus` exists only for this book.
+    `elementary-rb`, `pre-intermediate-rb`): no units, every `page` is `null` (use `index`).
+    Level `beginner-plus` exists only for this book. The first three have audio: one track per
+    story, the track id is the number of the story, its `unit` is `null`.
   - Workbook unit `answer_pages: [84, 85]` = printed pages of the Answer key with this unit's
     answers → an "Answers" button that opens the book at the first one. `null` in other books.
   - Kids: levels `kids-starter`, `kids-1` … `kids-6` (Family and Friends), parts `cb` (Class
     Book) and `wb` (Workbook). Units start at **0** ("Starter" unit; do not test the number
     with `if (unit)`), the last Class Book unit is "Culture". `sections` is always `[]`: show
     tracks, videos and the pages. Track ids have no dot (`57`).
+  - `tracks_count` above 0 → the book has audio. For now `0` in the Kids Workbooks and in
+    `pre-intermediate-rb`.
   - `resources_count` above 0 → the book has printable PDF worksheets (section 5). For now
     only the Kids Class Books have them.
   - `pages_available: true` → the book's pages can be shown (section 5).
@@ -179,6 +182,7 @@ Every error has the same shape:
 | "Show answer" button | `GET /exercises/{exercise_id}` |
 | All answers of a unit | `GET /books/{book_id}/units/{unit}/answers` |
 | Listening player | `GET /books/{book_id}/tracks/{track_id}` |
+| All audio of a book, stories of a reading book | `GET /books/{book_id}/tracks` |
 | Unit videos | `GET /books/{book_id}/units/{unit}/videos` (one video: `GET /videos/{video_id}`) |
 | Lesson plan | `GET /courses/{level}/lessons`, `GET /courses/{level}/lessons/{number}` |
 | Book page viewer | `GET /books/{book_id}/pages` |
@@ -192,7 +196,7 @@ Example responses (real data, shortened):
 // GET /books → list of these
 { "id": "elementary-sb", "level": "elementary", "part": "sb",
   "title": "Headway Elementary Student's Book", "edition": 5, "units_count": 12,
-  "answers_available": true, "transcripts_available": true, "resources_count": 0 }
+  "answers_available": true, "transcripts_available": true, "resources_count": 0, "tracks_count": 169 }
 
 // GET /books/elementary-sb/units → list of these
 { "number": 1, "title": "Nice to meet you!", "pages": [10, 19], "answer_pages": null,

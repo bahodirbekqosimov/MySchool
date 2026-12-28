@@ -1,0 +1,151 @@
+book_id,number,title,file,page_index,x,y,w,h
+beginner-rb,1,My Friend Ben,1. My Friend Ben.mp3,2,15.9,30.1,19.8,1.9
+beginner-rb,2,Mika and My Bag,2. Mika and My Bag.mp3,2,16.7,61.1,23.9,1.9
+beginner-rb,3,Ana and My Camera,3. Ana and My Camera.mp3,2,58.0,30.1,27.4,1.9
+beginner-rb,4,Robert,4.Robert.mp3,4,15.1,29.5,10.0,1.8
+beginner-rb,5,Carla,5. Carla.mp3,4,15.1,63.1,8.7,1.8
+beginner-rb,6,Eda,6. Eda.mp3,4,54.2,29.5,7.0,1.8
+beginner-rb,7,James Bond,7. James Bond.mp3,6,11.1,31.5,17.0,1.9
+beginner-rb,8,Susie,8. Susie.mp3,6,11.1,62.5,9.1,1.9
+beginner-rb,9,David,9. David.mp3,6,58.9,31.3,9.2,1.8
+beginner-rb,10,Two Friends,10. Two Friends.mp3,8,10.0,30.3,28.0,1.8
+beginner-rb,11,His City,11. His City.mp3,8,10.0,64.0,23.4,1.8
+beginner-rb,12,From Brazil and Egypt,12. From Brazil and Egypt.mp3,8,49.9,30.2,39.3,1.8
+beginner-rb,13,His and Her Friends,13. His and Her Friends.mp3,10,10.0,31.3,34.2,1.7
+beginner-rb,14,Her Family,14. Her Family.mp3,10,10.0,63.7,25.1,1.7
+beginner-rb,15,Around the World,15. Around the World.mp3,10,52.5,31.3,32.4,1.7
+beginner-rb,16,Their Class,16. Their Class!.mp3,12,13.1,30.3,26.7,1.8
+beginner-rb,17,He and She,17. He and She..mp3,12,13.1,66.4,27.8,1.8
+beginner-rb,18,Friends and Cities,18. Friends and Cities.mp3,12,51.4,30.3,32.1,1.7
+beginner-rb,19,A Teacher,19. A Teacher.mp3,14,10.0,30.2,24.2,1.7
+beginner-rb,20,A Doctor,20. A Doctor.mp3,14,10.0,62.7,23.1,1.7
+beginner-rb,21,A Nurse,21. A Nurse..mp3,14,50.0,30.2,22.5,1.7
+beginner-rb,22,A Bus Driver,22. A Bus Driver.mp3,16,13.1,32.0,30.7,1.9
+beginner-rb,23,A Builder and a Shop Assistant,23. A Builder and a Shop Assistant.mp3,16,13.1,63.0,34.5,4.5
+beginner-rb,24,A Police Officer,24. A Police Officer.mp3,16,50.0,32.0,34.0,1.9
+beginner-rb,25,A Singer,25. A Singer.mp3,18,7.7,28.7,21.3,1.5
+beginner-rb,26,At the Doctor's,26. At the Doctor’s.mp3,18,7.7,62.9,26.9,1.5
+beginner-rb,27,Personal Information,27. Personal Information.mp3,18,49.5,28.7,32.8,1.5
+beginner-rb,28,My Family,28. My Family.mp3,20,10.0,31.9,24.7,1.7
+beginner-rb,29,Our Daughter,29. Our Daughter.mp3,20,10.0,64.3,28.2,1.7
+beginner-rb,30,Their Son,30. Their Son.mp3,20,50.0,31.9,23.6,1.7
+beginner-rb,31,Annie's Family,31. Annie’s Family.mp3,22,10.0,32.6,30.9,1.8
+beginner-rb,32,Our Parents,32. Our Parents.mp3,22,10.0,63.9,28.1,1.8
+beginner-rb,33,The Diaz Family,33. The Diaz Family.mp3,22,49.9,32.6,30.2,1.7
+beginner-rb,34,Mark's Family,34 – Mark’s Family.mp3,24,9.1,31.9,27.3,1.6
+beginner-rb,35,A Family Photograph,35 – A Family Photograph.mp3,24,9.1,60.8,34.4,1.6
+beginner-rb,36,The Taylor Family,36 – The Taylor Family.mp3,24,48.2,31.9,30.6,1.6
+beginner-rb,37,My Name Is Diego,37 – My Name Is Diego.mp3,26,9.1,32.0,31.7,4.5
+beginner-rb,38,Anna from Italy,38 – Anna from Italy.mp3,26,9.1,63.0,35.8,1.9
+beginner-rb,39,The Café,39 – The Café.mp3,26,48.4,32.0,27.5,1.9
+beginner-rb,40,Paul's Weekend,40 – Paul’s Weekend.mp3,28,10.0,31.9,31.3,1.7
+beginner-rb,41,A Busy Restaurant,41 – A Busy Restaurant.mp3,28,10.0,59.7,33.8,1.7
+beginner-rb,42,Clara and Edson,42 – Clara and Edson.mp3,28,50.7,31.8,32.1,1.7
+beginner-rb,43,Shopping Time,43 – Shopping Time.mp3,30,9.0,31.1,30.4,1.7
+beginner-rb,44,The Language School,44 – The Language School.mp3,30,9.0,63.6,36.7,1.7
+beginner-rb,45,A Day in My City,45 – A Day in My City.mp3,30,50.6,31.1,32.7,1.7
+beginner-rb,46,Ben's Morning,46 – Ben’s Morning.mp3,32,10.0,31.9,29.8,1.7
+beginner-rb,47,Anna's Day,47 – Anna’s Day.mp3,32,10.0,59.7,27.0,1.7
+beginner-rb,48,James at the Gym,48 – James at the Gym.mp3,32,48.4,31.8,33.6,1.7
+beginner-rb,49,Carla's Week,49 – Carla’s Week.mp3,34,10.0,31.8,26.6,1.5
+beginner-rb,50,A Busy Family,50 – A Busy Family.mp3,34,10.0,59.6,27.6,1.5
+beginner-rb,51,Mr. Wilson's Routine,51 – Mr. Wilson’s Routine.mp3,34,51.1,31.8,33.3,1.5
+beginner-rb,52,A Day in Tokyo,52 – A Day in Tokyo.mp3,36,10.0,31.8,28.6,1.5
+beginner-rb,53,Peter's Week,53 – Peter’s Week.mp3,36,10.0,63.9,26.3,1.5
+beginner-rb,54,Emily's Life by the Sea,54 – Emily’s Life by the Sea.mp3,36,50.0,31.8,35.1,1.5
+beginner-rb,55,At the Café,55 – At the Café.mp3,38,7.7,30.0,24.8,1.5
+beginner-rb,56,The New Jumper,56 – The New Jumper.mp3,38,7.7,62.1,30.1,1.5
+beginner-rb,57,At the Post Office,57 – At the Post Office.mp3,38,49.0,30.0,30.5,1.5
+beginner-rb,58,A Busy Day in Town,58 – A Busy Day in Town.mp3,40,7.6,28.7,33.1,1.5
+beginner-rb,59,A Postcard from Paris,59 – A Postcard from Paris.mp3,40,7.6,60.8,34.6,1.5
+beginner-rb,60,The Photographer,60 – The Photographer.mp3,40,50.8,28.7,31.0,1.5
+beginner-rb,61,The Family Holiday,61 – The Family Holiday.mp3,42,8.1,31.6,34.7,1.7
+beginner-rb,62,The Wrong Train,62 – The Wrong Train.mp3,42,8.1,61.7,32.0,1.7
+beginner-rb,63,A Designer's Life,63 – A Designer’s Life.mp3,42,50.0,31.6,32.2,1.7
+beginner-rb,64,The Bedroom,64 – The Bedroom.mp3,44,10.0,32.0,32.7,1.9
+beginner-rb,65,The Kitchen,65 – The Kitchen.mp3,44,10.0,65.5,30.7,1.9
+beginner-rb,66,The Living Room,66 – The Living Room.mp3,44,50.0,32.0,36.3,1.9
+beginner-rb,67,My Apartment,67 – My Apartment.mp3,46,10.0,31.9,30.1,1.7
+beginner-rb,68,The Hotel Room,68 – The Hotel Room.mp3,46,10.0,59.7,31.2,1.7
+beginner-rb,69,At the Supermarket,69 – At the Supermarket.mp3,46,51.2,32.0,35.1,1.7
+beginner-rb,70,Finding the Post Office,70 – Finding the Post Office.mp3,48,4.4,31.8,35.3,1.5
+beginner-rb,71,My City,71 – My City.mp3,48,4.4,66.1,21.4,1.5
+beginner-rb,72,A Weekend in Hong Kong,72 – A Weekend in Hong Kong.mp3,48,48.7,31.8,38.8,1.5
+beginner-plus-rb,1,Great-Horned Owls,1. Great-horned Owls.mp3,2,16.3,27.7,67.4,5.0
+beginner-plus-rb,2,The Ocean,2. The Ocean.mp3,4,32.6,27.7,34.7,5.0
+beginner-plus-rb,3,"Sun, Earth, and Moon","3. Sun, Earth, and Moon.mp3",6,11.9,27.7,76.2,5.0
+beginner-plus-rb,4,American Colonies,4. American Colonies.mp3,8,17.7,27.7,64.6,5.0
+beginner-plus-rb,5,Germs,5. Germs.mp3,10,39.4,28.0,21.2,5.0
+beginner-plus-rb,6,The Farmer's Corn,6. The Farmer’s Corn.mp3,12,19.2,27.7,61.6,5.0
+beginner-plus-rb,7,The Ugly Boy,7. The Ugly Boy.mp3,14,28.4,27.7,43.1,5.0
+beginner-plus-rb,8,Stuart's Stuff,8. Stuart’s Stuff.mp3,16,26.9,27.7,46.2,5.0
+beginner-plus-rb,9,Going Camping,9. Going Camping.mp3,18,23.5,27.7,53.1,5.0
+beginner-plus-rb,10,The Young Owl,10. The Young Owl.mp3,20,23.7,27.7,52.6,5.0
+beginner-plus-rb,11,Cats,11. Cats.mp3,22,42.4,27.7,15.1,5.0
+beginner-plus-rb,12,Mountains,12. Mountains.mp3,24,30.9,27.7,38.2,5.0
+beginner-plus-rb,13,What Is a Fossil?,13. What is a Fossil.mp3,26,21.8,27.7,56.3,5.0
+beginner-plus-rb,14,Betsy Ross,14. Betsy Ross.mp3,28,32.5,27.7,35.1,5.0
+beginner-plus-rb,15,Exercise,15. Exercise.mp3,30,36.7,27.7,26.7,5.0
+beginner-plus-rb,16,The Fisherwoman,16. The Fisherwoman.mp3,32,20.4,27.7,59.2,5.0
+beginner-plus-rb,17,Quentin's Pony,17. Quentin’s Pony.mp3,34,23.7,27.7,52.6,5.0
+beginner-plus-rb,18,The Small Girl,18. The Small Girl.mp3,36,27.0,27.7,46.1,5.0
+beginner-plus-rb,20,The Crow,20. The Crow.mp3,40,33.9,27.7,32.2,5.0
+beginner-plus-rb,21,Trees,21. Trees.mp3,42,41.6,27.7,16.7,5.0
+beginner-plus-rb,22,Worms,22. Worms.mp3,44,37.6,27.7,24.9,5.0
+beginner-plus-rb,23,The Bald Eagle,23. The Bald Eagle.mp3,46,26.0,27.7,48.0,5.0
+beginner-plus-rb,24,Healthy Food,24. Healthy Food.mp3,48,27.0,27.7,46.0,5.0
+beginner-plus-rb,25,Talking Trees,25. Talking Trees.mp3,50,27.8,27.7,44.3,5.0
+beginner-plus-rb,26,The Lady with a Lamp,26. The Lady with a Lamp.mp3,52,15.1,27.7,69.8,5.0
+beginner-plus-rb,27,Mark,27. Mark.mp3,54,40.9,27.7,18.2,5.0
+beginner-plus-rb,28,The Kitten,28. The Kitten.mp3,56,33.7,27.7,32.5,5.0
+beginner-plus-rb,29,The Clumsy Cat,29. The Clumsy Cat.mp3,58,25.1,27.7,49.9,5.0
+beginner-plus-rb,30,The Polar Bear,30. The Polar Bear.mp3,60,25.5,27.7,49.1,5.0
+beginner-plus-rb,31,Rivers,31. Rivers.mp3,62,40.0,27.7,20.1,5.0
+beginner-plus-rb,32,Trees,32. Trees.mp3,64,41.6,27.7,16.7,5.0
+beginner-plus-rb,33,Bison,33. Bison.mp3,66,40.4,27.7,19.3,5.0
+beginner-plus-rb,34,Ears,34. Ears.mp3,68,42.5,27.7,15.1,5.0
+beginner-plus-rb,35,The Sharing Man,35. The Sharing Man.mp3,70,21.2,27.7,57.5,5.0
+beginner-plus-rb,36,The Red Flower,36. The Red Flower.mp3,72,25.0,27.7,50.1,5.0
+beginner-plus-rb,37,Tamales,37. Tamales.mp3,74,36.5,27.7,27.1,5.0
+beginner-plus-rb,38,Surfer Jin,38. Surfer Jin.mp3,76,33.7,27.7,32.7,5.0
+beginner-plus-rb,39,Big Mouth,39. Big Mouth.mp3,78,32.5,27.7,34.9,5.0
+elementary-rb,1,Squid,1. Squid.mp3,2,40.4,25.1,19.2,5.0
+elementary-rb,2,George Washington,2. George Washington.mp3,4,14.4,25.5,71.3,5.0
+elementary-rb,3,Airplane,3. Airplane.mp3,6,35.6,25.5,28.9,5.0
+elementary-rb,4,Fish,4. Fish.mp3,8,43.6,25.5,12.8,5.0
+elementary-rb,5,Tour de France,5. Tour De France.mp3,10,24.4,25.5,51.1,5.0
+elementary-rb,6,Savannah,6. Savannah.mp3,12,31.0,25.5,36.2,5.0
+elementary-rb,7,One-Room Schoolhouse,7. One-Room Schoolhouse.mp3,14,8.3,25.5,83.4,5.0
+elementary-rb,8,The Big Game,8. The Big Game.mp3,16,28.5,25.5,42.9,5.0
+elementary-rb,9,Who's at My House?,9. Who’s At My House.mp3,18,15.8,25.5,68.3,5.0
+elementary-rb,10,Mr. Cat,10. Mr. Cat.mp3,20,37.7,25.5,24.6,5.0
+elementary-rb,11,Puffins,11. Puffins.mp3,22,37.9,25.5,24.3,5.0
+elementary-rb,12,Albert Einstein,12. Albert Einstein.mp3,24,25.6,25.8,48.7,5.0
+elementary-rb,13,Microwave Oven,13. Microwave Oven.mp3,26,20.7,25.5,58.6,5.0
+elementary-rb,14,Amphibians,14. Amphibians.mp3,28,30.9,25.5,38.2,5.0
+elementary-rb,15,Winter Olympics,15. Winter Olympics.mp3,30,22.5,25.5,55.0,5.0
+elementary-rb,16,Ugly Monkey,16. Ugly Monkey.mp3,32,27.5,25.5,45.1,5.0
+elementary-rb,17,Stars in Her Eyes,17. Stars in Her Eyes.mp3,34,22.2,25.5,55.5,5.0
+elementary-rb,18,Hoops,18. Hoops.mp3,36,38.9,25.5,22.2,5.0
+elementary-rb,19,The Tent,19. The Tent.mp3,38,36.6,25.5,26.8,5.0
+elementary-rb,20,A Lollipop?,20. A Lollipop.mp3,40,31.7,25.5,36.6,5.0
+elementary-rb,21,Horses,21. Horses.mp3,42,38.1,25.1,23.8,5.0
+elementary-rb,22,Sally Ride,22. Sally ride.mp3,44,34.1,25.1,31.8,5.0
+elementary-rb,23,Ghost Town,23. Ghost town.mp3,46,28.5,25.1,43.1,5.0
+elementary-rb,24,Plants,24. Plants.mp3,48,38.8,25.1,22.3,5.0
+elementary-rb,25,Hospital Technology,25. Hospital technology.mp3,50,14.0,25.1,72.0,5.0
+elementary-rb,26,Three Sister Sheep,26. Three sister sheep.mp3,52,21.2,25.1,57.5,5.0
+elementary-rb,27,The Time Machine,27. The time machine.mp3,54,21.8,25.1,56.3,5.0
+elementary-rb,28,Baseball Days,28. Baseball days.mp3,56,26.8,25.1,46.4,5.0
+elementary-rb,29,Abandoned Bus,29. Abandoned bus.mp3,58,23.3,25.1,53.5,5.0
+elementary-rb,30,Trading Place,30. Trading place.mp3,60,26.6,25.1,46.9,5.0
+elementary-rb,31,Cat Myths,31. Cat myths.mp3,62,33.0,25.1,33.9,5.0
+elementary-rb,32,Daniel Boone,32. Daniel boone.mp3,64,27.1,25.1,45.8,5.0
+elementary-rb,33,Pony Express,33. Pony express.mp3,66,27.8,25.1,44.4,5.0
+elementary-rb,34,Communities Today,34. Communities today.mp3,68,17.2,25.1,65.7,5.0
+elementary-rb,35,Commanding Officer,35. Commanding officer.mp3,70,14.1,25.1,71.8,5.0
+elementary-rb,36,Peter and Patty,36. Peter and patty.mp3,72,24.0,25.1,52.0,5.0
+elementary-rb,37,George's Letter,37. George’s letter.mp3,74,23.5,25.1,51.2,5.0
+elementary-rb,38,All-Star Soccer,38. All-star soccer.mp3,76,24.0,25.1,52.0,5.0
+elementary-rb,39,Moving Light,39. Moving light.mp3,78,27.3,25.1,45.3,5.0
+elementary-rb,40,Life of a Flower,40. Life of a flower.mp3,80,23.4,25.1,53.2,5.0

@@ -15,7 +15,8 @@ class BookOut(BaseModel):
     answers_available: bool
     transcripts_available: bool
     pages_available: bool
-    resources_count: int = 0  # the default keeps books cached before this field valid
+    resources_count: int = 0  # the defaults keep books cached before these fields valid
+    tracks_count: int = 0
 
 
 class UnitSummaryOut(BaseModel):
@@ -95,11 +96,17 @@ class ExerciseOut(BaseModel):
     note: str | None
 
 
-class TrackOut(TrackSummaryOut):
+class BookTrackOut(TrackSummaryOut):
+    """A listening in the list of all tracks of a book. unit is None in the reading books,
+    which have no units."""
+
+    unit: int | None
+
+
+class TrackOut(BookTrackOut):
     """A listening with its signed stream_url (valid at least 2 hours)."""
 
     book_id: str
-    unit: int
     exercise_ids: list[int]
     transcript: str | None
     stream_url: str

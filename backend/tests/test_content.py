@@ -99,6 +99,29 @@ def test_track_has_transcript_and_signed_url(client, teacher_headers, sample_boo
     assert "stream_url" in second
 
 
+def test_book_tracks_with_and_without_units(client, teacher_headers, sample_book):
+    """The list has every track of a book in book order; reading books have tracks but no units."""
+    with SessionLocal() as db:
+        db.add(Book(id="beginner-rb", level="beginner", part="rb", title="My Reading Book Beginner", edition=1,
+                    position=1))
+        db.flush()
+        db.add_all(Track(book_id="beginner-rb", code=str(number), number=number, title=f"Story {number}",
+                         duration_sec=9, file_path=f"audio/beginner-rb/{number}.mp3") for number in (10, 2))
+        db.commit()
+    stories = client.get(f"{API}/books/beginner-rb/tracks", headers=teacher_headers).json()
+    assert stories == [{"id": "2", "title": "Story 2", "duration_sec": 9, "unit": None},
+                       {"id": "10", "title": "Story 10", "duration_sec": 9, "unit": None}]
+    story = client.get(f"{API}/books/beginner-rb/tracks/2", headers=teacher_headers).json()
+    assert story["unit"] is None and story["stream_url"].startswith("/media/audio/beginner-rb/2.mp3?md5=")
+    assert client.get(f"{API}/books/elementary-sb/tracks", headers=teacher_headers).json() == [
+        {"id": "1.13", "title": "Where's Maria?", "duration_sec": 121, "unit": 1}]
+    books = client.get(f"{API}/books", headers=teacher_headers).json()
+    assert {book["id"]: (book["units_count"], book["tracks_count"]) for book in books} == {
+        "elementary-sb": (1, 1), "beginner-rb": (0, 2)}
+    assert client.get(f"{API}/books/beginner-rb/tracks").status_code == 401
+    assert client.get(f"{API}/books/no-such-book/tracks", headers=teacher_headers).status_code == 404
+
+
 def test_videos(client, teacher_headers, sample_book):
     videos = client.get(f"{API}/books/elementary-sb/units/1/videos", headers=teacher_headers).json()
     assert videos[0]["kind"] == "main" and "stream_url" in videos[0]

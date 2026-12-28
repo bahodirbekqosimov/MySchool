@@ -89,6 +89,8 @@ def main(only_books: list[str]) -> None:
         for book in db.scalars(select(Book).where(Book.pages_available).order_by(Book.position)).all():
             if only_books and book.id not in only_books:
                 continue
+            if book.part == "rb":  # no labels to read there: importers.reading_audio marks the titles
+                continue
             import_book(db, book, media_root)
             db.commit()
     clear_content_cache()

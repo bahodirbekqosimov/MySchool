@@ -35,7 +35,8 @@ LOOSE_AUDIO = {
     "intermediate-wb": r"^Intermediate WB_(\d{1,2})\.(\d{1,2})\.mp3$",
 }
 
-# MySchool's own reading books (made in Canva): page images only, no units, audio or video.
+# MySchool's own reading books (made in Canva): page images and story audio
+# (importers/reading_audio.py), no units or videos.
 # (book id, level, title); their PDFs are in PAGE_PDFS.
 READING_BOOKS = [
     ("beginner-rb", "beginner", "My Reading Book Beginner"),
