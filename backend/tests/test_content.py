@@ -63,6 +63,23 @@ def test_note_only_exercise_has_note(client, teacher_headers, sample_book):
     assert exercise["has_answers"] is False and exercise["has_note"] is True
 
 
+def test_tracks_of_an_exercise_are_in_book_order(client, teacher_headers, sample_book):
+    """An exercise lists its tracks by number (1.2 before 1.13), whatever order they were saved in."""
+    from app.models.lesson import Lesson
+    with SessionLocal() as db:
+        exercise = db.get(Exercise, sample_book["exercise_id"])  # it already has track 1.13
+        exercise.tracks.append(Track(book_id="elementary-sb", unit_id=exercise.section.unit_id, code="1.2",
+                                     number=2, file_path="audio/elementary-sb/1.2.mp3"))
+        db.add(Lesson(level="elementary", number=1, unit_number=1, sb_pages="14-16"))
+        db.commit()
+    unit = client.get(f"{API}/books/elementary-sb/units/1", headers=teacher_headers).json()
+    assert unit["sections"][0]["exercises"][0]["track_ids"] == ["1.2", "1.13"]
+    exercise = client.get(f"{API}/exercises/{sample_book['exercise_id']}", headers=teacher_headers).json()
+    assert exercise["track_ids"] == ["1.2", "1.13"]
+    lesson = client.get(f"{API}/courses/elementary/lessons/1", headers=teacher_headers).json()
+    assert lesson["track_ids"] == ["1.2", "1.13"]
+
+
 def test_exercise_answers(client, teacher_headers, sample_book):
     exercise = client.get(f"{API}/exercises/{sample_book['exercise_id']}", headers=teacher_headers).json()
     assert exercise["answers"] == [{"item": "1", "text": "In Notting Hill"}]

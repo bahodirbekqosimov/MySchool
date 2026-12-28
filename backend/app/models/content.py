@@ -86,7 +86,9 @@ class Exercise(Base):
 
     section: Mapped[Section] = relationship(back_populates="exercises")
     answers: Mapped[list["Answer"]] = relationship(order_by="Answer.position", cascade="all, delete-orphan")
-    tracks: Mapped[list["Track"]] = relationship(secondary=exercise_tracks, back_populates="exercises")
+    # In book order: without order_by the database can return the tracks in any order.
+    tracks: Mapped[list["Track"]] = relationship(
+        secondary=exercise_tracks, back_populates="exercises", order_by="Track.number")
 
 
 class Answer(Base):
